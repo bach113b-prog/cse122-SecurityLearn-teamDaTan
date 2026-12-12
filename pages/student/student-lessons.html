@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="app-root" content="../../">
-  <title>Bài giảng Bảo mật Trực quan — SecureLearn</title>
+  <title>Bài giảng Bảo mật Chuyên sâu — SecureLearn</title>
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/responsive.css">
 </head>
@@ -16,25 +16,29 @@
     <main class="sl-main">
       <div class="sl-container">
         <nav class="sl-breadcrumb" aria-label="Breadcrumb">
-          <a href="student-dashboard.html">Bảng điều khiển</a> / <span>Bài giảng bảo mật</span>
+          <a href="student-dashboard.html">Bảng điều khiển</a> / <span>Bài giảng bảo mật chuyên sâu</span>
         </nav>
 
         <div class="sl-page-head">
           <div>
-            <h1 class="sl-page-title">📘 Bài giảng An toàn thông tin Trực quan</h1>
-            <p class="sl-page-sub">Học theo từng chương, lưu ghi chú cá nhân và đánh dấu hoàn thành để cập nhật tiến độ học tập.</p>
+            <h1 class="sl-page-title">📘 Bài giảng An toàn thông tin Chuyên sâu &amp; Trực quan</h1>
+            <p class="sl-page-sub">Giáo trình đại học kèm hình ảnh sơ đồ kỹ thuật SVG, bảng so sánh, đối chiếu mã nguồn lỗi/an toàn, tình huống thực tế và trắc nghiệm cuối bài.</p>
           </div>
-          <a class="btn btn-sm" href="student-defense-guide.html">🃏 Ôn tập bằng Flashcard 3D →</a>
+          <div class="flex flex-wrap gap-1">
+            <button type="button" class="btn btn-sm btn-primary" id="ls-expand-toggle">↔️ Chế độ Đọc Rộng</button>
+            <a class="btn btn-sm btn-safe" href="student-attack-sim.html">⚔️ Phòng Thực hành Khai thác →</a>
+          </div>
         </div>
 
-        <section class="card mb-2">
+        <section class="card mb-2" style="padding:.95rem 1.15rem">
           <div class="toolbar" style="margin:0">
             <label for="ls-search" class="sr-only">Tìm bài giảng</label>
-            <input id="ls-search" type="search" class="input" placeholder="Tìm theo tên bài giảng, khái niệm (CIA, AES, SQLi, Phishing...)">
+            <input id="ls-search" type="search" class="input" placeholder="Tìm theo tên bài giảng, khái niệm (CIA, AES, SQLi, XSS, Phishing, PICERL...)">
             <label for="ls-chapter-filter" class="sr-only">Lọc theo chương</label>
             <select id="ls-chapter-filter" class="select">
               <option value="all">Tất cả chương</option>
             </select>
+            <span class="badge badge-safe" id="ls-progress-pill">Tiến độ: 0%</span>
           </div>
         </section>
 

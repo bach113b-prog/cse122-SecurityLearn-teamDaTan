@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370" role="img" aria-label="Sơ đồ luồng Stored XSS và CSRF cùng biện pháp phòng thủ">
+  <rect width="920" height="370" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="30" y="38" style="font:800 19px 'Segoe UI',sans-serif;fill:#0f172a">Cơ chế Khai thác Stored XSS &amp; CSRF — Đối chiếu Biện pháp Phòng thủ</text>
+
+  <!-- XSS Flow -->
+  <rect x="28" y="56" width="864" height="142" rx="14" fill="#ffffff" stroke="#fda4af" stroke-width="1.6"/>
+  <text x="48" y="82" style="font:700 13.5px 'Segoe UI',sans-serif;fill:#be123c">1. STORED XSS (Chèn mã JavaScript đánh cắp Session Cookie)</text>
+
+  <rect x="48" y="96" width="180" height="58" rx="10" fill="#fff1f2" stroke="#fb7185"/>
+  <text x="138" y="119" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#9f1239">🕵️ Kẻ tấn công</text>
+  <text x="138" y="138" text-anchor="middle" style="font:600 10px Consolas,monospace;fill:#be123c">&lt;img src=x onerror=...&gt;</text>
+
+  <path d="M228 125 L268 125" stroke="#e11d48" stroke-width="2.5"/>
+  <rect x="270" y="96" width="176" height="58" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="358" y="119" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#0f172a">🗄️ Lưu vào CSDL</text>
+  <text x="358" y="138" text-anchor="middle" style="font:500 10.5px 'Segoe UI',sans-serif;fill:#475569">Chưa làm sạch / Escape</text>
+
+  <path d="M446 125 L486 125" stroke="#e11d48" stroke-width="2.5"/>
+  <rect x="488" y="96" width="186" height="58" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="581" y="119" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#92400e">💻 Trình duyệt Nạn nhân</text>
+  <text x="581" y="138" text-anchor="middle" style="font:600 10px Consolas,monospace;fill:#b45309">Đọc document.cookie!</text>
+
+  <path d="M674 125 L714 125" stroke="#e11d48" stroke-width="2.5"/>
+  <rect x="716" y="96" width="156" height="58" rx="10" fill="#0f172a"/>
+  <text x="794" y="119" text-anchor="middle" style="font:700 11.5px 'Segoe UI',sans-serif;fill:#fb7185">Webhook Kẻ xấu</text>
+  <text x="794" y="138" text-anchor="middle" style="font:600 10px Consolas,monospace;fill:#fde047">Chiếm phiên GV!</text>
+
+  <text x="48" y="182" style="font:700 12px 'Segoe UI',sans-serif;fill:#047857">🛡️ Phòng thủ XSS: Luôn dùng escapeHtml() / textContent + Header Content-Security-Policy (CSP) + Cờ Cookie HttpOnly.</text>
+
+  <!-- CSRF Flow -->
+  <rect x="28" y="212" width="864" height="138" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="48" y="238" style="font:700 13.5px 'Segoe UI',sans-serif;fill:#1d4ed8">2. CSRF (Cross-Site Request Forgery — Giả mạo yêu cầu từ trang web khác)</text>
+
+  <rect x="48" y="252" width="248" height="56" rx="10" fill="#fff1f2" stroke="#fb7185"/>
+  <text x="172" y="275" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#9f1239">Trang Khuyến mãi Độc hại</text>
+  <text x="172" y="294" text-anchor="middle" style="font:600 10px Consolas,monospace;fill:#be123c">&lt;form action="bank/transfer" POST&gt;</text>
+
+  <path d="M296 280 L356 280" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="358" y="252" width="234" height="56" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="475" y="275" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#1e40af">Trình duyệt tự kèm Cookie</text>
+  <text x="475" y="294" text-anchor="middle" style="font:600 10px Consolas,monospace;fill:#1d4ed8">Cookie: wallet_sid=valid</text>
+
+  <path d="M592 280 L652 280" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="654" y="252" width="218" height="56" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="763" y="275" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#065f46">🛡️ Chặn bằng CSRF Token</text>
+  <text x="763" y="294" text-anchor="middle" style="font:600 10px Consolas,monospace;fill:#047857">+ SameSite=Strict → 403</text>
+
+  <text x="48" y="334" style="font:700 12px 'Segoe UI',sans-serif;fill:#047857">🛡️ Phòng thủ CSRF: Gắn Anti-CSRF Token ngẫu nhiên theo phiên + đặt Cookie SameSite=Strict/Lax + xác thực lại giao dịch nhạy cảm.</text>
+</svg>

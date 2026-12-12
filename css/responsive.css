@@ -89,3 +89,15 @@
   .sl-main { padding: 0 !important; }
   .card { box-shadow: none !important; break-inside: avoid; }
 }
+
+/* SecureLearn v2.0 Responsive Rules for Live Exploit & Wide Lesson Reader */
+@media (max-width: 1100px) {
+  .exploit-grid { grid-template-columns: minmax(0, 1fr); }
+  .lesson-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .code-diff-grid { grid-template-columns: minmax(0, 1fr); }
+  .lesson-hero { padding: 1.15rem 1.1rem; }
+  .browser-viewport { padding: 0.85rem; }
+}

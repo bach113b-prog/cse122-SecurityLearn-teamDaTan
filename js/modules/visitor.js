@@ -9,6 +9,7 @@
 import { api, escapeHtml, formatDate, getUiStateOverride, url } from '../api.js';
 import { getRoleHome, quickDemoLogin } from '../auth.js';
 import { evaluatePasswordMetrics } from '../ai-assistant.js';
+import { mountLiveExploitLab } from './live-exploit-engine.js';
 import {
   initAppShell,
   renderEmptyState,
@@ -186,6 +187,9 @@ async function initPreviewPage() {
 
             <p class="text-sm text-muted mb-2">${escapeHtml(selected.summary)}</p>
 
+            <!-- Live Hands-on Preview Sandbox for Visitors -->
+            <div class="mb-2" id="pv-live-sandbox"></div>
+
             <div class="sim-stage">
               <div class="flex justify-between items-center flex-wrap gap-1">
                 <strong style="color:#93c5fd">BƯỚC ${stepIdx + 1}/${selected.steps.length}: ${escapeHtml(step.title)}</strong>
@@ -235,6 +239,8 @@ async function initPreviewPage() {
             </div>
           </div>
         `;
+
+        mountLiveExploitLab(root.querySelector('#pv-live-sandbox'), selected, { defended });
 
         root.querySelectorAll('[data-pick-sc]').forEach((b) => {
           b.addEventListener('click', () => {

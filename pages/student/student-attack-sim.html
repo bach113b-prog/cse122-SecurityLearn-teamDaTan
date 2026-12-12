@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="app-root" content="../../">
-  <title>Attack Simulation — Mô phỏng Tấn công &amp; Phòng thủ | SecureLearn</title>
+  <title>Attack Simulation — Phòng Thực hành Khai thác Lỗ hổng Trực tiếp | SecureLearn</title>
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/responsive.css">
 </head>
@@ -16,28 +16,31 @@
     <main class="sl-main">
       <div class="sl-container">
         <nav class="sl-breadcrumb" aria-label="Breadcrumb">
-          <a href="student-dashboard.html">Bảng điều khiển</a> / <span>Attack Simulation</span>
+          <a href="student-dashboard.html">Bảng điều khiển</a> / <span>Phòng Thực hành Khai thác Lỗ hổng Trực tiếp</span>
         </nav>
 
         <div class="sl-page-head">
           <div>
-            <h1 class="sl-page-title">⚔️ Attack Simulation — Mô phỏng Tấn công &amp; Phòng thủ từng bước</h1>
-            <p class="sl-page-sub">Chọn kịch bản, thử Payload đầu vào, bật/tắt chế độ Phòng thủ để trực tiếp so sánh cơ chế bảo vệ và hỏi Trợ lý AI-3.</p>
+            <h1 class="sl-page-title">⚔️ Attack Simulation — Thực hành Khai thác Lỗ hổng Trực tiếp (Live Sandbox)</h1>
+            <p class="sl-page-sub">Trực tiếp nhập payload khai thác trên 6 ứng dụng web mục tiêu giả lập, xem kết quả tức thì, chinh phục cờ <code>FLAG{...}</code>, bật bản vá phòng thủ &amp; hỏi Trợ lý AI-3.</p>
           </div>
-          <a class="btn btn-sm" href="../../design/mockups/design-showcase.html">📐 Xem Wireframe gốc</a>
+          <div class="flex flex-wrap gap-1">
+            <a class="btn btn-sm" href="student-lessons.html">📘 Xem Bài giảng Lý thuyết</a>
+            <a class="btn btn-sm" href="../../design/mockups/design-showcase.html">📐 Wireframe</a>
+          </div>
         </div>
 
-        <section class="card mb-2">
+        <section class="card mb-2" style="padding:.95rem 1.15rem">
           <div class="toolbar" style="margin:0">
             <label for="sim-search" class="sr-only">Tìm kịch bản</label>
-            <input id="sim-search" type="search" class="input" placeholder="Tìm kịch bản tấn công (SQLi, Phishing, XSS...)">
+            <input id="sim-search" type="search" class="input" placeholder="Tìm phòng lab (SQLi, XSS, Brute-Force, Phishing, CSRF, MitM...)">
             <label for="sim-type-filter" class="sr-only">Lọc loại tấn công</label>
             <select id="sim-type-filter" class="select">
-              <option value="all">Tất cả loại tấn công</option>
+              <option value="all">Tất cả loại lỗ hổng</option>
               <option value="SQL Injection">SQL Injection</option>
-              <option value="Phishing">Phishing</option>
-              <option value="Brute-Force">Brute-Force</option>
               <option value="XSS">XSS</option>
+              <option value="Brute-Force">Brute-Force</option>
+              <option value="Phishing">Phishing</option>
               <option value="CSRF">CSRF</option>
               <option value="MitM">MitM</option>
             </select>
