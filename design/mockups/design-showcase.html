@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../../">
+  <title>Design Showcase &amp; Wireframes — SecureLearn (BTL-24)</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e2e8f0;
+      --primary: #1d4ed8; --accent: #0284c7; --safe: #059669; --warn: #d97706; --danger: #e11d48; --ai: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    header { background: #0f172a; color: #f8fafc; padding: 1.25rem 1.5rem; position: sticky; top: 0; z-index: 10; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 1.5rem; }
+    .top { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .btn { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: .88rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,.12); color: #fff; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+    h1 { margin: 0; font-size: 1.35rem; }
+    h2 { margin: 0 0 .75rem; font-size: 1.2rem; color: var(--primary); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; }
+    .swatch { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: .85rem; }
+    .swatch-color { height: 56px; }
+    .swatch-info { padding: .6rem .75rem; background: #fff; }
+    .svg-box { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; padding: .75rem; }
+    .svg-box img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .state-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .9rem; }
+    .state-box { border: 1px dashed #cbd5e1; border-radius: 10px; padding: 1rem; background: #f8fafc; }
+    .badge { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div>
+        <h1>SecureLearn (BTL-24) — Bản Thiết Kế UI/UX &amp; Wireframe Showcase</h1>
+        <div style="font-size:.85rem;color:#94a3b8">Phục vụ trình bày Mục 19 (Figma/Canva) và Bước 2 trong Video OBS giảng giải</div>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <a class="btn btn-primary" href="../../index.html">← Mở ứng dụng SecureLearn</a>
+        <a class="btn btn-ghost" href="../../pages/student/student-attack-sim.html">Mở Attack Simulation</a>
+        <a class="btn btn-ghost" href="../../pages/student/student-security-awareness.html">Mở Security Awareness</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>1. Hệ thống Màu sắc &amp; Design Tokens (An toàn thông tin)</h2>
+      <p style="color:var(--muted);margin-top:0">Bảng màu phân tách rõ ngữ nghĩa bảo mật: Xanh dương (hệ thống/học thuật), Xanh ngọc (phòng thủ/an toàn), Vàng hổ phách (nghi ngờ/cảnh báo), Đỏ hồng (tấn công/nguy hiểm), Tím (trợ lý AI mô phỏng).</p>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background:#1d4ed8"></div><div class="swatch-info"><strong>Primary</strong><br><code>#1d4ed8</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#0284c7"></div><div class="swatch-info"><strong>Accent Cyan</strong><br><code>#0284c7</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#059669"></div><div class="swatch-info"><strong>Safe / Defense</strong><br><code>#059669</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#d97706"></div><div class="swatch-info"><strong>Suspicious</strong><br><code>#d97706</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#e11d48"></div><div class="swatch-info"><strong>Attack / Danger</strong><br><code>#e11d48</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#7c3aed"></div><div class="swatch-info"><strong>AI Assistant</strong><br><code>#7c3aed</code></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Sơ đồ Trang (Sitemap) &amp; Luồng 4 Vai trò</h2>
+      <div class="svg-box"><img src="./sitemap-userflow.svg" alt="Sơ đồ trang và luồng người dùng SecureLearn"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Wireframe Trọng tâm 1: Attack Simulation Canvas (Desktop &amp; Mobile)</h2>
+      <div class="svg-box"><img src="./attack-sim-wireframe.svg" alt="Wireframe Attack Simulation Canvas"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Wireframe Trọng tâm 2: Security Awareness Quiz (Desktop &amp; Mobile)</h2>
+      <div class="svg-box"><img src="./awareness-quiz-wireframe.svg" alt="Wireframe Security Awareness Quiz"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. Chuẩn Trạng thái Giao diện Bắt buộc (State Coverage)</h2>
+      <div class="state-grid">
+        <div class="state-box">
+          <span class="badge" style="background:#eff6ff;color:#1d4ed8">Đang tải (Loading)</span>
+          <p style="font-size:.86rem">Hiển thị khung Skeleton Shimmer khi nạp dữ liệu từ Mock API / LocalStorage.</p>
+        </div>
+        <div class="state-box">
+          <span class="badge" style="background:#f1f5f9;color:#475569">Rỗng (Empty)</span>
+          <p style="font-size:.86rem">Thông báo không có kết quả khớp bộ lọc + nút Xóa bộ lọc hoặc Tạo mới.</p>
+        </div>
+        <div class="state-box">
+          <span class="badge" style="background:#fff1f2;color:#be123c">Lỗi (Error)</span>
+          <p style="font-size:.86rem">Hộp cảnh báo lỗi kết nối API kèm nút <strong>Thử lại</strong> không làm mất dữ liệu đang nhập.</p>
+        </div>
+        <div class="state-box">
+          <span class="badge" style="background:#f5f3ff;color:#6d28d9">AI Fallback</span>
+          <p style="font-size:.86rem">Khi AI thiếu dữ liệu hoặc lỗi: hỗ trợ <strong>Chỉnh sửa / Thử lại / Dùng thủ công</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

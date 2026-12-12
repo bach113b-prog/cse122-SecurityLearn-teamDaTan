@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="Wireframe Security Awareness Quiz Desktop và Mobile">
+  <defs>
+    <style>
+      .bg { fill: #f1f5f9; }
+      .frame { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.5; rx: 12; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+      .title { font: 700 18px 'Segoe UI', system-ui, sans-serif; fill: #0f172a; }
+      .h { font: 700 13px 'Segoe UI', system-ui, sans-serif; fill: #1e293b; }
+      .txt { font: 500 11px 'Segoe UI', system-ui, sans-serif; fill: #475569; }
+      .mono { font: 600 11px Consolas, monospace; fill: #b91c1c; }
+    </style>
+  </defs>
+  <rect width="1120" height="620" class="bg" rx="16"/>
+  <text x="28" y="38" class="title">Wireframe Màn hình Trọng tâm 2: Security Awareness Quiz (student-security-awareness.html)</text>
+
+  <!-- Desktop -->
+  <rect x="28" y="56" width="760" height="536" class="frame"/>
+  <rect x="28" y="56" width="760" height="42" rx="12" fill="#1e293b"/>
+  <text x="48" y="81" style="font:600 12px Consolas,monospace;fill:#e2e8f0">Desktop (1280px) — /pages/student/student-security-awareness.html</text>
+
+  <!-- Top progress bar -->
+  <rect x="44" y="112" width="728" height="38" class="panel"/>
+  <text x="58" y="135" class="txt">Tình huống 2 / 10   ·   Chế độ: [Luyện tập ngay | Bài nộp chấm điểm]   ·   Điểm hiện tại: 80/100</text>
+
+  <!-- Email Inspector Mockup -->
+  <rect x="44" y="164" width="468" height="260" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="44" y="164" width="468" height="44" rx="10" fill="#f8fafc"/>
+  <text x="60" y="184" class="h">Từ: Bộ phận Bảo mật Ngân hàng &lt;alert@vietcombank-verify.tk&gt;</text>
+  <text x="60" y="200" class="txt">Tiêu đề: [KHẨN CẤP] Tài khoản của bạn sẽ bị khóa sau 30 phút!</text>
+  <text x="60" y="234" class="txt">Kính gửi khách hàng, hệ thống phát hiện đăng nhập lạ. Vui lòng bấm</text>
+  <text x="60" y="252" class="txt">liên kết bên dưới để xác nhận mật khẩu và mã OTP ngay lập tức:</text>
+  <rect x="60" y="268" width="230" height="32" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="72" y="288" style="font:600 12px 'Segoe UI',sans-serif;fill:#1d4ed8">🔗 https://vietcombank.com.vn/verify</text>
+  <rect x="60" y="310" width="434" height="54" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="72" y="330" class="h">🔍 Link Inspector (Soi URL đích thật):</text>
+  <text x="72" y="348" class="mono">http://vcb-login-secure.tk/steal-otp.php (KHÔNG khớp tên miền!)</text>
+  <text x="60" y="392" class="txt">📎 Tệp đính kèm: Bien_ban_xac_minh.pdf.exe (Nguy cơ mã độc!)</text>
+
+  <!-- Decision Controls -->
+  <rect x="44" y="436" width="468" height="140" class="panel"/>
+  <text x="60" y="460" class="h">Quyết định của sinh viên &amp; Dấu hiệu nhận biết (Red Flags)</text>
+  <rect x="60" y="472" width="136" height="36" rx="8" fill="#ecfdf5" stroke="#10b981"/><text x="128" y="495" text-anchor="middle" class="h">🟢 An toàn</text>
+  <rect x="208" y="472" width="136" height="36" rx="8" fill="#fffbeb" stroke="#f59e0b"/><text x="276" y="495" text-anchor="middle" class="h">🟡 Nghi ngờ</text>
+  <rect x="356" y="472" width="140" height="36" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/><text x="426" y="495" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#be123c">🔴 Nguy hiểm ✓</text>
+  <text x="60" y="532" class="txt">☑ Tên miền giả mạo (.tk)   ☑ Hối thúc khẩn cấp   ☑ Yêu cầu OTP</text>
+  <text x="60" y="556" class="txt">[Lưu nháp]   [Kiểm tra &amp; Xem giải thích]   [Nộp bài cho Giảng viên →]</text>
+
+  <!-- Right Sidebar: AI-2 Explainer -->
+  <rect x="524" y="164" width="248" height="412" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="540" y="190" style="font:700 13px 'Segoe UI',sans-serif;fill:#5b21b6">✨ AI-2: Attack Explainer</text>
+  <text x="540" y="214" class="txt">Dán nội dung email/SMS nghi ngờ</text>
+  <rect x="540" y="226" width="216" height="82" rx="6" fill="#fff" stroke="#cbd5e1"/>
+  <text x="550" y="248" class="txt">Nhập tình huống cần AI phân tích...</text>
+  <rect x="540" y="318" width="216" height="32" rx="6" fill="#7c3aed"/>
+  <text x="648" y="338" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#fff">Phân tích dấu hiệu lừa đảo</text>
+  <rect x="540" y="364" width="216" height="148" rx="6" fill="#fff" stroke="#ddd6fe"/>
+  <text x="550" y="386" class="h">Kết quả &amp; Giải thích AI:</text>
+  <text x="550" y="408" class="txt">• Loại: Phishing Credential</text>
+  <text x="550" y="428" class="txt">• Rủi ro: Cao (92%)</text>
+  <text x="550" y="448" class="txt">• Phòng thủ: Không bấm link,</text>
+  <text x="550" y="466" class="txt">  báo IT, bật 2FA/FIDO2.</text>
+  <text x="550" y="494" class="txt">[Chấp nhận] [Sửa] [Từ chối]</text>
+  <text x="540" y="544" class="txt">Hỗ trợ trạng thái AI thiếu dữ liệu</text>
+
+  <!-- Mobile Frame -->
+  <rect x="816" y="56" width="276" height="536" rx="24" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+  <rect x="914" y="68" width="80" height="8" rx="4" fill="#cbd5e1"/>
+  <text x="954" y="102" text-anchor="middle" class="h">Mobile (375px)</text>
+  <rect x="832" y="116" width="244" height="170" rx="8" fill="#fff" stroke="#cbd5e1"/>
+  <text x="844" y="138" class="h">Hộp thư Giả lập (Câu 2/10)</text>
+  <text x="844" y="160" class="txt">alert@vietcombank-verify.tk</text>
+  <text x="844" y="182" class="txt">Yêu cầu nhập OTP sau 30 phút</text>
+  <rect x="844" y="200" width="220" height="30" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="954" y="219" text-anchor="middle" class="txt">🔍 Bấm soi URL đích thật</text>
+  <text x="844" y="256" class="mono">http://vcb-login-secure.tk</text>
+
+  <rect x="832" y="298" width="244" height="142" class="panel"/>
+  <text x="844" y="320" class="h">Chọn mức độ nguy hiểm</text>
+  <rect x="844" y="332" width="220" height="28" rx="6" fill="#ecfdf5" stroke="#10b981"/><text x="954" y="350" text-anchor="middle" class="txt">🟢 An toàn</text>
+  <rect x="844" y="366" width="220" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b"/><text x="954" y="384" text-anchor="middle" class="txt">🟡 Nghi ngờ</text>
+  <rect x="844" y="400" width="220" height="28" rx="6" fill="#ffe4e6" stroke="#e11d48"/><text x="954" y="418" text-anchor="middle" class="txt">🔴 Nguy hiểm</text>
+
+  <rect x="832" y="452" width="244" height="118" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="844" y="476" class="h">Giải thích &amp; AI-2 Explainer</text>
+  <text x="844" y="500" class="txt">Trình bày gọn trong Accordion</text>
+  <text x="844" y="524" class="txt">[Nộp bài cho Giảng viên]</text>
+</svg>
