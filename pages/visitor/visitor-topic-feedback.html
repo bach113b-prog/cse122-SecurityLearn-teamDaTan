@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../../">
+  <title>Góp ý Chủ đề Bảo mật — SecureLearn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="visitor-feedback">
+  <header id="sl-header"></header>
+
+  <div class="sl-shell no-sidebar">
+    <main class="sl-main">
+      <div class="sl-container">
+        <nav class="sl-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Trang chủ</a> / <span>Góp ý chủ đề bảo mật</span>
+        </nav>
+
+        <div class="sl-page-head">
+          <div>
+            <h1 class="sl-page-title">💡 Góp ý &amp; Đề xuất Chủ đề An toàn thông tin</h1>
+            <p class="sl-page-sub">Đề xuất tình huống tấn công, bài tập nhận thức hoặc chủ đề mật mã bạn muốn giảng viên bổ sung vào SecureLearn.</p>
+          </div>
+          <a class="btn" href="visitor-attack-preview.html">← Xem mô phỏng mẫu</a>
+        </div>
+
+        <div class="grid-side">
+          <!-- Community Feedback List -->
+          <section class="card" aria-labelledby="fb-list-heading">
+            <div class="card-head">
+              <div>
+                <h2 id="fb-list-heading" class="card-title">Danh sách Đề xuất từ Cộng đồng</h2>
+                <p class="card-sub">Tìm kiếm, lọc theo danh mục và bình chọn (+1) cho chủ đề bạn quan tâm nhất</p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <label for="fb-search" class="sr-only">Tìm kiếm đề xuất</label>
+              <input id="fb-search" type="search" class="input" placeholder="Tìm theo tiêu đề, mô tả, tác giả...">
+              <label for="fb-category-filter" class="sr-only">Lọc danh mục</label>
+              <select id="fb-category-filter" class="select">
+                <option value="all">Tất cả danh mục</option>
+                <option value="Tấn công Web">Tấn công Web</option>
+                <option value="Nhận thức Bảo mật">Nhận thức Bảo mật</option>
+                <option value="Mật mã học">Mật mã học</option>
+                <option value="Xác thực">Xác thực</option>
+                <option value="Phòng thủ Hệ thống">Phòng thủ Hệ thống</option>
+              </select>
+              <label for="fb-status-filter" class="sr-only">Lọc trạng thái</label>
+              <select id="fb-status-filter" class="select">
+                <option value="all">Mọi trạng thái</option>
+                <option value="pending">Đang chờ duyệt</option>
+                <option value="approved">Đã duyệt</option>
+                <option value="planned">Đang lên kế hoạch</option>
+              </select>
+            </div>
+            <div id="fb-list-container"></div>
+          </section>
+
+          <!-- Submit New Topic Form -->
+          <aside class="card" aria-labelledby="fb-form-heading">
+            <h2 id="fb-form-heading" class="card-title mb-1">✍️ Gửi Đề xuất Chủ đề Mới</h2>
+            <p class="text-sm text-muted mb-2">Mọi đề xuất hợp lệ sẽ được lưu ngay vào hệ thống Mock API để giảng viên &amp; quản trị viên xem xét.</p>
+
+            <form id="fb-form" class="form-grid" novalidate>
+              <div class="field">
+                <label for="fb-author">Họ và tên <span class="req">*</span></label>
+                <input id="fb-author" name="authorName" type="text" class="input" placeholder="VD: Nguyễn Văn An">
+                <span class="field-error" data-error-for="authorName"></span>
+              </div>
+              <div class="field">
+                <label for="fb-email">Email liên hệ <span class="req">*</span></label>
+                <input id="fb-email" name="authorEmail" type="email" class="input" placeholder="example@e.tlu.edu.vn">
+                <span class="field-error" data-error-for="authorEmail"></span>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="fb-category">Danh mục <span class="req">*</span></label>
+                  <select id="fb-category" name="category" class="select">
+                    <option value="Tấn công Web">Tấn công Web</option>
+                    <option value="Nhận thức Bảo mật">Nhận thức Bảo mật</option>
+                    <option value="Mật mã học">Mật mã học</option>
+                    <option value="Xác thực">Xác thực</option>
+                    <option value="Phòng thủ Hệ thống">Phòng thủ Hệ thống</option>
+                  </select>
+                  <span class="field-error" data-error-for="category"></span>
+                </div>
+                <div class="field">
+                  <label for="fb-priority">Mức ưu tiên</label>
+                  <select id="fb-priority" name="priority" class="select">
+                    <option value="Cao">Cao</option>
+                    <option value="Trung bình" selected>Trung bình</option>
+                    <option value="Thấp">Thấp</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="fb-title">Tiêu đề chủ đề đề xuất <span class="req">*</span></label>
+                <input id="fb-title" name="title" type="text" class="input" placeholder="VD: Mô phỏng tấn công Ransomware và sao lưu 3-2-1">
+                <span class="field-error" data-error-for="title"></span>
+              </div>
+              <div class="field">
+                <label for="fb-desc">Mô tả chi tiết tình huống <span class="req">*</span></label>
+                <textarea id="fb-desc" name="description" class="textarea" placeholder="Nêu rõ vấn đề bảo mật muốn mô phỏng và lợi ích cho sinh viên..."></textarea>
+                <span class="field-error" data-error-for="description"></span>
+              </div>
+              <button type="submit" class="btn btn-primary">📨 Gửi đề xuất chủ đề</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer id="sl-footer"></footer>
+  <script type="module" src="../../js/modules/visitor.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../../">
+  <title>Xem Mô phỏng Tấn công Mẫu — SecureLearn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="visitor-preview">
+  <header id="sl-header"></header>
+
+  <div class="sl-shell no-sidebar">
+    <main class="sl-main">
+      <div class="sl-container">
+        <nav class="sl-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Trang chủ</a> / <span>Xem mô phỏng tấn công mẫu (Khách)</span>
+        </nav>
+
+        <div class="sl-page-head">
+          <div>
+            <h1 class="sl-page-title">🎯 Xem Mô phỏng Tấn công Mẫu (Dành cho Khách)</h1>
+            <p class="sl-page-sub">Trải nghiệm trực quan diễn biến cuộc tấn công Phishing &amp; Brute-Force và biện pháp phòng thủ tương ứng trước khi đăng nhập.</p>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <a class="btn btn-primary" href="../shared/login.html">🔑 Đăng nhập mở khóa toàn bộ 6 kịch bản</a>
+          </div>
+        </div>
+
+        <div id="preview-root"></div>
+
+        <section class="card mt-3">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔒 Các kịch bản nâng cao dành cho Sinh viên đã đăng nhập</h2>
+              <p class="card-sub">Đăng nhập tài khoản Sinh viên (hoặc bấm Demo 1-Click) để tùy chỉnh Payload, dùng Trợ lý AI-3 và nộp báo cáo thực hành.</p>
+            </div>
+            <button type="button" class="btn btn-safe" data-quick-role="student">Vào ngay phòng Lab Sinh viên →</button>
+          </div>
+          <div class="grid-3">
+            <div class="alert alert-info"><strong>SQL Injection:</strong> Nhập payload <code>' OR '1'='1' --</code> so sánh ghép chuỗi SQL vs Prepared Statement.</div>
+            <div class="alert alert-info"><strong>Stored XSS:</strong> Quan sát cơ chế chèn mã đánh cắp Cookie và vai trò của <code>escapeHtml</code> + CSP.</div>
+            <div class="alert alert-info"><strong>CSRF &amp; MitM:</strong> So sánh phiên không có Anti-CSRF Token và kênh HTTP vs HTTPS/TLS 1.3.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer id="sl-footer"></footer>
+  <script type="module" src="../../js/modules/visitor.js"></script>
+</body>
+</html>

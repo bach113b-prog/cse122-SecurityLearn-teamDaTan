@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../../">
+  <title>Đăng nhập — SecureLearn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="shared-login">
+  <header id="sl-header"></header>
+
+  <div class="sl-shell no-sidebar">
+    <main class="sl-main">
+      <div class="auth-wrap">
+        <section class="card">
+          <div class="flex items-center gap-1 mb-1">
+            <img src="../../assets/icons/logo.svg" alt="SecureLearn" width="38" height="38">
+            <div>
+              <h1 style="margin:0;font-size:1.35rem">Đăng nhập SecureLearn</h1>
+              <p class="text-sm text-muted" style="margin:0">Hệ thống Giảng dạy &amp; Học tập An toàn thông tin</p>
+            </div>
+          </div>
+
+          <div id="login-alert" class="mt-2"></div>
+
+          <form id="login-form" class="form-grid mt-2" novalidate>
+            <div class="field">
+              <label for="login-email">Email tài khoản <span class="req">*</span></label>
+              <input id="login-email" name="email" type="email" class="input" placeholder="2551271124@e.tlu.edu.vn" autocomplete="username">
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+            <div class="field">
+              <label for="login-password">Mật khẩu <span class="req">*</span></label>
+              <input id="login-password" name="password" type="password" class="input" placeholder="Nhập mật khẩu..." autocomplete="current-password">
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <a href="forgot-password.html">Quên mật khẩu?</a>
+              <a href="register.html">Chưa có tài khoản? Đăng ký</a>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">🔑 Đăng nhập</button>
+          </form>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:1.25rem 0">
+
+          <div>
+            <div style="font-size:.82rem;font-weight:700;margin-bottom:.5rem">⚡ Đăng nhập nhanh Tài khoản Demo (1-Click cho chấm bài / OBS):</div>
+            <div class="grid-3">
+              <button type="button" class="btn btn-sm btn-safe" data-demo-login="student">🎓 Sinh viên</button>
+              <button type="button" class="btn btn-sm btn-warn" data-demo-login="teacher">👨‍🏫 Giảng viên</button>
+              <button type="button" class="btn btn-sm btn-ai" data-demo-login="admin">🏛️ Admin</button>
+            </div>
+            <div class="alert alert-info mt-2 text-sm">
+              <strong>Tài khoản mẫu (db.json):</strong><br>
+              • SV: <code>2551271124@e.tlu.edu.vn</code> / <code>Student@2026!</code><br>
+              • GV: <code>gv.minh@tlu.edu.vn</code> / <code>Teacher@2026!</code><br>
+              • Admin: <code>admin@securelearn.edu.vn</code> / <code>Admin@2026!</code><br>
+              • Test bị khóa: <code>khoa.dv@e.tlu.edu.vn</code> / <code>Student@2026!</code>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer id="sl-footer"></footer>
+  <script type="module" src="../../js/modules/shared.js"></script>
+</body>
+</html>
