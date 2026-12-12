@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../../">
+  <title>Bảng điều khiển Quản trị viên — SecureLearn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="admin-dashboard">
+  <header id="sl-header"></header>
+
+  <div class="sl-shell">
+    <aside id="sl-sidebar" aria-label="Menu quản trị viên"></aside>
+    <main class="sl-main">
+      <div class="sl-container">
+        <nav class="sl-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Trang chủ</a> / <span>Quản trị hệ thống</span>
+        </nav>
+
+        <div class="sl-page-head">
+          <div>
+            <h1 class="sl-page-title">🏛️ Bảng điều khiển Quản trị Hệ thống SecureLearn</h1>
+            <p class="sl-page-sub">Giám sát toàn bộ tài khoản, kho học liệu ATTT, nhật ký AI Tutor và nhật ký kiểm toán bảo mật (Audit Log).</p>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <a class="btn btn-primary btn-sm" href="admin-user-management.html">👥 Quản lý người dùng</a>
+            <a class="btn btn-sm" href="admin-scenario-config.html">⚙️ Cấu hình tình huống &amp; Policy</a>
+          </div>
+        </div>
+
+        <div id="ad-dash-root"></div>
+      </div>
+    </main>
+  </div>
+
+  <footer id="sl-footer"></footer>
+  <script type="module" src="../../js/modules/admin.js"></script>
+</body>
+</html>
