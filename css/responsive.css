@@ -5,7 +5,7 @@
 
 @media (max-width: 1200px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sl-hero-grid { grid-template-columns: 1fr; }
+  .sl-hero-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 992px) {
@@ -27,11 +27,13 @@
     max-width: 82vw;
     z-index: 60;
     transform: translateX(-105%);
-    transition: transform 0.22s ease;
+    visibility: hidden;
+    transition: transform 0.22s ease, visibility 0.22s ease;
     box-shadow: var(--shadow-lg);
   }
   .sl-sidebar.is-open {
     transform: translateX(0);
+    visibility: visible;
   }
   .sl-sidebar-overlay {
     position: fixed;
@@ -45,14 +47,14 @@
   }
 
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-side, .grid-side-left { grid-template-columns: 1fr; }
+  .grid-side, .grid-side-left { grid-template-columns: minmax(0, 1fr); }
   .sim-nodes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 768px) {
   .sl-main { padding: 1rem 0.9rem 4rem; }
-  .grid-2, .grid-3, .grid-4, .form-row { grid-template-columns: 1fr; }
-  .choice-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4, .form-row { grid-template-columns: minmax(0, 1fr); }
+  .choice-grid { grid-template-columns: minmax(0, 1fr); }
   .sim-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sl-page-head { align-items: flex-start; }
   .sl-brand small { display: none; }
@@ -60,11 +62,22 @@
   .toolbar .select { width: 100%; }
 }
 
+@media (max-width: 640px) {
+  .sl-header-actions .badge { display: none; }
+  .sl-header-actions { gap: 0.3rem; }
+  .sl-icon-btn { width: 34px; height: 34px; font-size: 0.92rem; }
+  .sl-brand { font-size: 0.95rem; gap: 0.45rem; }
+  .sl-brand img { width: 28px; height: 28px; }
+}
+
 @media (max-width: 480px) {
-  .sl-header-inner { padding: 0 0.75rem; }
-  .card { padding: 1rem; }
-  .btn { min-height: 42px; }
-  .sim-nodes { grid-template-columns: 1fr; }
+  .sl-header-inner { padding: 0 0.65rem; gap: 0.4rem; }
+  .card { padding: 0.95rem; }
+  .btn { min-height: 40px; white-space: normal; text-align: center; }
+  .sim-stage { padding: 0.9rem; }
+  .sim-nodes { grid-template-columns: minmax(0, 1fr); }
+  .mode-switch { border-radius: var(--radius-sm); }
+  .mode-switch button { width: 100%; }
   .sl-qa-panel { width: calc(100vw - 32px); }
 }
 

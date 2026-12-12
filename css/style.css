@@ -346,6 +346,7 @@ code, pre { font-family: var(--font-mono); }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .grid-side { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
 .grid-side-left { display: grid; grid-template-columns: minmax(260px, 0.9fr) minmax(0, 2.1fr); gap: 1.25rem; align-items: start; }
+.grid-2 > *, .grid-3 > *, .grid-4 > *, .grid-side > *, .grid-side-left > * { min-width: 0; }
 
 .kpi-card {
   background: var(--surface);
@@ -595,6 +596,9 @@ code, pre { font-family: var(--font-mono); }
   border-radius: var(--radius);
   padding: 1.25rem;
   border: 1px solid #1e293b;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
 }
 .sim-nodes {
   display: grid;
@@ -625,7 +629,9 @@ code, pre { font-family: var(--font-mono); }
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: #fde68a;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-wrap: anywhere;
 }
 .sim-packet.is-safe { border-left-color: #10b981; color: #a7f3d0; }
 
@@ -664,6 +670,8 @@ code, pre { font-family: var(--font-mono); }
 
 .mode-switch {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
   border-radius: 999px;

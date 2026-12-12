@@ -13,7 +13,7 @@ import { getCurrentUser } from './auth.js';
 
 const COMMON_PASSWORDS = [
   '123456', '12345678', 'password', 'qwerty', 'admin123', 'letmein', '111111',
-  'iloveyou', 'student', 'sinhvien', 'abc123', 'pass1234', '2025', '2026'
+  'iloveyou', 'abc123', 'pass1234', 'sinhvien123'
 ];
 
 export function evaluatePasswordMetrics(password, policy = null) {
