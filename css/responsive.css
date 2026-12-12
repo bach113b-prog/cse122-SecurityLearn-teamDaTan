@@ -1,0 +1,78 @@
+/* ==========================================================================
+   SecureLearn (BTL-24 – CSE122) — Responsive Breakpoints & Print Styles
+   Breakpoints: 1200px, 992px, 768px, 480px
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-hero-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 992px) {
+  .sl-shell {
+    display: block;
+  }
+  .sl-menu-toggle {
+    display: inline-flex;
+  }
+  .sl-nav-links {
+    display: none;
+  }
+  .sl-sidebar {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    bottom: 0;
+    width: 270px;
+    max-width: 82vw;
+    z-index: 60;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    box-shadow: var(--shadow-lg);
+  }
+  .sl-sidebar.is-open {
+    transform: translateX(0);
+  }
+  .sl-sidebar-overlay {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 55;
+    display: none;
+  }
+  .sl-sidebar-overlay.is-open {
+    display: block;
+  }
+
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-side, .grid-side-left { grid-template-columns: 1fr; }
+  .sim-nodes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .sl-main { padding: 1rem 0.9rem 4rem; }
+  .grid-2, .grid-3, .grid-4, .form-row { grid-template-columns: 1fr; }
+  .choice-grid { grid-template-columns: 1fr; }
+  .sim-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-page-head { align-items: flex-start; }
+  .sl-brand small { display: none; }
+  .sl-user-name-text { display: none; }
+  .toolbar .select { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .sl-header-inner { padding: 0 0.75rem; }
+  .card { padding: 1rem; }
+  .btn { min-height: 42px; }
+  .sim-nodes { grid-template-columns: 1fr; }
+  .sl-qa-panel { width: calc(100vw - 32px); }
+}
+
+@media print {
+  .sl-header, .sl-sidebar, .sl-qa-bar, .sl-footer, .no-print {
+    display: none !important;
+  }
+  .sl-shell { display: block !important; }
+  .sl-main { padding: 0 !important; }
+  .card { box-shadow: none !important; break-inside: avoid; }
+}
