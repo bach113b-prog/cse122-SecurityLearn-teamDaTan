@@ -5,7 +5,7 @@
  * 2) Tự động dự phòng sang fetch('db.json') + LocalStorage nếu mở qua Live Server / GitHub Pages.
  */
 
-const STORAGE_KEY = 'securelearn_db_v1';
+const STORAGE_KEY = 'securelearn_db_v2';
 const UI_STATE_KEY = 'securelearn_ui_state';
 
 let _apiModeCache = null; // 'rest' | 'local'

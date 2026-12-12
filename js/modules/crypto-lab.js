@@ -7,7 +7,7 @@
  *  - Tab 3: Ma trận Xác thực Đa yếu tố (MFA Matrix) chống 5 kịch bản tấn công.
  */
 
-import { api, escapeHtml, getUiStateOverride } from '../api.js';
+import { api, escapeHtml, getUiStateOverride, url } from '../api.js';
 import { requireRole } from '../auth.js';
 import { analyzePasswordWithAI, evaluatePasswordMetrics, logAiDecision } from '../ai-assistant.js';
 import {
@@ -116,6 +116,34 @@ async function initCryptoLab(user) {
   /* ---------- TAB 1: MÃ HÓA & HÀM BĂM SHA-256 ---------- */
   function renderCryptoTab() {
     root.innerHTML = `
+      <figure class="lesson-figure" style="margin-top:0">
+        <img src="${url('assets/images/crypto-sym-asym.svg')}" alt="Sơ đồ Mã hóa Đối xứng AES và Bất đối xứng RSA">
+        <figcaption>Sơ đồ trực quan: Mã hóa Đối xứng (AES-256-GCM) vs Bất đối xứng (RSA) &amp; Chữ ký số</figcaption>
+      </figure>
+
+      <!-- Real AES-256-GCM Web Crypto Live Encrypt/Decrypt -->
+      <section class="card mb-2">
+        <span class="badge badge-safe mb-1">1.0 Mã hóa Hiện đại AES-256-GCM thật (Web Crypto API)</span>
+        <h2 class="card-title">Thử nghiệm Mã hóa &amp; Giải mã AES-256-GCM Trực tiếp</h2>
+        <p class="text-sm text-muted">Sinh khóa AES 256-bit và Vector khởi tạo ngẫu nhiên (IV 96-bit) ngay trên trình duyệt, mã hóa bản rõ ra chuỗi Base64/Hex và giải mã ngược kiểm chứng toàn vẹn.</p>
+        <div class="grid-2 mt-1">
+          <div class="form-grid" style="gap:.65rem">
+            <div class="field">
+              <label for="aes-plain">Thông điệp cần mã hóa:</label>
+              <input id="aes-plain" type="text" class="input" value="Diem thi CSE122: Tran Xuan Bach - 9.5">
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <button type="button" class="btn btn-sm btn-primary" id="aes-enc-btn">🔐 Mã hóa AES-256-GCM</button>
+              <button type="button" class="btn btn-sm btn-safe" id="aes-dec-btn">🔓 Giải mã ngược</button>
+            </div>
+          </div>
+          <div id="aes-out" class="terminal-window">
+            <div class="terminal-head"><span>AES-256-GCM Output</span><span class="badge badge-safe">Web Crypto</span></div>
+            <div class="terminal-body" id="aes-out-body" style="max-height:140px">Bấm <strong>Mã hóa AES-256-GCM</strong> để sinh khóa &amp; bản mã trực tiếp!</div>
+          </div>
+        </div>
+      </section>
+
       <div class="grid-2">
         <!-- Symmetric Caesar -->
         <section class="card">
@@ -182,6 +210,41 @@ async function initCryptoLab(user) {
         </div>
       </section>
     `;
+
+    // Real AES-256-GCM Web Crypto Demo
+    let aesKey = null;
+    let aesIv = null;
+    let aesCipherBuf = null;
+    const aesOutBody = root.querySelector('#aes-out-body');
+    const toHex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+    root.querySelector('#aes-enc-btn').addEventListener('click', async () => {
+      const text = root.querySelector('#aes-plain').value;
+      if (!window.crypto?.subtle) {
+        aesOutBody.innerHTML = '<span class="tok-warn">Môi trường không hỗ trợ Web Crypto Subtle.</span>';
+        return;
+      }
+      aesKey = await window.crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+      aesIv = window.crypto.getRandomValues(new Uint8Array(12));
+      aesCipherBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: aesIv }, aesKey, new TextEncoder().encode(text));
+      const rawKey = await window.crypto.subtle.exportKey('raw', aesKey);
+      aesOutBody.innerHTML = `
+        <div><span class="tok-kw">KEY (256-bit):</span> ${toHex(rawKey).slice(0, 44)}...</div>
+        <div><span class="tok-warn">IV (96-bit):</span> ${toHex(aesIv)}</div>
+        <div><span class="tok-ok">CIPHERTEXT (Hex):</span> ${toHex(aesCipherBuf)}</div>
+      `;
+      showToast('Đã mã hóa thành công bằng AES-256-GCM thật!', 'safe');
+    });
+
+    root.querySelector('#aes-dec-btn').addEventListener('click', async () => {
+      if (!aesKey || !aesCipherBuf) {
+        showToast('Hãy bấm Mã hóa AES-256-GCM trước!', 'warn');
+        return;
+      }
+      const plainBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: aesIv }, aesKey, aesCipherBuf);
+      const decoded = new TextDecoder().decode(plainBuf);
+      aesOutBody.innerHTML += `<div class="mt-1"><span class="tok-ok">✅ GIẢI MÃ THÀNH CÔNG:</span> "${escapeHtml(decoded)}"</div>`;
+    });
 
     // Caesar
     const cPlain = root.querySelector('#c-plain');

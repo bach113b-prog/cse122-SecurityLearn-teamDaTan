@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-label="So sánh Mã hóa Đối xứng AES và Bất đối xứng RSA + Chữ ký số">
+  <rect width="920" height="390" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="30" y="38" style="font:800 19px 'Segoe UI',sans-serif;fill:#0f172a">So sánh Mã hóa Đối xứng (AES) vs Bất đối xứng (RSA) &amp; Chữ ký số</text>
+
+  <!-- Top Row: Symmetric -->
+  <rect x="30" y="56" width="860" height="142" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+  <rect x="30" y="56" width="860" height="32" rx="14" fill="#eff6ff"/>
+  <text x="48" y="77" style="font:700 13px 'Segoe UI',sans-serif;fill:#1d4ed8">1. MÃ HÓA ĐỐI XỨNG (AES-256, ChaCha20) — Dùng CHUNG 1 Khóa Bí mật (Rất nhanh)</text>
+
+  <rect x="52" y="106" width="136" height="66" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="120" y="135" text-anchor="middle" style="font:700 13px 'Segoe UI',sans-serif;fill:#0f172a">Bản rõ</text>
+  <text x="120" y="154" text-anchor="middle" style="font:600 11px Consolas,monospace;fill:#475569">"Hello TLU"</text>
+
+  <path d="M188 139 L240 139" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="242" y="106" width="150" height="66" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="317" y="133" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#1e40af">🔑 Mã hóa AES</text>
+  <text x="317" y="153" text-anchor="middle" style="font:600 11px Consolas,monospace;fill:#1d4ed8">Khóa K = secret</text>
+
+  <path d="M392 139 L444 139" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="446" y="106" width="138" height="66" rx="10" fill="#0f172a"/>
+  <text x="515" y="133" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#38bdf8">Bản mã</text>
+  <text x="515" y="153" text-anchor="middle" style="font:600 10.5px Consolas,monospace;fill:#94a3b8">9f8c2a1e...</text>
+
+  <path d="M584 139 L636 139" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="638" y="106" width="150" height="66" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="713" y="133" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#1e40af">🔑 Giải mã AES</text>
+  <text x="713" y="153" text-anchor="middle" style="font:600 11px Consolas,monospace;fill:#1d4ed8">Cùng khóa K</text>
+
+  <path d="M788 139 L818 139" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="820" y="114" width="56" height="50" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="848" y="144" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#047857">Gốc</text>
+
+  <!-- Bottom Row: Asymmetric -->
+  <rect x="30" y="214" width="860" height="156" rx="14" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.8"/>
+  <rect x="30" y="214" width="860" height="32" rx="14" fill="#f5f3ff"/>
+  <text x="48" y="235" style="font:700 13px 'Segoe UI',sans-serif;fill:#6d28d9">2. MÃ HÓA BẤT ĐỐI XỨNG (RSA / ECC) &amp; CHỮ KÝ SỐ — Cặp Khóa Công khai &amp; Bí mật</text>
+
+  <rect x="52" y="264" width="190" height="84" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="147" y="288" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#065f46">🔓 Public Key (Công khai)</text>
+  <text x="147" y="308" text-anchor="middle" style="font:500 11px 'Segoe UI',sans-serif;fill:#1e293b">• Dùng để MÃ HÓA gửi đi</text>
+  <text x="147" y="328" text-anchor="middle" style="font:500 11px 'Segoe UI',sans-serif;fill:#1e293b">• Dùng để XÁC MINH chữ ký</text>
+
+  <path d="M242 306 L310 306" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <rect x="312" y="264" width="232" height="84" rx="10" fill="#0f172a"/>
+  <text x="428" y="288" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#c4b5fd">Mã hóa Lai trong HTTPS/TLS 1.3</text>
+  <text x="428" y="310" text-anchor="middle" style="font:500 11px 'Segoe UI',sans-serif;fill:#e2e8f0">1) RSA/ECDH trao đổi khóa phiên</text>
+  <text x="428" y="330" text-anchor="middle" style="font:500 11px 'Segoe UI',sans-serif;fill:#6ee7b7">2) AES-GCM mã hóa toàn bộ dữ liệu</text>
+
+  <path d="M544 306 L612 306" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <rect x="614" y="264" width="254" height="84" rx="10" fill="#fff1f2" stroke="#fb7185"/>
+  <text x="741" y="288" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#be123c">🔐 Private Key (Giữ bí mật tuyệt đối)</text>
+  <text x="741" y="308" text-anchor="middle" style="font:500 11px 'Segoe UI',sans-serif;fill:#1e293b">• Chỉ chủ sở hữu GIẢI MÃ được</text>
+  <text x="741" y="328" text-anchor="middle" style="font:500 11px 'Segoe UI',sans-serif;fill:#1e293b">• Dùng để KÝ SỐ chống chối bỏ</text>
+</svg>
