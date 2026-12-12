@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370" role="img" aria-label="Sơ đồ Hàm băm SHA-256, Salt và Xác thực Đa yếu tố MFA">
+  <rect width="920" height="370" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="30" y="38" style="font:800 19px 'Segoe UI',sans-serif;fill:#0f172a">Hàm băm SHA-256 + Salting &amp; 3 Lớp Xác thực Đa yếu tố (MFA)</text>
+
+  <!-- Left: Hashing & Salt -->
+  <rect x="28" y="58" width="440" height="286" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="48" y="86" style="font:700 14px 'Segoe UI',sans-serif;fill:#1d4ed8">1. Lưu trữ Mật khẩu An toàn với Salt &amp; Hash</text>
+
+  <rect x="48" y="102" width="160" height="44" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="128" y="129" text-anchor="middle" style="font:700 12px Consolas,monospace;fill:#1e3a8a">Mật khẩu gốc</text>
+
+  <text x="224" y="129" text-anchor="middle" style="font:800 18px sans-serif;fill:#475569">+</text>
+
+  <rect x="242" y="102" width="206" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="345" y="129" text-anchor="middle" style="font:700 12px Consolas,monospace;fill:#92400e">🧂 Salt ngẫu nhiên (riêng từng user)</text>
+
+  <path d="M248 146 L248 176" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="48" y="178" width="400" height="44" rx="8" fill="#0f172a"/>
+  <text x="248" y="205" text-anchor="middle" style="font:700 12px Consolas,monospace;fill:#38bdf8">Argon2id / bcrypt / SHA-256 (Hàm 1 chiều)</text>
+
+  <path d="M248 222 L248 250" stroke="#059669" stroke-width="2.5"/>
+  <rect x="48" y="252" width="400" height="72" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="64" y="274" style="font:700 11.5px Consolas,monospace;fill:#065f46">$argon2id$v=19$salt=9a7f...$hash=e3b0c442...</text>
+  <text x="64" y="295" style="font:600 11.5px 'Segoe UI',sans-serif;fill:#047857">✓ Chống Rainbow Table (trùng mật khẩu vẫn khác hash)</text>
+  <text x="64" y="313" style="font:600 11.5px 'Segoe UI',sans-serif;fill:#047857">✓ Hiệu ứng Tuyết lở: đổi 1 ký tự → đổi ~50% số bit</text>
+
+  <!-- Right: MFA 3 Factors -->
+  <rect x="488" y="58" width="404" height="286" rx="14" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.6"/>
+  <text x="508" y="86" style="font:700 14px 'Segoe UI',sans-serif;fill:#047857">2. Xác thực Đa yếu tố (MFA — Kết hợp ≥ 2 lớp)</text>
+
+  <rect x="508" y="104" width="364" height="66" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="524" y="128" style="font:700 13px 'Segoe UI',sans-serif;fill:#1d4ed8">🧠 Thứ bạn BIẾT (Knowledge)</text>
+  <text x="524" y="149" style="font:500 12px 'Segoe UI',sans-serif;fill:#334155">Mật khẩu mạnh ≥ 12 ký tự (Passphrase), mã PIN.</text>
+
+  <rect x="508" y="182" width="364" height="66" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="524" y="206" style="font:700 13px 'Segoe UI',sans-serif;fill:#6d28d9">📱 Thứ bạn CÓ (Possession)</text>
+  <text x="524" y="227" style="font:500 12px 'Segoe UI',sans-serif;fill:#334155">Ứng dụng Authenticator (TOTP) · Khóa cứng FIDO2/Passkey.</text>
+
+  <rect x="508" y="260" width="364" height="66" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="524" y="284" style="font:700 13px 'Segoe UI',sans-serif;fill:#047857">👆 ĐẶC ĐIỂM của bạn (Inherence)</text>
+  <text x="524" y="305" style="font:500 12px 'Segoe UI',sans-serif;fill:#334155">Vân tay, FaceID — gắn kết phần cứng bảo mật chống Phishing.</text>
+</svg>

@@ -28,17 +28,19 @@
               </div>
             </div>
 
-            <!-- Interactive Quick Password Check Widget -->
-            <div class="sl-hero-widget">
-              <div class="flex justify-between items-center mb-1">
-                <strong style="font-size:.95rem;color:#fff">⚡ Thử nhanh: Kiểm tra độ mạnh mật khẩu</strong>
-                <span class="badge badge-ai" style="background:rgba(167,139,250,.22);color:#e9d5ff">Live Entropy</span>
+            <!-- Visual Cyber Lab Illustration + Live Password Widget -->
+            <div class="form-grid" style="gap:.85rem">
+              <img src="assets/images/hero-cyber-lab.svg" alt="Minh họa Trung tâm Thực hành An toàn thông tin SecureLearn" style="border-radius:14px;border:1px solid rgba(148,163,184,.28);box-shadow:0 14px 32px rgba(0,0,0,.35)">
+              <div class="sl-hero-widget">
+                <div class="flex justify-between items-center mb-1">
+                  <strong style="font-size:.92rem;color:#fff">⚡ Thử nhanh: Kiểm tra độ mạnh mật khẩu</strong>
+                  <span class="badge badge-ai" style="background:rgba(167,139,250,.22);color:#e9d5ff">Live Entropy</span>
+                </div>
+                <label for="hero-pwd-input" class="sr-only">Mật khẩu thử nghiệm</label>
+                <input id="hero-pwd-input" type="text" class="input" placeholder="VD: 123456 hoặc TraDa#HaNoi!2026" autocomplete="off">
+                <div class="meter mt-1"><span id="hero-pwd-bar" style="width:0%"></span></div>
+                <div id="hero-pwd-result" class="text-sm mt-1" style="color:#e2e8f0">Nhập mật khẩu để hệ thống tính Entropy (bits) &amp; thời gian bẻ khóa.</div>
               </div>
-              <p style="font-size:.82rem;color:#cbd5e1;margin:0 0 .65rem">Nhập thử một mật khẩu giả định (không dùng mật khẩu thật) để xem ước tính thời gian bẻ khóa Brute-Force:</p>
-              <label for="hero-pwd-input" class="sr-only">Mật khẩu thử nghiệm</label>
-              <input id="hero-pwd-input" type="text" class="input" placeholder="VD: 123456 hoặc TraDa#HaNoi!2026" autocomplete="off">
-              <div class="meter mt-1"><span id="hero-pwd-bar" style="width:0%"></span></div>
-              <div id="hero-pwd-result" class="text-sm mt-1" style="color:#e2e8f0">Nhập mật khẩu để hệ thống tính Entropy (bits) &amp; thời gian bẻ khóa.</div>
             </div>
           </div>
         </section>

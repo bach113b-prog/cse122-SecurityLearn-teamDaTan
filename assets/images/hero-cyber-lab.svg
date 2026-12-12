@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="680" height="390" role="img" aria-label="Minh họa Trung tâm Thực hành An toàn thông tin SecureLearn">
+  <defs>
+    <linearGradient id="bgHero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071126"/>
+      <stop offset="55%" stop-color="#0f2554"/>
+      <stop offset="100%" stop-color="#082f49"/>
+    </linearGradient>
+    <linearGradient id="shieldG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="safeG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <pattern id="gridHero" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="680" height="390" rx="20" fill="url(#bgHero)"/>
+  <rect width="680" height="390" rx="20" fill="url(#gridHero)"/>
+
+  <!-- Glow orbs -->
+  <circle cx="530" cy="80" r="95" fill="#38bdf8" fill-opacity="0.14"/>
+  <circle cx="130" cy="310" r="110" fill="#8b5cf6" fill-opacity="0.14"/>
+
+  <!-- Mini Browser Window (Left) -->
+  <rect x="24" y="28" width="356" height="218" rx="14" fill="#0b152b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="24" y="28" width="356" height="34" rx="14" fill="#17233b"/>
+  <circle cx="44" cy="45" r="5" fill="#fb7185"/><circle cx="60" cy="45" r="5" fill="#fbbf24"/><circle cx="76" cy="45" r="5" fill="#34d399"/>
+  <rect x="96" y="36" width="214" height="18" rx="9" fill="#0b152b"/>
+  <text x="108" y="48" style="font:600 10px Consolas,monospace;fill:#38bdf8">sandbox://tlu-bank.lab/login</text>
+  <rect x="318" y="36" width="52" height="18" rx="9" fill="#7f1d1d"/>
+  <text x="344" y="48" text-anchor="middle" style="font:700 9px 'Segoe UI',sans-serif;fill:#fecdd3">LIVE LAB</text>
+
+  <!-- Terminal SQLi Live Preview inside window -->
+  <text x="40" y="84" style="font:700 12px 'Segoe UI',sans-serif;fill:#e2e8f0">⚡ Thực hành Khai thác Trực tiếp (SQLi / XSS / CSRF)</text>
+  <rect x="40" y="96" width="324" height="44" rx="8" fill="#050b16" stroke="#1e293b"/>
+  <text x="52" y="114" style="font:600 10.5px Consolas,monospace;fill:#93c5fd">SELECT * FROM users WHERE user='</text>
+  <text x="52" y="130" style="font:700 11px Consolas,monospace;fill:#fb7185">' OR '1'='1' --</text>
+  <text x="164" y="130" style="font:600 10.5px Consolas,monospace;fill:#64748b">' AND pass='...'</text>
+
+  <!-- Exploit Result Badge -->
+  <rect x="40" y="152" width="156" height="76" rx="10" fill="#3f1020" stroke="#fb7185" stroke-opacity="0.6"/>
+  <text x="52" y="172" style="font:700 10.5px 'Segoe UI',sans-serif;fill:#fda4af">🔴 KHI CÓ LỖ HỔNG</text>
+  <text x="52" y="190" style="font:600 10px Consolas,monospace;fill:#fecdd3">200 OK · Admin Bypass!</text>
+  <text x="52" y="210" style="font:700 9.5px Consolas,monospace;fill:#fde047">🚩 FLAG{SQLI_2026}</text>
+
+  <rect x="208" y="152" width="156" height="76" rx="10" fill="#063529" stroke="#34d399" stroke-opacity="0.6"/>
+  <text x="220" y="172" style="font:700 10.5px 'Segoe UI',sans-serif;fill:#6ee7b7">🟢 KHI ĐÃ VÁ LỖI</text>
+  <text x="220" y="190" style="font:600 10px Consolas,monospace;fill:#a7f3d0">Prepared Statement (?)</text>
+  <text x="220" y="210" style="font:700 9.5px Consolas,monospace;fill:#34d399">🛡️ BLOCKED (0 rows)</text>
+
+  <!-- Center Shield Emblem (Right Top) -->
+  <g transform="translate(462, 40)">
+    <circle cx="84" cy="84" r="76" fill="#0ea5e9" fill-opacity="0.12" stroke="#38bdf8" stroke-dasharray="6 5"/>
+    <path d="M84 18 L138 40 V86 C138 122 115 150 84 162 C53 150 30 122 30 86 V40 Z" fill="url(#shieldG)" stroke="#bae6fd" stroke-width="2"/>
+    <path d="M84 34 L124 50 V84 C124 112 106 134 84 144 C62 134 44 112 44 84 V50 Z" fill="#0f172a" fill-opacity="0.32"/>
+    <rect x="65" y="80" width="38" height="32" rx="7" fill="#ffffff"/>
+    <path d="M72 80 V70 C72 63 77 58 84 58 C91 58 96 63 96 70 V80" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="84" cy="94" r="4" fill="#1d4ed8"/>
+  </g>
+
+  <!-- Bottom Live Telemetry Cards -->
+  <rect x="24" y="264" width="200" height="98" rx="12" fill="#0e1b33" stroke="#1e3a8a"/>
+  <text x="40" y="288" style="font:700 12px 'Segoe UI',sans-serif;fill:#38bdf8">🔐 Crypto &amp; SHA-256</text>
+  <text x="40" y="310" style="font:600 10px Consolas,monospace;fill:#cbd5e1">AES-256-GCM · RSA · Salt</text>
+  <rect x="40" y="324" width="168" height="8" rx="4" fill="#1e293b"/>
+  <rect x="40" y="324" width="142" height="8" rx="4" fill="url(#safeG)"/>
+  <text x="40" y="348" style="font:600 10px 'Segoe UI',sans-serif;fill:#6ee7b7">Avalanche: 50.4% bit đổi</text>
+
+  <rect x="240" y="264" width="200" height="98" rx="12" fill="#0e1b33" stroke="#1e3a8a"/>
+  <text x="256" y="288" style="font:700 12px 'Segoe UI',sans-serif;fill:#fbbf24">🛡️ Phishing &amp; Header</text>
+  <text x="256" y="310" style="font:600 10px Consolas,monospace;fill:#cbd5e1">SPF: FAIL · DMARC: reject</text>
+  <text x="256" y="330" style="font:600 10px Consolas,monospace;fill:#fda4af">url: vcb-verify.tk ⚠</text>
+  <text x="256" y="348" style="font:600 10px 'Segoe UI',sans-serif;fill:#fcd34d">Soi URL &amp; Chống lừa đảo</text>
+
+  <rect x="456" y="264" width="200" height="98" rx="12" fill="#0e1b33" stroke="#1e3a8a"/>
+  <text x="472" y="288" style="font:700 12px 'Segoe UI',sans-serif;fill:#c4b5fd">✨ 3 Trợ lý AI Bảo mật</text>
+  <text x="472" y="310" style="font:600 10px 'Segoe UI',sans-serif;fill:#cbd5e1">• AI-1 Password Entropy</text>
+  <text x="472" y="328" style="font:600 10px 'Segoe UI',sans-serif;fill:#cbd5e1">• AI-2 Attack Explainer</text>
+  <text x="472" y="346" style="font:600 10px 'Segoe UI',sans-serif;fill:#cbd5e1">• AI-3 Defense Layers</text>
+</svg>

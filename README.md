@@ -6,12 +6,12 @@
 
 ---
 
-## 1. Giới thiệu & Điểm nhấn Sáng tạo (Mục 11 & Mục 12)
+## 1. Giới thiệu & Điểm nhấn Sáng tạo (Mục 11 & Mục 12 — Bản nâng cấp v2.0)
 **SecureLearn** giải quyết 4 bài toán cốt lõi trong dạy – học An toàn thông tin đại học bằng **4 phương pháp truyền đạt kiến thức trực quan**:
-1. **Attack Simulation (`student-attack-sim.html`):** Mô phỏng từng bước 6 loại tấn công kinh điển (SQL Injection, Phishing, Brute-Force, Stored XSS, CSRF, MitM) trên sơ đồ mạng 5 nút với dữ liệu Payload thử nghiệm an toàn (`escapeHtml`), điều khiển Tiến/Lùi/Tự động và công tắc so sánh trực tiếp **Có lỗ hổng vs Đã phòng thủ**.
-2. **Security Awareness (`student-security-awareness.html`):** Giao diện hộp thư Email giả lập kèm **Link Inspector (Soi URL đích thật)**, phát hiện tên miền typosquatting, đuôi tệp kép `.pdf.exe`, chọn Red Flags, xem giải thích tức thì hoặc nộp bài cho Giảng viên chấm điểm.
-3. **Crypto & Auth Lab (`student-crypto-auth.html`):** Thực hành Mã hóa đối xứng (Caesar), Bất đối xứng & Chữ ký số (sửa 1 ký tự làm hỏng chữ ký), Hàm băm **SHA-256 thật bằng Web Crypto API** đo `% bit` Hiệu ứng Tuyết lở (Avalanche Effect) + Salting, Cây mật khẩu đối chiếu `passwordPolicies`, và Ma trận Xác thực Đa yếu tố (MFA Matrix).
-4. **Phòng thủ, Checklist & Flashcard 3D (`student-defense-guide.html`):** Thẻ Flashcard 3D lật mặt, Minigame đố nhanh 60 giây, Checklist phòng thủ 4 nhóm và Quy trình ứng phó sự cố 6 bước **PICERL**.
+1. **Live Exploitation Sandbox (`student-attack-sim.html`):** Sinh viên **trực tiếp thực hành khai thác lỗ hổng** trên 6 ứng dụng web mục tiêu giả lập (SQL Injection Auth Bypass & UNION SELECT, Stored XSS đánh cắp Cookie về Webhook, Hydra-Sim Brute-Force vs Rate-Limit 429, Phishing Header/OTP Relay vs FIDO2, CSRF chuyển khoản ngầm vs Token, Wireshark-Sim MitM HTTP vs TLS 1.3), nhận cờ chiến thắng `🚩 FLAG{...}` và bật chế độ **🟢 Đã vá Phòng thủ** kiểm chứng trực tiếp.
+2. **Bài giảng Chuyên sâu Rộng rãi (`student-lessons.html`):** 10 bài giảng chuẩn đại học kèm **8 hình ảnh sơ đồ kỹ thuật SVG**, bảng so sánh, đối chiếu mã nguồn Lỗi vs An toàn, Case Study thực tế, Mini-Quiz kiểm tra tại chỗ và nút **↔️ Chế độ Đọc Rộng**.
+3. **Security Awareness (`student-security-awareness.html`):** Giao diện hộp thư Email giả lập kèm **Link Inspector (Soi URL đích thật)**, sơ đồ 4 dấu hiệu Phishing, phân loại An toàn / Nghi ngờ / Nguy hiểm có giải thích và nộp bài chấm điểm.
+4. **Crypto & Auth Lab (`student-crypto-auth.html`) & Phòng thủ/Flashcard (`student-defense-guide.html`):** Mã hóa **AES-256-GCM thật (Web Crypto API)**, Caesar, Chữ ký số RSA, Hàm băm **SHA-256 đo Hiệu ứng Tuyết lở**, Cây mật khẩu AI-1, Ma trận MFA, Flashcard 3D + Minigame 60s và Playbook 6 bước **PICERL**.
 
 **Tích hợp đầy đủ 3 tính năng AI mô phỏng ở Frontend (Mục 12):**
 - **AI-1 (`AI Password Strength & Guidance`):** Đánh giá mật khẩu, tính Entropy & sinh Passphrase mạnh tại `student-crypto-auth.html`.

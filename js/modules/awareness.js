@@ -5,7 +5,7 @@
  * Lưu nháp / Nộp bài chấm điểm vào submissions + Trợ lý AI-2 (AI Attack Explainer).
  */
 
-import { api, escapeHtml, getUiStateOverride } from '../api.js';
+import { api, escapeHtml, getUiStateOverride, url } from '../api.js';
 import { requireRole } from '../auth.js';
 import { explainAttackWithAI, logAiDecision } from '../ai-assistant.js';
 import {
@@ -193,21 +193,28 @@ async function initAwareness(user) {
         </div>
 
         <!-- Sidebar AI-2: AI Attack Explainer -->
-        <aside class="ai-box" aria-labelledby="ai2-heading">
-          <h2 id="ai2-heading" class="card-title">✨ AI-2: AI Attack Explainer</h2>
-          <p class="text-sm text-muted mt-1">Dán nội dung một email, SMS hoặc tình huống đáng ngờ (ví dụ "email nhận việc yêu cầu nhập mật khẩu") để AI phân tích dấu hiệu lừa đảo.</p>
+        <div>
+          <aside class="ai-box" aria-labelledby="ai2-heading">
+            <h2 id="ai2-heading" class="card-title">✨ AI-2: AI Attack Explainer</h2>
+            <p class="text-sm text-muted mt-1">Dán nội dung một email, SMS hoặc tình huống đáng ngờ (ví dụ "email nhận việc yêu cầu nhập mật khẩu") để AI phân tích dấu hiệu lừa đảo.</p>
 
-          <div class="field mt-1">
-            <label for="ai2-input" class="sr-only">Nội dung tình huống cần phân tích</label>
-            <textarea id="ai2-input" class="textarea" placeholder="Nhập hoặc bấm nạp nhanh từ tình huống hiện tại...">${escapeHtml(ai2Text)}</textarea>
-          </div>
-          <div class="flex flex-wrap gap-1 mt-1">
-            <button type="button" class="btn btn-sm btn-ai" id="ai2-run">✨ Phân tích bằng AI-2</button>
-            <button type="button" class="btn btn-sm" id="ai2-fill-current">Nạp tình huống đang xem</button>
-            <button type="button" class="btn btn-sm" id="ai2-fail-test">Test AI thiếu dữ liệu</button>
-          </div>
-          <div id="ai2-output"></div>
-        </aside>
+            <div class="field mt-1">
+              <label for="ai2-input" class="sr-only">Nội dung tình huống cần phân tích</label>
+              <textarea id="ai2-input" class="textarea" placeholder="Nhập hoặc bấm nạp nhanh từ tình huống hiện tại...">${escapeHtml(ai2Text)}</textarea>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-1">
+              <button type="button" class="btn btn-sm btn-ai" id="ai2-run">✨ Phân tích bằng AI-2</button>
+              <button type="button" class="btn btn-sm" id="ai2-fill-current">Nạp tình huống đang xem</button>
+              <button type="button" class="btn btn-sm" id="ai2-fail-test">Test AI thiếu dữ liệu</button>
+            </div>
+            <div id="ai2-output"></div>
+          </aside>
+
+          <figure class="lesson-figure mt-2" style="padding:.75rem">
+            <img src="${url('assets/images/phishing-bruteforce-diagram.svg')}" alt="Sơ đồ 4 dấu hiệu nhận diện Email Phishing">
+            <figcaption>Tham khảo nhanh: 4 dấu hiệu đỏ (Red Flags) nhận diện Email Phishing</figcaption>
+          </figure>
+        </div>
       </div>
     `;
 
