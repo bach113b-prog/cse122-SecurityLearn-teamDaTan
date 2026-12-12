@@ -1,0 +1,77 @@
+{
+  "flashcards": [
+    { "id": 1, "chapter": "Chương 1", "term": "Tam giác CIA (CIA Triad)", "definition": "Ba trụ cột cốt lõi của An toàn thông tin: Confidentiality (Tính bí mật), Integrity (Tính toàn vẹn), Availability (Tính sẵn sàng).", "example": "Mã hóa bảo vệ tính bí mật, hàm băm bảo vệ tính toàn vẹn, dự phòng máy chủ bảo vệ tính sẵn sàng." },
+    { "id": 2, "chapter": "Chương 2", "term": "Mã hóa đối xứng (Symmetric Encryption)", "definition": "Sử dụng cùng một khóa bí mật (Secret Key) cho cả quá trình mã hóa và giải mã. Tốc độ rất nhanh, phù hợp dữ liệu lớn.", "example": "AES-256, ChaCha20. Thách thức lớn nhất là phân phối khóa an toàn." },
+    { "id": 3, "chapter": "Chương 2", "term": "Mã hóa bất đối xứng (Asymmetric Encryption)", "definition": "Sử dụng cặp khóa gồm Khóa công khai (Public Key) để mã hóa và Khóa bí mật (Private Key) để giải mã.", "example": "RSA, ECC. Dùng trong trao đổi khóa TLS/HTTPS và chữ ký số." },
+    { "id": 4, "chapter": "Chương 2", "term": "Chữ ký số (Digital Signature)", "definition": "Ký bằng Private Key của người gửi lên giá trị băm của thông điệp, giúp xác thực nguồn gốc, toàn vẹn và chống chối bỏ.", "example": "Hóa đơn điện tử, xác thực gói cập nhật phần mềm." },
+    { "id": 5, "chapter": "Chương 3", "term": "Hàm băm mật mã (Cryptographic Hash)", "definition": "Hàm một chiều biến dữ liệu độ dài bất kỳ thành chuỗi băm cố định; không thể dịch ngược và có hiệu ứng tuyết lở (Avalanche Effect).", "example": "SHA-256, SHA-3. Không dùng MD5 hoặc SHA-1 cho bảo mật hiện đại." },
+    { "id": 6, "chapter": "Chương 3", "term": "Salt trong lưu trữ mật khẩu", "definition": "Chuỗi ngẫu nhiên duy nhất cho từng người dùng được ghép vào mật khẩu trước khi băm để chống tấn công Rainbow Table.", "example": "bcrypt và Argon2id tự động sinh salt và tăng chi phí tính toán." },
+    { "id": 7, "chapter": "Chương 3", "term": "Xác thực đa yếu tố (MFA / 2FA)", "definition": "Kết hợp ít nhất 2 trong 3 nhóm yếu tố: Thứ bạn biết (mật khẩu), Thứ bạn có (ứng dụng TOTP/FIDO2), Đặc điểm của bạn (sinh trắc học).", "example": "Mật khẩu + khóa cứng FIDO2/Passkey chống Phishing hiệu quả nhất." },
+    { "id": 8, "chapter": "Chương 4", "term": "SQL Injection (SQLi)", "definition": "Lỗ hổng xảy ra khi dữ liệu người dùng được ghép trực tiếp vào câu lệnh SQL, cho phép kẻ tấn công thay đổi logic truy vấn.", "example": "Phòng thủ chuẩn: Prepared Statements (Parameterized Queries)." },
+    { "id": 9, "chapter": "Chương 4", "term": "Cross-Site Scripting (XSS)", "definition": "Kẻ tấn công chèn mã JavaScript độc hại vào trang web để chạy trên trình duyệt nạn nhân, đánh cắp Cookie hoặc chiếm phiên.", "example": "Phòng thủ: Output Encoding (escapeHtml), Content-Security-Policy (CSP), HttpOnly Cookie." },
+    { "id": 10, "chapter": "Chương 4", "term": "CSRF (Cross-Site Request Forgery)", "definition": "Ép trình duyệt của nạn nhân đang đăng nhập gửi yêu cầu trái phép (đổi mật khẩu, chuyển tiền) tới máy chủ tin cậy.", "example": "Phòng thủ: Anti-CSRF Token ngẫu nhiên + thuộc tính Cookie SameSite=Lax/Strict." },
+    { "id": 11, "chapter": "Chương 5", "term": "Phishing & Spear Phishing", "definition": "Tấn công lừa đảo giả mạo tổ chức uy tín qua email/SMS/web nhằm đánh cắp mật khẩu, mã OTP hoặc dụ tải mã độc.", "example": "Tên miền typosquatting như vietcombank-verify.tk thay vì vietcombank.com.vn." },
+    { "id": 12, "chapter": "Chương 5", "term": "Brute-Force & Credential Stuffing", "definition": "Thử hàng loạt mật khẩu tự động hoặc dùng danh sách tài khoản bị rò rỉ từ dịch vụ khác để đăng nhập trái phép.", "example": "Phòng thủ: Rate Limiting, khóa tạm tài khoản, CAPTCHA, MFA và mật khẩu duy nhất." },
+    { "id": 13, "chapter": "Chương 6", "term": "Nguyên tắc Đặc quyền tối thiểu (Least Privilege)", "definition": "Chỉ cấp cho người dùng, tài khoản CSDL hoặc tiến trình đúng quyền tối thiểu cần thiết để thực hiện công việc.", "example": "Tài khoản kết nối web chỉ có quyền SELECT/INSERT trên bảng cần thiết, không dùng quyền root/sa." },
+    { "id": 14, "chapter": "Chương 6", "term": "Zero Trust Architecture", "definition": "Mô hình bảo mật 'Không tin cậy mặc định, luôn xác minh' (Never Trust, Always Verify) mọi yêu cầu dù nằm trong mạng nội bộ.", "example": "Xác thực mạnh từng phiên, phân đoạn mạng và giám sát liên tục." }
+  ],
+  "quickQuiz": [
+    { "q": "Biện pháp chuẩn và hiệu quả nhất để phòng chống SQL Injection là gì?", "options": ["Dùng Prepared Statements (Tham số hóa truy vấn)", "Ẩn thanh địa chỉ trình duyệt", "Đổi tên bảng trong CSDL", "Chỉ kiểm tra bằng JavaScript ở trình duyệt"], "answerIndex": 0, "explain": "Prepared Statement tách biệt mã lệnh SQL và dữ liệu tham số nên payload không thể bị thực thi như lệnh SQL." },
+    { "q": "Tại sao không nên lưu mật khẩu bằng mã hóa đối xứng hay SHA-256 không có Salt?", "options": ["Vì dễ bị tấn công Rainbow Table và dò mật khẩu tốc độ cao", "Vì SHA-256 quá chậm", "Vì trình duyệt không hỗ trợ", "Vì mật khẩu quá ngắn"], "answerIndex": 0, "explain": "Cần dùng thuật toán băm chậm có Salt như Argon2id hoặc bcrypt để chống Rainbow Table và Brute-Force GPU." },
+    { "q": "Cơ chế nào giúp ngăn mã JavaScript độc hại (XSS) đọc được Session Cookie?", "options": ["Cờ HttpOnly trên Cookie", "Đặt tên Cookie thật dài", "Lưu token trong localStorage", "Tắt HTTPS"], "answerIndex": 0, "explain": "Thuộc tính HttpOnly ngăn JavaScript truy cập document.cookie, kết hợp Output Encoding và CSP." },
+    { "q": "Khi nhận email báo 'Tài khoản bị khóa sau 15 phút, bấm link nhập OTP', bạn cần làm gì?", "options": ["Không bấm link, kiểm tra tên miền người gửi và liên hệ kênh chính thức", "Bấm vào xem thử rồi đóng", "Nhập mật khẩu cũ để thử", "Chuyển tiếp cho bạn bè kiểm tra giúp"], "answerIndex": 0, "explain": "Tạo cảm giác khẩn cấp + đòi mật khẩu/OTP là dấu hiệu kinh điển của tấn công Phishing." },
+    { "q": "Trong Chữ ký số (Digital Signature), người gửi dùng khóa nào để ký lên thông điệp?", "options": ["Private Key của chính người gửi", "Public Key của người nhận", "Mật khẩu Wi-Fi", "Khóa phiên AES công khai"], "answerIndex": 0, "explain": "Người gửi ký bằng Private Key; bất kỳ ai cũng có thể dùng Public Key của người gửi để xác minh tính toàn vẹn và nguồn gốc." },
+    { "q": "Yếu tố xác thực 2 lớp nào có khả năng chống Phishing web giả mạo mạnh nhất?", "options": ["Khóa bảo mật phần cứng FIDO2 / Passkey", "Mã OTP gửi qua tin nhắn SMS", "Câu hỏi bảo mật ngày sinh", "Mã PIN 4 chữ số"], "answerIndex": 0, "explain": "FIDO2/WebAuthn ràng buộc xác thực mật mã với đúng tên miền (origin) thật nên không thể bị lừa qua trang giả mạo." },
+    { "q": "Trong quy trình Ứng phó sự cố PICERL, bước 'Cô lập (Containment)' có mục đích gì?", "options": ["Ngăn sự cố lây lan rộng hơn trước khi tiến hành diệt trừ", "Xóa sạch toàn bộ log máy chủ", "Cài lại hệ điều hành ngay lập tức mà không thu thập chứng cứ", "Công bố mật khẩu cho người dùng"], "answerIndex": 0, "explain": "Cô lập giúp khoanh vùng máy/tài khoản bị xâm nhập để hạn chế thiệt hại và giữ nguyên chứng cứ điều tra." },
+    { "q": "Tính chất 'Hiệu ứng tuyết lở (Avalanche Effect)' của hàm băm SHA-256 nghĩa là gì?", "options": ["Chỉ đổi 1 bit đầu vào làm thay đổi khoảng 50% số bit đầu ra", "Chuỗi băm dài gấp đôi đầu vào", "Có thể giải mã ngược khi biết độ dài", "Hai chuỗi khác nhau luôn ra cùng mã băm"], "answerIndex": 0, "explain": "Thay đổi cực nhỏ ở đầu vào tạo ra mã băm hoàn toàn khác biệt, giúp phát hiện ngay lập tức mọi hành vi sửa đổi dữ liệu." }
+  ],
+  "defenseChecklists": [
+    {
+      "groupId": "account",
+      "groupTitle": "1. Bảo vệ Tài khoản & Xác thực",
+      "items": [
+        { "id": "chk-1", "text": "Sử dụng mật khẩu tối thiểu 12 ký tự, không dùng lại giữa các dịch vụ", "level": "Bắt buộc" },
+        { "id": "chk-2", "text": "Bật xác thực đa yếu tố (2FA/TOTP hoặc Passkey) cho Email, GitHub và Ngân hàng", "level": "Bắt buộc" },
+        { "id": "chk-3", "text": "Sử dụng trình quản lý mật khẩu (Password Manager) và lưu mã khôi phục ngoại tuyến", "level": "Khuyến nghị" },
+        { "id": "chk-4", "text": "Kiểm tra định kỳ các thiết bị đang đăng nhập và thu hồi phiên lạ", "level": "Khuyến nghị" }
+      ]
+    },
+    {
+      "groupId": "phishing",
+      "groupTitle": "2. Phòng chống Lừa đảo (Phishing & Social Engineering)",
+      "items": [
+        { "id": "chk-5", "text": "Luôn soi kỹ địa chỉ email người gửi và tên miền gốc trước khi bấm liên kết", "level": "Bắt buộc" },
+        { "id": "chk-6", "text": "Không bao giờ cung cấp mật khẩu, mã OTP qua email, điện thoại hay biểu mẫu lạ", "level": "Bắt buộc" },
+        { "id": "chk-7", "text": "Cảnh giác với tệp đính kèm có đuôi kép (.pdf.exe, .docx.scr) hoặc file nén đặt mật khẩu", "level": "Bắt buộc" },
+        { "id": "chk-8", "text": "Xác minh qua kênh chính thức khi nhận yêu cầu chuyển tiền hoặc thao tác khẩn cấp", "level": "Khuyến nghị" }
+      ]
+    },
+    {
+      "groupId": "webdev",
+      "groupTitle": "3. Lập trình Web An toàn (OWASP Top 10)",
+      "items": [
+        { "id": "chk-9", "text": "Dùng Prepared Statements / ORM tham số hóa cho mọi truy vấn CSDL", "level": "Bắt buộc" },
+        { "id": "chk-10", "text": "Thực hiện Output Encoding (escapeHtml) và cấu hình Content-Security-Policy (CSP) chống XSS", "level": "Bắt buộc" },
+        { "id": "chk-11", "text": "Áp dụng Anti-CSRF Token, Cookie HttpOnly + Secure + SameSite và Rate-Limiting", "level": "Bắt buộc" },
+        { "id": "chk-12", "text": "Kiểm tra phân quyền phía máy chủ (Server-side RBAC) trên mọi API nghiệp vụ", "level": "Khuyến nghị" }
+      ]
+    },
+    {
+      "groupId": "network",
+      "groupTitle": "4. Thiết bị, Mạng & Sao lưu Dữ liệu",
+      "items": [
+        { "id": "chk-13", "text": "Luôn cập nhật bản vá hệ điều hành, trình duyệt và thư viện phụ thuộc", "level": "Bắt buộc" },
+        { "id": "chk-14", "text": "Không đăng nhập tài khoản nhạy cảm qua mạng Wi-Fi công cộng không có HTTPS/VPN", "level": "Khuyến nghị" },
+        { "id": "chk-15", "text": "Áp dụng sao lưu dữ liệu theo quy tắc 3-2-1 để sẵn sàng khôi phục trước Ransomware", "level": "Khuyến nghị" }
+      ]
+    }
+  ],
+  "incidentPlaybook": [
+    { "step": 1, "code": "P", "name": "Chuẩn bị (Preparation)", "summary": "Xây dựng chính sách, sao lưu định kỳ, phân quyền chuẩn, thiết lập hệ thống ghi nhật ký (SIEM/Log) và diễn tập trước khi sự cố xảy ra.", "actions": ["Lập danh sách liên hệ đội ứng phó (CSIRT/IT)", "Sao lưu ngoại tuyến (3-2-1) và kiểm thử khôi phục", "Cấu hình cảnh báo đăng nhập bất thường"] },
+    { "step": 2, "code": "I", "name": "Nhận diện (Identification)", "summary": "Phát hiện và xác nhận dấu hiệu bất thường từ log, cảnh báo IDS/WAF hoặc báo cáo của người dùng.", "actions": ["Xác minh xem đây là sự cố thật hay cảnh báo giả", "Xác định phạm vi ảnh hưởng: tài khoản, máy chủ, dữ liệu nào bị lộ", "Ghi nhận mốc thời gian và lưu trữ chứng cứ log nguyên vẹn"] },
+    { "step": 3, "code": "C", "name": "Cô lập (Containment)", "summary": "Ngăn chặn kẻ tấn công tiếp tục mở rộng phạm vi xâm nhập mà không phá hủy chứng cứ điều tra.", "actions": ["Tạm khóa tài khoản bị xâm nhập và thu hồi toàn bộ phiên đăng nhập", "Ngắt kết nối mạng phân đoạn bị nhiễm mã độc", "Bật quy tắc chặn IP/Payload khẩn cấp trên WAF/Firewall"] },
+    { "step": 4, "code": "E", "name": "Xử lý & Diệt trừ (Eradication)", "summary": "Loại bỏ tận gốc nguyên nhân gây ra sự cố: vá lỗ hổng, xóa mã độc, xoay vòng toàn bộ khóa/mật khẩu bị ảnh hưởng.", "actions": ["Vá lỗi mã nguồn (ví dụ đổi sang Prepared Statement / escapeHtml)", "Quét và gỡ bỏ hoàn toàn mã độc, tài khoản backdoor", "Đặt lại mật khẩu, API Key, chứng chỉ số có nguy cơ rò rỉ"] },
+    { "step": 5, "code": "R", "name": "Khôi phục (Recovery)", "summary": "Đưa hệ thống trở lại hoạt động bình thường một cách có kiểm soát từ bản sao lưu sạch và giám sát chặt chẽ.", "actions": ["Khôi phục dữ liệu từ bản backup sạch gần nhất", "Kiểm thử chức năng và bảo mật trước khi mở lại truy cập", "Giám sát log chuyên sâu 24–72 giờ sau khôi phục"] },
+    { "step": 6, "code": "L", "name": "Rút kinh nghiệm (Lessons Learned)", "summary": "Tổng kết báo cáo sự cố, cập nhật quy trình phòng thủ và đào tạo lại nhận thức bảo mật cho người dùng.", "actions": ["Viết báo cáo hậu kiểm (Post-mortem) trong vòng 1 tuần", "Cập nhật kịch bản diễn tập và câu hỏi nhận thức mới", "Cải thiện chính sách mật khẩu và giám sát tự động"] }
+  ]
+}
