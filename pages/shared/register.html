@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../../">
+  <title>Đăng ký Tài khoản Sinh viên — SecureLearn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="shared-register">
+  <header id="sl-header"></header>
+
+  <div class="sl-shell no-sidebar">
+    <main class="sl-main">
+      <div class="auth-wrap">
+        <section class="card">
+          <h1 style="margin:0;font-size:1.35rem">✍️ Đăng ký Tài khoản Sinh viên</h1>
+          <p class="text-sm text-muted mt-1">Mật khẩu được kiểm tra trực tiếp theo Chính sách Mật khẩu đang kích hoạt trong <code>passwordPolicies</code>.</p>
+
+          <div id="reg-alert" class="mt-1"></div>
+
+          <form id="register-form" class="form-grid mt-2" novalidate>
+            <div class="field">
+              <label for="reg-name">Họ và tên <span class="req">*</span></label>
+              <input id="reg-name" name="name" type="text" class="input" placeholder="VD: Nguyễn Minh Anh">
+              <span class="field-error" data-error-for="name"></span>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="reg-code">Mã sinh viên <span class="req">*</span></label>
+                <input id="reg-code" name="code" type="text" class="input" placeholder="VD: 2551271200">
+                <span class="field-error" data-error-for="code"></span>
+              </div>
+              <div class="field">
+                <label for="reg-dept">Lớp học phần</label>
+                <input id="reg-dept" name="department" type="text" class="input" value="Lớp 67CNTT-ATTT">
+              </div>
+            </div>
+            <div class="field">
+              <label for="reg-email">Email sinh viên <span class="req">*</span></label>
+              <input id="reg-email" name="email" type="email" class="input" placeholder="mssv@e.tlu.edu.vn">
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+            <div class="field">
+              <label for="reg-password">Mật khẩu an toàn <span class="req">*</span></label>
+              <input id="reg-password" name="password" type="password" class="input" placeholder="Tối thiểu 12 ký tự, chữ hoa, số, ký tự đặc biệt">
+              <div class="meter mt-1"><span id="reg-pwd-bar" style="width:0%"></span></div>
+              <div id="reg-pwd-hints" class="text-sm text-muted"></div>
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+            <div class="field">
+              <label for="reg-confirm">Nhập lại mật khẩu <span class="req">*</span></label>
+              <input id="reg-confirm" name="confirmPassword" type="password" class="input" placeholder="Nhập lại mật khẩu khớp ở trên">
+              <span class="field-error" data-error-for="confirmPassword"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Tạo tài khoản &amp; Bắt đầu học</button>
+          </form>
+
+          <p class="text-sm text-muted mt-2" style="text-align:center">Đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer id="sl-footer"></footer>
+  <script type="module" src="../../js/modules/shared.js"></script>
+</body>
+</html>

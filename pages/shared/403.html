@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../../">
+  <title>403 Forbidden — Từ chối Truy cập | SecureLearn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="shared-403">
+  <header id="sl-header"></header>
+
+  <div class="sl-shell no-sidebar">
+    <main class="sl-main">
+      <div class="auth-wrap" style="max-width:600px">
+        <section class="card" style="text-align:center;padding:2rem">
+          <div style="font-size:3rem">🛡️🚫</div>
+          <span class="badge badge-danger mt-1">HTTP 403 · Bị từ chối truy cập (RBAC)</span>
+          <h1 class="mt-1">Bạn không có quyền truy cập trang này</h1>
+          <p id="err403-desc" class="text-muted">Nguyên tắc phân quyền theo vai trò (Role-Based Access Control) đã chặn truy cập trái phép vào tài nguyên này.</p>
+          <div id="err403-actions" class="flex flex-wrap gap-1 mt-2" style="justify-content:center"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer id="sl-footer"></footer>
+  <script type="module" src="../../js/modules/shared.js"></script>
+</body>
+</html>

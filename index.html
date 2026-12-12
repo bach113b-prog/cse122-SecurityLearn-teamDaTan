@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="./">
+  <title>SecureLearn — Hệ thống Giảng dạy &amp; Học tập Môn An toàn thông tin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="visitor-home">
+  <header id="sl-header"></header>
+
+  <div class="sl-shell no-sidebar">
+    <main class="sl-main">
+      <div class="sl-container">
+        <!-- Hero Section -->
+        <section class="sl-hero" aria-label="Giới thiệu hệ thống SecureLearn">
+          <div class="sl-hero-grid">
+            <div>
+              <span class="badge badge-info" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.25)">BTL-24 · Học phần CSE122 · An toàn thông tin</span>
+              <h1>Học An toàn thông tin trực quan qua Mô phỏng Tấn công &amp; Phòng thủ</h1>
+              <p>SecureLearn giúp giảng viên xây dựng học liệu sống động và giúp sinh viên làm chủ kỹ năng phòng chống SQL Injection, Phishing, Brute-Force, XSS, mật mã học &amp; xác thực đa yếu tố ngay trên trình duyệt.</p>
+              <div class="flex flex-wrap gap-1">
+                <a class="btn btn-lg btn-safe" href="pages/visitor/visitor-attack-preview.html">🎯 Xem mô phỏng mẫu miễn phí</a>
+                <a class="btn btn-lg" style="background:#fff;color:#0f172a;border-color:#fff" href="pages/shared/login.html">🔑 Đăng nhập / Demo 4 Vai trò</a>
+                <a class="btn btn-lg" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)" href="design/mockups/design-showcase.html">📐 Xem Mockup &amp; Sitemap</a>
+              </div>
+            </div>
+
+            <!-- Interactive Quick Password Check Widget -->
+            <div class="sl-hero-widget">
+              <div class="flex justify-between items-center mb-1">
+                <strong style="font-size:.95rem;color:#fff">⚡ Thử nhanh: Kiểm tra độ mạnh mật khẩu</strong>
+                <span class="badge badge-ai" style="background:rgba(167,139,250,.22);color:#e9d5ff">Live Entropy</span>
+              </div>
+              <p style="font-size:.82rem;color:#cbd5e1;margin:0 0 .65rem">Nhập thử một mật khẩu giả định (không dùng mật khẩu thật) để xem ước tính thời gian bẻ khóa Brute-Force:</p>
+              <label for="hero-pwd-input" class="sr-only">Mật khẩu thử nghiệm</label>
+              <input id="hero-pwd-input" type="text" class="input" placeholder="VD: 123456 hoặc TraDa#HaNoi!2026" autocomplete="off">
+              <div class="meter mt-1"><span id="hero-pwd-bar" style="width:0%"></span></div>
+              <div id="hero-pwd-result" class="text-sm mt-1" style="color:#e2e8f0">Nhập mật khẩu để hệ thống tính Entropy (bits) &amp; thời gian bẻ khóa.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic KPIs from Mock API -->
+        <section aria-label="Thống kê học liệu" id="home-kpis" class="grid-4 mb-2"></section>
+
+        <!-- 4 Creative Learning Pillars (Mục 11) -->
+        <section class="mt-3" aria-labelledby="pillars-heading">
+          <div class="sl-page-head" style="margin-bottom:.9rem">
+            <div>
+              <h2 id="pillars-heading" style="margin:0;font-size:1.3rem">4 Phương pháp Truyền đạt Kiến thức Trực quan</h2>
+              <p class="sl-page-sub">Điểm nhấn sáng tạo đặc thù cho môn An toàn thông tin (Mục 11)</p>
+            </div>
+            <a class="btn btn-sm" href="pages/visitor/visitor-topic-feedback.html">💡 Đề xuất chủ đề mới →</a>
+          </div>
+          <div class="grid-4">
+            <article class="card">
+              <div class="kpi-icon is-danger mb-1">⚔️</div>
+              <h3 class="card-title">1. Mô phỏng Tấn công / Phòng thủ</h3>
+              <p class="text-sm text-muted">Diễn hoạt từng bước SQLi, Phishing, Brute-Force, XSS, CSRF, MitM với sơ đồ luồng mạng và công tắc so sánh Lỗ hổng vs Phòng thủ.</p>
+              <a class="btn btn-sm mt-1" href="pages/student/student-attack-sim.html">Mở Attack Simulation →</a>
+            </article>
+            <article class="card">
+              <div class="kpi-icon is-warn mb-1">🛡️</div>
+              <h3 class="card-title">2. Bài tập Nhận thức Bảo mật</h3>
+              <p class="text-sm text-muted">Hộp thư Email &amp; Trình soi URL đích giả lập giúp rèn phản xạ nhận diện lừa đảo, phân loại An toàn / Nghi ngờ / Nguy hiểm có giải thích.</p>
+              <a class="btn btn-sm mt-1" href="pages/student/student-security-awareness.html">Mở Security Awareness →</a>
+            </article>
+            <article class="card">
+              <div class="kpi-icon is-safe mb-1">🔐</div>
+              <h3 class="card-title">3. Crypto &amp; Auth Lab</h3>
+              <p class="text-sm text-muted">Thực hành Caesar/AES, RSA &amp; Chữ ký số, băm SHA-256 đo hiệu ứng tuyết lở, cây mật khẩu AI-1 và Ma trận xác thực MFA.</p>
+              <a class="btn btn-sm mt-1" href="pages/student/student-crypto-auth.html">Mở Crypto &amp; Auth Lab →</a>
+            </article>
+            <article class="card">
+              <div class="kpi-icon is-ai mb-1">🃏</div>
+              <h3 class="card-title">4. Flashcard 3D &amp; Checklist IR</h3>
+              <p class="text-sm text-muted">Bộ thẻ lật thuật ngữ ATTT, Minigame đố nhanh 60 giây, Checklist phòng thủ 4 nhóm và Playbook ứng phó sự cố 6 bước PICERL.</p>
+              <a class="btn btn-sm mt-1" href="pages/student/student-defense-guide.html">Mở Phòng thủ &amp; Flashcard →</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Courses & Chapters Explorer -->
+        <section class="card mt-3" aria-labelledby="chapters-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="chapters-heading" class="card-title">Chương trình Học &amp; Các Module An toàn thông tin</h2>
+              <p class="card-sub">Dữ liệu nạp động từ Mock API (db.json) — lọc theo khóa học hoặc tìm kiếm theo chủ đề</p>
+            </div>
+            <div class="toolbar" style="margin:0">
+              <label for="home-search" class="sr-only">Tìm kiếm chương học</label>
+              <input id="home-search" type="search" class="input" placeholder="Tìm theo tên chương, chủ đề...">
+              <label for="home-course-filter" class="sr-only">Lọc theo khóa học</label>
+              <select id="home-course-filter" class="select">
+                <option value="all">Tất cả khóa học</option>
+              </select>
+            </div>
+          </div>
+          <div id="home-chapters-container"></div>
+        </section>
+
+        <!-- 4 Roles Quick Launch -->
+        <section class="mt-3" aria-labelledby="roles-heading">
+          <h2 id="roles-heading" style="margin:0 0 .85rem;font-size:1.3rem">Trải nghiệm nhanh theo 4 Vai trò Hệ thống</h2>
+          <div class="grid-4">
+            <article class="card">
+              <span class="badge badge-info">Khách (Visitor)</span>
+              <h3 class="card-title mt-1">Khám phá &amp; Góp ý</h3>
+              <p class="text-sm text-muted">Xem thử mô phỏng Phishing &amp; Brute-Force, đề xuất chủ đề bảo mật mới và bình chọn.</p>
+              <a class="btn btn-sm mt-1" href="pages/visitor/visitor-attack-preview.html">Xem mô phỏng mẫu</a>
+            </article>
+            <article class="card">
+              <span class="badge badge-safe">Sinh viên (Student)</span>
+              <h3 class="card-title mt-1">Học &amp; Thực hành Lab</h3>
+              <p class="text-sm text-muted">Chạy mô phỏng 6 kịch bản, làm bài nhận thức, thực hành mã hóa/MFA, hỏi trợ lý AI và xem điểm.</p>
+              <button type="button" class="btn btn-sm btn-safe mt-1" data-quick-role="student">Vào vai Sinh viên →</button>
+            </article>
+            <article class="card">
+              <span class="badge badge-warn">Giảng viên (Teacher)</span>
+              <h3 class="card-title mt-1">Dựng học liệu &amp; Chấm bài</h3>
+              <p class="text-sm text-muted">Xây kịch bản tấn công, tạo câu hỏi nhận thức, chấm bài nộp SV và xem báo cáo phân tích lớp.</p>
+              <button type="button" class="btn btn-sm btn-warn mt-1" data-quick-role="teacher">Vào vai Giảng viên →</button>
+            </article>
+            <article class="card">
+              <span class="badge badge-ai">Quản trị viên (Admin)</span>
+              <h3 class="card-title mt-1">Quản trị &amp; Chính sách</h3>
+              <p class="text-sm text-muted">Quản lý tài khoản/phân quyền, cấu hình bộ tình huống mẫu, khóa học và chính sách mật khẩu.</p>
+              <button type="button" class="btn btn-sm btn-ai mt-1" data-quick-role="admin">Vào vai Quản trị viên →</button>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer id="sl-footer"></footer>
+  <script type="module" src="js/modules/visitor.js"></script>
+</body>
+</html>
