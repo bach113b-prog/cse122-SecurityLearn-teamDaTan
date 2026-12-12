@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="Wireframe Attack Simulation Canvas Desktop và Mobile">
+  <defs>
+    <style>
+      .bg { fill: #f1f5f9; }
+      .frame { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.5; rx: 12; }
+      .bar { fill: #0f172a; rx: 8; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+      .title { font: 700 18px 'Segoe UI', system-ui, sans-serif; fill: #0f172a; }
+      .h { font: 700 13px 'Segoe UI', system-ui, sans-serif; fill: #1e293b; }
+      .txt { font: 500 11px 'Segoe UI', system-ui, sans-serif; fill: #475569; }
+      .code { font: 600 11px Consolas, monospace; fill: #e2e8f0; }
+    </style>
+  </defs>
+  <rect width="1120" height="620" class="bg" rx="16"/>
+  <text x="28" y="38" class="title">Wireframe Màn hình Trọng tâm 1: Attack Simulation Canvas (student-attack-sim.html)</text>
+
+  <!-- Desktop Frame -->
+  <rect x="28" y="56" width="760" height="536" class="frame"/>
+  <rect x="28" y="56" width="760" height="42" rx="12" fill="#1e293b"/>
+  <circle cx="48" cy="77" r="5" fill="#fb7185"/><circle cx="64" cy="77" r="5" fill="#fbbf24"/><circle cx="80" cy="77" r="5" fill="#34d399"/>
+  <text x="104" y="81" style="font:600 12px Consolas,monospace;fill:#e2e8f0">Desktop (1280px) — /pages/student/student-attack-sim.html</text>
+
+  <!-- Filter & Mode Toggle -->
+  <rect x="44" y="112" width="440" height="40" class="panel"/>
+  <text x="58" y="136" class="txt">Lọc loại: [SQLi | Phishing | Brute-Force | XSS | CSRF]   Tìm kịch bản...</text>
+  <rect x="498" y="112" width="274" height="40" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="635" y="136" text-anchor="middle" style="font:700 12px 'Segoe UI',sans-serif;fill:#be123c">🔴 Lỗ hổng  ⇄  🟢 Phòng thủ</text>
+
+  <!-- Scenario list left -->
+  <rect x="44" y="164" width="186" height="412" class="panel"/>
+  <text x="58" y="188" class="h">Danh sách Kịch bản</text>
+  <rect x="54" y="200" width="166" height="54" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="64" y="220" class="h">1. SQL Injection</text><text x="64" y="238" class="txt">Chiếm quyền đăng nhập</text>
+  <rect x="54" y="264" width="166" height="46" rx="6" fill="#fff" stroke="#cbd5e1"/>
+  <text x="64" y="286" class="txt">2. Phishing Ngân hàng</text>
+  <rect x="54" y="318" width="166" height="46" rx="6" fill="#fff" stroke="#cbd5e1"/>
+  <text x="64" y="340" class="txt">3. Brute-Force Admin</text>
+  <rect x="54" y="372" width="166" height="46" rx="6" fill="#fff" stroke="#cbd5e1"/>
+  <text x="64" y="394" class="txt">4. Stored XSS Cookie</text>
+
+  <!-- Network Flow Canvas -->
+  <rect x="242" y="164" width="530" height="156" rx="10" fill="#0f172a"/>
+  <text x="258" y="186" style="font:700 12px 'Segoe UI',sans-serif;fill:#93c5fd">SƠ ĐỒ LUỒNG TẤN CÔNG / PHÒNG THỦ TỪNG BƯỚC (STEPPER CANVAS)</text>
+  <rect x="258" y="206" width="102" height="56" rx="8" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
+  <text x="309" y="238" text-anchor="middle" class="code">Attacker</text>
+  <rect x="392" y="206" width="102" height="56" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="443" y="238" text-anchor="middle" class="code">WAF / Filter</text>
+  <rect x="526" y="206" width="102" height="56" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="577" y="238" text-anchor="middle" class="code">Web Server</text>
+  <rect x="658" y="206" width="98" height="56" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="707" y="238" text-anchor="middle" class="code">Database</text>
+  <path d="M360 234 L392 234 M494 234 L526 234 M628 234 L658 234" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <text x="258" y="294" class="code">[◀ Bước trước]  [▶ Tự động]  [Bước tiếp ▶]  [↺ Đặt lại]   Bước 2 / 4</text>
+
+  <!-- Split Comparison Panels -->
+  <rect x="242" y="332" width="260" height="122" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="256" y="354" style="font:700 12px 'Segoe UI',sans-serif;fill:#9f1239">Diễn biến Tấn công &amp; Code lỗi</text>
+  <text x="256" y="376" class="txt">SELECT * FROM users WHERE</text>
+  <text x="256" y="394" class="txt">user='' OR '1'='1'--'</text>
+  <text x="256" y="422" class="txt">→ Đăng nhập trái phép thành công!</text>
+
+  <rect x="512" y="332" width="260" height="122" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="526" y="354" style="font:700 12px 'Segoe UI',sans-serif;fill:#065f46">Biện pháp Phòng thủ &amp; Code an toàn</text>
+  <text x="526" y="376" class="txt">Prepared Statement (?):</text>
+  <text x="526" y="394" class="txt">stmt.execute([username, hash])</text>
+  <text x="526" y="422" class="txt">→ Payload bị coi là chuỗi thuần!</text>
+
+  <!-- AI-3 Panel -->
+  <rect x="242" y="466" width="530" height="110" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="256" y="490" style="font:700 12px 'Segoe UI',sans-serif;fill:#5b21b6">✨ AI-3: AI Defense Recommender + Nộp ghi chép thực hành</text>
+  <text x="256" y="514" class="txt">Gợi ý: Prepared Statement · Least Privilege DB · WAF Rule · Input Validation</text>
+  <text x="256" y="544" class="txt">[Chấp nhận &amp; Lưu nhật ký AI]   [Chỉnh sửa]   [Từ chối]   [Nộp báo cáo cho GV]</text>
+
+  <!-- Mobile Frame -->
+  <rect x="816" y="56" width="276" height="536" rx="24" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+  <rect x="914" y="68" width="80" height="8" rx="4" fill="#cbd5e1"/>
+  <text x="954" y="102" text-anchor="middle" class="h">Mobile (375px)</text>
+  <rect x="832" y="116" width="244" height="36" class="panel"/>
+  <text x="844" y="138" class="txt">☰ SecureLearn   [🔴/🟢 Chế độ]</text>
+  <rect x="832" y="162" width="244" height="34" class="panel"/>
+  <text x="844" y="183" class="txt">Kịch bản: [SQL Injection ▾]</text>
+  <rect x="832" y="206" width="244" height="130" rx="8" fill="#0f172a"/>
+  <text x="954" y="236" text-anchor="middle" class="code">Attacker → WAF</text>
+  <text x="954" y="264" text-anchor="middle" class="code">↓</text>
+  <text x="954" y="290" text-anchor="middle" class="code">Server → Database</text>
+  <text x="954" y="320" text-anchor="middle" style="font:600 10px Consolas,monospace;fill:#fbbf24">[◀]  [▶ Chạy]  [▶]</text>
+  <rect x="832" y="346" width="244" height="104" rx="8" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="844" y="370" class="h">Tấn công / Phòng thủ</text>
+  <text x="844" y="392" class="txt">Xếp dọc 1 cột dễ đọc</text>
+  <text x="844" y="414" class="txt">Chạm chuyển Tab Code</text>
+  <rect x="832" y="460" width="244" height="110" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="844" y="484" class="h">AI-3 &amp; Nộp bài</text>
+  <text x="844" y="508" class="txt">Nút lớn thân thiện cảm ứng</text>
+  <text x="844" y="534" class="txt">(min-height: 44px)</text>
+</svg>

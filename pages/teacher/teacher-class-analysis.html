@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../../">
+  <title>Phân tích Năng lực Lớp — SecureLearn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="teacher-class-analysis">
+  <header id="sl-header"></header>
+
+  <div class="sl-shell">
+    <aside id="sl-sidebar" aria-label="Menu giảng viên"></aside>
+    <main class="sl-main">
+      <div class="sl-container">
+        <nav class="sl-breadcrumb" aria-label="Breadcrumb">
+          <a href="teacher-dashboard.html">Bảng điều khiển GV</a> / <span>Phân tích lớp</span>
+        </nav>
+
+        <div class="sl-page-head">
+          <div>
+            <h1 class="sl-page-title">📊 Báo cáo Phân tích Năng lực Bảo mật Lớp học</h1>
+            <p class="sl-page-sub">Thống kê mức độ hoàn thành theo chương, phân bố điểm số, sinh viên cần hỗ trợ và xuất báo cáo CSV.</p>
+          </div>
+          <div class="flex flex-wrap gap-1 no-print">
+            <button type="button" class="btn btn-sm" id="an-export-csv">⬇️ Xuất báo cáo CSV</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="window.print()">🖨️ In báo cáo</button>
+          </div>
+        </div>
+
+        <div id="tc-analysis-root"></div>
+      </div>
+    </main>
+  </div>
+
+  <footer id="sl-footer"></footer>
+  <script type="module" src="../../js/modules/teacher.js"></script>
+</body>
+</html>

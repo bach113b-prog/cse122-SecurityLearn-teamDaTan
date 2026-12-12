@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../../">
+  <title>Bảng điều khiển Sinh viên — SecureLearn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="student-dashboard">
+  <header id="sl-header"></header>
+
+  <div class="sl-shell">
+    <aside id="sl-sidebar" aria-label="Menu sinh viên"></aside>
+    <main class="sl-main">
+      <div class="sl-container">
+        <nav class="sl-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Trang chủ</a> / <span>Bảng điều khiển Sinh viên</span>
+        </nav>
+
+        <div class="sl-page-head">
+          <div>
+            <h1 class="sl-page-title">📊 Bảng điều khiển Học tập An toàn thông tin</h1>
+            <p class="sl-page-sub" id="st-welcome-sub">Theo dõi tiến độ các module tấn công, nhận thức bảo mật, mã hóa và điểm phản hồi từ giảng viên.</p>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <a class="btn btn-primary btn-sm" href="student-attack-sim.html">⚔️ Attack Simulation</a>
+            <a class="btn btn-safe btn-sm" href="student-security-awareness.html">🛡️ Làm bài Nhận thức</a>
+          </div>
+        </div>
+
+        <div id="st-dash-root"></div>
+      </div>
+    </main>
+  </div>
+
+  <footer id="sl-footer"></footer>
+  <script type="module" src="../../js/modules/student-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+====================================================================
+SECURELEARN (BTL-24 – CSE122) — HỆ THỐNG THIẾT KẾ & BẢN MÔ PHỎNG UI/UX
+====================================================================
+
+1. Liên kết bản thiết kế tương tác cục bộ (Mở trực tiếp trên trình duyệt khi quay Video OBS):
+   - File: design/mockups/design-showcase.html
+   - URL khi chạy server: http://localhost:8000/design/mockups/design-showcase.html
+
+2. Danh mục sơ đồ & bản mô phỏng SVG có trong design/mockups/:
+   - sitemap-userflow.svg           : Sơ đồ trang (Sitemap) & Luồng người dùng 4 vai trò
+   - attack-sim-wireframe.svg       : Bản mô phỏng bắt buộc Attack Simulation Canvas (Desktop + Mobile)
+   - awareness-quiz-wireframe.svg   : Bản mô phỏng bắt buộc Security Awareness Quiz (Desktop + Mobile)
+
+3. Bộ Design Tokens chính (khớp css/style.css):
+   - Primary (Cyber Navy/Blue)  : #1d4ed8 (Hover: #1e40af, Soft: #eff6ff)
+   - Accent (Shield Cyan)       : #0284c7
+   - Safe / Defense (Emerald)   : #059669 (Soft: #ecfdf5)
+   - Warning / Suspicious       : #d97706 (Soft: #fffbeb)
+   - Attack / Danger (Rose)     : #e11d48 (Soft: #fff1f2)
+   - AI Assistant (Violet)      : #7c3aed (Soft: #f5f3ff)
+   - Surface Light / Dark       : #f8fafc & #ffffff / #0b1120 & #111827
+   - Font Stack                 : System UI / Inter / Segoe UI (Prose) + JetBrains Mono / Consolas (Code & Logs)
+   - Breakpoints                : 1200px (XL), 992px (Tablet Landscape), 768px (Tablet Portrait), 480px (Mobile)
+
+4. Liên kết Figma / Canva mẫu (cập nhật nếu nhóm xuất lên Figma Cloud):
+   - https://www.figma.com/file/securelearn-btl24-cse122-design-system (Bản sao nội bộ đầy đủ nằm tại design/mockups/design-showcase.html)

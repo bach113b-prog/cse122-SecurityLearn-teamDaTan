@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-label="Sitemap và Luồng người dùng SecureLearn">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 22px 'Segoe UI', system-ui, sans-serif; fill: #0f172a; }
+      .sub { font: 500 13px 'Segoe UI', system-ui, sans-serif; fill: #475569; }
+      .h { font: 700 14px 'Segoe UI', system-ui, sans-serif; fill: #ffffff; }
+      .item { font: 600 12px 'Segoe UI', system-ui, sans-serif; fill: #1e293b; }
+      .meta { font: 500 11px Consolas, monospace; fill: #64748b; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+      .line { stroke: #94a3b8; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect width="1120" height="640" class="bg" rx="16"/>
+  <text x="36" y="44" class="title">SecureLearn (BTL-24) — Sơ đồ trang (Sitemap) &amp; Luồng 4 Vai trò</text>
+  <text x="36" y="66" class="sub">25 màn hình nghiệp vụ khép kín · Đồng bộ Mock API (db.json + server.py + LocalStorage)</text>
+
+  <!-- Root Entry -->
+  <rect x="410" y="92" width="300" height="58" rx="12" fill="#1d4ed8"/>
+  <text x="560" y="118" text-anchor="middle" class="h">index.html — Trang chủ SecureLearn</text>
+  <text x="560" y="137" text-anchor="middle" style="font:500 11px 'Segoe UI',sans-serif;fill:#dbeafe">Khám phá khóa học · Demo nhanh · Đăng nhập / Chọn vai trò</text>
+
+  <!-- Connectors -->
+  <path d="M560 150 L560 176 M140 176 L980 176 M140 176 L140 202 M420 176 L420 202 M700 176 L700 202 M980 176 L980 202" class="line"/>
+
+  <!-- Column 1: Visitor & Shared -->
+  <rect x="24" y="202" width="232" height="36" rx="8" fill="#0284c7"/>
+  <text x="140" y="225" text-anchor="middle" class="h">1. KHÁCH &amp; DÙNG CHUNG</text>
+  <rect x="24" y="246" width="232" height="296" class="box"/>
+  <text x="40" y="272" class="item">• Trang chủ</text><text x="48" y="287" class="meta">index.html</text>
+  <text x="40" y="310" class="item">• Mô phỏng tấn công mẫu</text><text x="48" y="325" class="meta">visitor-attack-preview.html</text>
+  <text x="40" y="348" class="item">• Góp ý chủ đề + Upvote</text><text x="48" y="363" class="meta">visitor-topic-feedback.html</text>
+  <line x1="38" y1="378" x2="242" y2="378" stroke="#e2e8f0"/>
+  <text x="40" y="400" class="item">• Đăng nhập / Đăng ký / OTP</text><text x="48" y="415" class="meta">login / register / forgot-password</text>
+  <text x="40" y="438" class="item">• Hồ sơ / Cài đặt / Thông báo</text><text x="48" y="453" class="meta">profile / settings / notifications</text>
+  <text x="40" y="476" class="item">• Trang lỗi phân quyền &amp; 404</text><text x="48" y="491" class="meta">403.html / 404.html</text>
+  <rect x="38" y="505" width="204" height="26" rx="6" fill="#eff6ff"/><text x="140" y="522" text-anchor="middle" style="font:700 11px 'Segoe UI',sans-serif;fill:#1d4ed8">3 Khách + 8 Dùng chung</text>
+
+  <!-- Column 2: Student -->
+  <rect x="304" y="202" width="232" height="36" rx="8" fill="#059669"/>
+  <text x="420" y="225" text-anchor="middle" class="h">2. SINH VIÊN (6 MÀN HÌNH)</text>
+  <rect x="304" y="246" width="232" height="296" class="box"/>
+  <text x="320" y="272" class="item">• Bảng điều khiển &amp; Tiến độ</text><text x="328" y="287" class="meta">student-dashboard.html</text>
+  <text x="320" y="310" class="item">• Bài giảng bảo mật trực quan</text><text x="328" y="325" class="meta">student-lessons.html</text>
+  <text x="320" y="348" class="item">• Attack Simulation + AI-3</text><text x="328" y="363" class="meta">student-attack-sim.html</text>
+  <text x="320" y="386" class="item">• Security Awareness + AI-2</text><text x="328" y="401" class="meta">student-security-awareness.html</text>
+  <text x="320" y="424" class="item">• Crypto &amp; Auth Lab + AI-1</text><text x="328" y="439" class="meta">student-crypto-auth.html</text>
+  <text x="320" y="462" class="item">• Phòng thủ, IR &amp; Flashcard</text><text x="328" y="477" class="meta">student-defense-guide.html</text>
+  <rect x="318" y="505" width="204" height="26" rx="6" fill="#ecfdf5"/><text x="420" y="522" text-anchor="middle" style="font:700 11px 'Segoe UI',sans-serif;fill:#047857">4 Điểm nhấn Mục 11 + 3 AI</text>
+
+  <!-- Column 3: Teacher -->
+  <rect x="584" y="202" width="232" height="36" rx="8" fill="#d97706"/>
+  <text x="700" y="225" text-anchor="middle" class="h">3. GIẢNG VIÊN (5 MÀN HÌNH)</text>
+  <rect x="584" y="246" width="232" height="296" class="box"/>
+  <text x="600" y="272" class="item">• Bảng điều khiển GV</text><text x="608" y="287" class="meta">teacher-dashboard.html</text>
+  <text x="600" y="314" class="item">• Xây tình huống mô phỏng</text><text x="608" y="329" class="meta">teacher-attack-scenario-build.html</text>
+  <text x="600" y="356" class="item">• Xây bài tập &amp; bài giảng</text><text x="608" y="371" class="meta">teacher-exercise-build.html</text>
+  <text x="600" y="398" class="item">• Chấm bài &amp; Gửi phản hồi</text><text x="608" y="413" class="meta">teacher-grading.html</text>
+  <text x="600" y="440" class="item">• Phân tích năng lực lớp</text><text x="608" y="455" class="meta">teacher-class-analysis.html</text>
+  <rect x="598" y="505" width="204" height="26" rx="6" fill="#fffbeb"/><text x="700" y="522" text-anchor="middle" style="font:700 11px 'Segoe UI',sans-serif;fill:#b45309">CRUD học liệu → SV thấy ngay</text>
+
+  <!-- Column 4: Admin -->
+  <rect x="864" y="202" width="232" height="36" rx="8" fill="#7c3aed"/>
+  <text x="980" y="225" text-anchor="middle" class="h">4. QUẢN TRỊ VIÊN (3 MÀN HÌNH)</text>
+  <rect x="864" y="246" width="232" height="296" class="box"/>
+  <text x="880" y="272" class="item">• Bảng điều khiển hệ thống</text><text x="888" y="287" class="meta">admin-dashboard.html</text>
+  <text x="880" y="324" class="item">• Quản lý người dùng &amp; quyền</text><text x="888" y="339" class="meta">admin-user-management.html</text>
+  <text x="880" y="376" class="item">• Cấu hình tình huống &amp; Policy</text><text x="888" y="391" class="meta">admin-scenario-config.html</text>
+  <text x="880" y="426" class="sub">• Quản lý Khóa học &amp; Chương</text>
+  <text x="880" y="448" class="sub">• Chính sách mật khẩu hệ thống</text>
+  <text x="880" y="470" class="sub">• Nhật ký kiểm toán Audit Log</text>
+  <rect x="878" y="505" width="204" height="26" rx="6" fill="#f5f3ff"/><text x="980" y="522" text-anchor="middle" style="font:700 11px 'Segoe UI',sans-serif;fill:#6d28d9">Phân quyền &amp; Chính sách</text>
+
+  <!-- Data flow footer -->
+  <rect x="24" y="564" width="1072" height="52" rx="10" fill="#0f172a"/>
+  <text x="560" y="595" text-anchor="middle" style="font:600 13px 'Segoe UI',sans-serif;fill:#e2e8f0">Luồng đồng bộ: GV dựng kịch bản/câu hỏi → SV thực hành &amp; nộp bài → GV chấm điểm &amp; phản hồi → SV nhận thông báo &amp; cập nhật Dashboard → Admin kiểm soát Policy</text>
+</svg>

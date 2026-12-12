@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../../">
+  <title>Trung tâm Thông báo — SecureLearn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="shared-notifications">
+  <header id="sl-header"></header>
+
+  <div class="sl-shell">
+    <aside id="sl-sidebar" aria-label="Menu điều hướng"></aside>
+    <main class="sl-main">
+      <div class="sl-container">
+        <nav class="sl-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Trang chủ</a> / <span>Thông báo</span>
+        </nav>
+        <div class="sl-page-head">
+          <div>
+            <h1 class="sl-page-title">🔔 Trung tâm Thông báo</h1>
+            <p class="sl-page-sub">Theo dõi kết quả chấm điểm, cảnh báo bảo mật và cập nhật học liệu mới theo vai trò của bạn.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="mark-all-read-btn">✓ Đánh dấu tất cả đã đọc</button>
+        </div>
+
+        <section class="card">
+          <div class="toolbar">
+            <label for="notif-filter" class="sr-only">Lọc trạng thái thông báo</label>
+            <select id="notif-filter" class="select">
+              <option value="all">Tất cả thông báo</option>
+              <option value="unread">Chưa đọc</option>
+              <option value="grading">Chấm điểm</option>
+              <option value="security">Bảo mật</option>
+              <option value="learning">Học liệu</option>
+            </select>
+          </div>
+          <div id="notif-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer id="sl-footer"></footer>
+  <script type="module" src="../../js/modules/shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../../">
+  <title>Phòng thủ, Checklist &amp; Flashcard Thuật ngữ — SecureLearn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="student-defense-guide">
+  <header id="sl-header"></header>
+
+  <div class="sl-shell">
+    <aside id="sl-sidebar" aria-label="Menu sinh viên"></aside>
+    <main class="sl-main">
+      <div class="sl-container">
+        <nav class="sl-breadcrumb" aria-label="Breadcrumb">
+          <a href="student-dashboard.html">Bảng điều khiển</a> / <span>Phòng thủ &amp; Flashcard</span>
+        </nav>
+
+        <div class="sl-page-head">
+          <div>
+            <h1 class="sl-page-title">🃏 Phòng thủ, Checklist Ứng phó Sự cố &amp; Flashcard Thuật ngữ</h1>
+            <p class="sl-page-sub">Ôn thi hiệu quả qua thẻ Flashcard 3D lật mặt, Minigame đố nhanh 60 giây, Checklist phòng thủ cá nhân và Playbook ứng phó sự cố 6 bước PICERL.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Phân hệ phòng thủ và ôn tập">
+          <button type="button" class="tab-btn is-active" data-dtab="flashcards">1. Flashcard 3D &amp; Đố nhanh 60s</button>
+          <button type="button" class="tab-btn" data-dtab="checklist">2. Bộ Checklist Phòng thủ</button>
+          <button type="button" class="tab-btn" data-dtab="playbook">3. Quy trình Ứng phó Sự cố (PICERL)</button>
+        </div>
+
+        <div id="defense-root"></div>
+      </div>
+    </main>
+  </div>
+
+  <footer id="sl-footer"></footer>
+  <script type="module" src="../../js/modules/defense-guide.js"></script>
+</body>
+</html>
