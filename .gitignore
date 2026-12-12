@@ -1,0 +1,9 @@
+# Runtime & local artifacts
+.runtime_db.json
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+*.log
