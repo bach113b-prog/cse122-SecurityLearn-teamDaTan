@@ -11,7 +11,10 @@ Mỗi thành viên chịu trách nhiệm trọn vẹn lát cắt dọc: `Mockup 
 
 ---
 
-## 2. Bảng Công Việc Kanban (Trello / Jira / Notion)
+## 2. Bảng Công Việc Kanban & Đồng bộ 18 GitHub Issues (Trello / GitHub Projects)
+- **Kho mã nguồn & Issues chính thức:** https://github.com/bach113b-prog/cse122-SecurityLearn-teamDaTan/issues
+- **Chi tiết đầy đủ 18 Issues (chia đều 6 Issues cho SV1, 6 Issues cho SV2, 6 Issues cho SV3 theo 6 bước logic):** xem tại [docs/github-issues-backlog.md](./github-issues-backlog.md) và dữ liệu JSON [assets/data/github-issues.json](../assets/data/github-issues.json).
+
 Luồng cột: **TỒN ĐỌNG → CẦN LÀM → ĐANG LÀM → CHỜ DUYỆT → HOÀN THÀNH**
 
 | Mã Task | Tên công việc | Tệp / Giao diện liên quan | Phụ trách | Nhánh Git | Trạng thái | Quy ước Video OBS |
