@@ -47,7 +47,10 @@ function getFallbackDiagram(chapterId) {
     3: 'assets/images/hash-avalanche-mfa.svg',
     4: 'assets/images/sqli-exploit-diagram.svg',
     5: 'assets/images/phishing-bruteforce-diagram.svg',
-    6: 'assets/images/defense-picerl-diagram.svg'
+    6: 'assets/images/defense-picerl-diagram.svg',
+    7: 'assets/images/crypto-sym-asym.svg',
+    8: 'assets/images/defense-picerl-diagram.svg',
+    9: 'assets/images/cia-triad-diagram.svg'
   };
   return map[chapterId] || 'assets/images/cia-triad-diagram.svg';
 }
@@ -262,6 +265,8 @@ async function initLessons(user) {
   let selectedLessonId = null;
   let isExpanded = false;
   let quizSelections = {}; // { [lessonId]: chosenIdx }
+  let openChapterIds = new Set();
+  let tocInitialized = false;
 
   expandBtn?.addEventListener('click', () => {
     isExpanded = !isExpanded;
@@ -322,24 +327,60 @@ async function initLessons(user) {
     const diagramPath = activeLesson.diagram || getFallbackDiagram(activeLesson.chapterId);
     const quizPicked = quizSelections[activeLesson.id];
 
+    if (!tocInitialized && activeLesson.chapterId !== undefined) {
+      openChapterIds = new Set([activeLesson.chapterId]);
+      tocInitialized = true;
+    }
+
+    const chapterGroups = [];
+    const seenChapIds = new Set();
+    filtered.forEach((l) => {
+      if (!seenChapIds.has(l.chapterId)) {
+        seenChapIds.add(l.chapterId);
+        const chap = chapters.find((c) => c.id === l.chapterId);
+        chapterGroups.push({
+          chapterId: l.chapterId,
+          title: chap ? chap.title : `Chương ${l.chapterId}`,
+          items: filtered.filter((x) => x.chapterId === l.chapterId)
+        });
+      }
+    });
+
     root.innerHTML = `
       <div class="lesson-layout ${isExpanded ? 'is-expanded' : ''}">
-        <!-- Compact Lesson TOC Sidebar -->
-        <aside class="card lesson-toc-aside" style="padding:1rem;position:sticky;top:calc(var(--header-h) + 1rem)">
+        <!-- Compact Accordion Lesson TOC Sidebar -->
+        <aside class="card lesson-toc-aside" style="padding:1.1rem;position:sticky;top:calc(var(--header-h) + 1rem)">
           <div class="flex justify-between items-center mb-1">
             <h2 class="card-title" style="font-size:.95rem">📚 Mục lục (${filtered.length} bài)</h2>
             <span class="text-sm text-muted">${pct}%</span>
           </div>
           <div class="meter mb-2"><span class="is-safe" style="width:${pct}%"></span></div>
-          <div class="form-grid" style="gap:.4rem;max-height:68vh;overflow-y:auto;padding-right:.15rem">
-            ${filtered.map((l) => {
-              const done = completedIds.has(l.id);
-              const isCur = l.id === activeLesson.id;
+          <div class="form-grid" style="gap:.45rem;max-height:68vh;overflow-y:auto;padding-right:.15rem">
+            ${chapterGroups.map((grp) => {
+              const isOpen = Boolean(kw) || openChapterIds.has(grp.chapterId);
+              const doneCount = grp.items.filter((x) => completedIds.has(x.id)).length;
               return `
-                <button type="button" class="btn" style="justify-content:space-between;text-align:left;white-space:normal;padding:.55rem .7rem;${isCur ? 'border-color:var(--primary);background:var(--primary-soft);color:var(--primary)' : ''}" data-pick-lesson="${l.id}">
-                  <span style="font-size:.82rem;line-height:1.35">${done ? '✅ ' : '📘 '}${escapeHtml(l.title)}</span>
-                  <span class="text-sm text-muted" style="flex-shrink:0;font-size:.72rem">${escapeHtml(l.duration || '')}</span>
-                </button>
+                <div class="sl-toc-acc ${isOpen ? 'is-open' : ''}">
+                  <button type="button" class="sl-side-acc-btn" data-toc-chap="${grp.chapterId}" aria-expanded="${isOpen ? 'true' : 'false'}">
+                    <span class="sl-side-acc-label" style="text-align:left;line-height:1.35">${escapeHtml(grp.title)}</span>
+                    <span class="sl-side-acc-meta">
+                      <span class="sl-side-acc-count">${doneCount}/${grp.items.length}</span>
+                      <span class="sl-acc-chev" aria-hidden="true">▾</span>
+                    </span>
+                  </button>
+                  <div class="sl-side-acc-body">
+                    ${grp.items.map((l) => {
+                      const done = completedIds.has(l.id);
+                      const isCur = l.id === activeLesson.id;
+                      return `
+                        <button type="button" class="btn" style="justify-content:space-between;text-align:left;white-space:normal;padding:.52rem .68rem;${isCur ? 'border-color:var(--primary);background:var(--primary-soft);color:var(--primary)' : ''}" data-pick-lesson="${l.id}">
+                          <span style="font-size:.82rem;line-height:1.35">${done ? '✅ ' : '📘 '}${escapeHtml(l.title)}</span>
+                          <span class="text-sm text-muted" style="flex-shrink:0;font-size:.72rem">${escapeHtml(l.duration || '')}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
               `;
             }).join('')}
           </div>
@@ -473,6 +514,27 @@ async function initLessons(user) {
             </section>
           ` : ''}
 
+          <!-- Curated Authoritative External References -->
+          ${activeLesson.references?.length ? `
+            <section class="lesson-refs-card" aria-label="Nguồn tài liệu tham khảo mở rộng">
+              <div class="flex justify-between items-center flex-wrap gap-1">
+                <strong style="font-size:.98rem">📚 Nguồn Tài liệu Tham khảo &amp; Tiêu chuẩn Quốc tế</strong>
+                <span class="badge badge-info">${activeLesson.references.length} nguồn chuyên sâu</span>
+              </div>
+              <div class="lesson-refs-list">
+                ${activeLesson.references.map((ref) => `
+                  <a class="lesson-ref-item" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">
+                    <div>
+                      <strong>${escapeHtml(ref.title)}</strong>
+                      <small>${escapeHtml(ref.note || '')}</small>
+                    </div>
+                    <span class="badge badge-muted">${escapeHtml(ref.source)} ↗</span>
+                  </a>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
           <!-- Direct Jump to Hands-On Exploitation Lab -->
           ${activeLesson.practiceLink ? `
             <div class="flag-banner mt-2">
@@ -506,9 +568,20 @@ async function initLessons(user) {
       </div>
     `;
 
+    root.querySelectorAll('[data-toc-chap]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chapId = Number(btn.getAttribute('data-toc-chap'));
+        if (openChapterIds.has(chapId)) openChapterIds.delete(chapId);
+        else openChapterIds.add(chapId);
+        render();
+      });
+    });
+
     root.querySelectorAll('[data-pick-lesson]').forEach((b) => {
       b.addEventListener('click', () => {
         selectedLessonId = Number(b.getAttribute('data-pick-lesson'));
+        const picked = lessons.find((l) => l.id === selectedLessonId);
+        if (picked) openChapterIds.add(picked.chapterId);
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });

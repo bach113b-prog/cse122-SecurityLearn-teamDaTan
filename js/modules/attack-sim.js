@@ -38,9 +38,10 @@ async function initAttackSim(user) {
   const diffEl = document.getElementById('sim-diff-filter');
 
   const params = new URLSearchParams(window.location.search);
-  const initialType = params.get('type');
-  if (initialType && [...typeEl.options].some((o) => o.value === initialType)) {
-    typeEl.value = initialType;
+  let targetType = params.get('type') || '';
+  let currentSubMode = params.get('sub') || 'login';
+  if (typeEl && targetType && [...typeEl.options].some((o) => o.value === targetType)) {
+    typeEl.value = targetType;
   }
 
   let allScenarios = [];
@@ -48,7 +49,7 @@ async function initAttackSim(user) {
   let stepIdx = 0;
   let defended = false;
   let autoTimer = null;
-  let activeSubView = 'live'; // 'live' | 'steps' | 'diagram'
+  let activeSubView = 'live'; // 'live' | 'flow' | 'report'
   let lastExploitLog = '';
   let aiState = { status: 'idle', result: null, note: '' };
 
@@ -73,9 +74,9 @@ async function initAttackSim(user) {
   }
 
   function render() {
-    const kw = (searchEl.value || '').trim().toLowerCase();
-    const tp = typeEl.value;
-    const df = diffEl.value;
+    const kw = (searchEl?.value || '').trim().toLowerCase();
+    const tp = typeEl?.value || 'all';
+    const df = diffEl?.value || 'all';
     const filtered = allScenarios.filter((s) => {
       const okType = tp === 'all' || s.type === tp;
       const okDiff = df === 'all' || s.difficulty === df;
@@ -85,13 +86,19 @@ async function initAttackSim(user) {
 
     if (!filtered.length) {
       stopAuto();
-      renderEmptyState(root, 'Không tìm thấy phòng thực hành phù hợp', 'Thử chọn lại bộ lọc loại lỗ hổng hoặc độ khó.');
+      renderEmptyState(root, 'Không tìm thấy phòng thực hành phù hợp', 'Thử chọn một chủ đề ở thanh điều hướng bên trái.');
       return;
     }
 
-    const sc = filtered.find((s) => s.id === selectedId) || filtered[0];
+    let sc = filtered.find((s) => s.id === selectedId);
+    if (!sc && targetType) {
+      sc = filtered.find((s) => s.type.toLowerCase() === targetType.toLowerCase());
+    }
+    if (!sc) sc = filtered[0];
+
     if (sc.id !== selectedId) {
       selectedId = sc.id;
+      targetType = sc.type;
       stepIdx = 0;
       aiState = { status: 'idle', result: null, note: '' };
     }
@@ -102,78 +109,51 @@ async function initAttackSim(user) {
     const diagramPath = getDiagramForAttackType(sc.type);
 
     root.innerHTML = `
-      <!-- CTF Flag Scoreboard Strip -->
-      <div class="flag-strip">
-        <div class="flex items-center gap-1 flex-wrap">
-          <strong>🚩 Tiến độ Khai thác Thực chiến (CTF Sandbox):</strong>
-          <span class="badge badge-safe" id="flag-count-badge">${flags.length} / 6 Cờ đã chinh phục</span>
-        </div>
-        <div class="flex flex-wrap gap-1" id="flag-badges-list">
-          ${flags.length ? flags.map((f) => `<span class="flag-code" style="font-size:.72rem;padding:.18rem .5rem">${escapeHtml(f)}</span>`).join('') : '<span style="font-size:.8rem;color:#94a3b8">Chưa có cờ nào — Hãy khai thác lỗ hổng đầu tiên bên dưới!</span>'}
-        </div>
-      </div>
-
-      <!-- Horizontal Scenario Selector Strip -->
-      <div class="flex flex-wrap gap-1 mb-2" role="tablist" aria-label="Chọn lỗ hổng thực hành">
-        ${filtered.map((item) => `
-          <button type="button" class="btn btn-sm ${item.id === sc.id ? 'btn-primary' : ''}" data-pick="${item.id}">
-            <strong>${escapeHtml(item.type)}</strong> · ${escapeHtml(item.title.slice(0, 34))}${item.title.length > 34 ? '…' : ''}
-          </button>
-        `).join('')}
-      </div>
-
-      <!-- Main Lab Workspace Card -->
+      <!-- Main Tabbed Interactive Code Review Workspace Card -->
       <section class="card">
-        <div class="card-head">
+        <div class="lab-head">
           <div>
-            <div class="flex flex-wrap gap-1 items-center mb-1">
+            <div class="lab-head-meta">
               <span class="badge badge-danger">${escapeHtml(sc.type)}</span>
               <span class="badge badge-info">${escapeHtml(sc.difficulty)}</span>
-              <span class="badge badge-ai">Live Interactive Target</span>
+              <span class="lab-progress-pill" id="flag-count-badge">✓ Đã kiểm chứng: ${flags.length} / 6 chủ đề</span>
             </div>
-            <h2 style="margin:0;font-size:1.28rem">${escapeHtml(sc.title)}</h2>
-            <p class="text-sm text-muted" style="margin:.25rem 0 0">${escapeHtml(sc.summary)}</p>
+            <h2>${escapeHtml(sc.title)}</h2>
+            <p>${escapeHtml(sc.summary)}</p>
           </div>
-          <div class="mode-switch" role="group" aria-label="Chuyển chế độ Có lỗ hổng hoặc Đã vá Phòng thủ">
-            <button type="button" class="${!defended ? 'is-vuln' : ''}" data-mode="vuln">🔴 Mục tiêu Có lỗ hổng (Khai thác)</button>
-            <button type="button" class="${defended ? 'is-safe' : ''}" data-mode="safe">🟢 Mục tiêu Đã vá Phòng thủ</button>
+          <div class="mode-switch" role="group" aria-label="Chuyển chế độ Mã nguồn Mẫu hoặc Bản vá An toàn">
+            <button type="button" class="${!defended ? 'is-vuln' : ''}" data-mode="vuln">🔍 Mã nguồn Mẫu (Tìm lỗi)</button>
+            <button type="button" class="${defended ? 'is-safe' : ''}" data-mode="safe">🟢 Bản vá An toàn (Đối chiếu)</button>
           </div>
         </div>
 
-        <!-- Lab View Tabs -->
+        <!-- Clean Segmented Workspace Tabs -->
         <div class="tabs" role="tablist">
-          <button type="button" class="tab-btn ${activeSubView === 'live' ? 'is-active' : ''}" data-view="live">⚡ 1. Thực hành Khai thác Trực tiếp (Live Sandbox)</button>
-          <button type="button" class="tab-btn ${activeSubView === 'diagram' ? 'is-active' : ''}" data-view="diagram">🖼️ 2. Sơ đồ Hình ảnh &amp; So sánh Mã nguồn</button>
-          <button type="button" class="tab-btn ${activeSubView === 'steps' ? 'is-active' : ''}" data-view="steps">🧭 3. Diễn biến Luồng mạng từng bước (${steps.length} bước)</button>
+          <button type="button" class="tab-btn ${activeSubView === 'live' ? 'is-active' : ''}" data-view="live">🧪 1. Phòng Thực hành Code Review</button>
+          <button type="button" class="tab-btn ${activeSubView === 'flow' ? 'is-active' : ''}" data-view="flow">🧭 2. Mô hình Luồng Hệ thống</button>
+          <button type="button" class="tab-btn ${activeSubView === 'report' ? 'is-active' : ''}" data-view="report">📝 3. Ghi chú Nguyên nhân &amp; Báo cáo</button>
         </div>
 
-        <!-- View 1: Live Exploitation Sandbox -->
+        <!-- Tab 1: Focused 2-Column Interactive Code Review Sandbox -->
         <div id="live-exploit-mount" style="${activeSubView === 'live' ? '' : 'display:none'}"></div>
 
-        <!-- View 2: Visual SVG Diagram & Code Diff -->
-        <div style="${activeSubView === 'diagram' ? '' : 'display:none'}">
-          <figure class="lesson-figure" style="margin-top:0">
-            <img src="${url(diagramPath)}" alt="Sơ đồ giải phẫu lỗ hổng ${escapeHtml(sc.type)}">
-            <figcaption>Sơ đồ trực quan giải phẫu cơ chế tấn công ${escapeHtml(sc.type)} và biện pháp phòng thủ tương ứng</figcaption>
-          </figure>
-          <div class="code-diff-grid">
-            <div class="alert alert-danger" style="margin:0">
-              <strong>❌ Mã nguồn Có lỗ hổng (Vulnerable Code):</strong>
-              <pre class="code-block"><code>${escapeHtml(sc.vulnerableCode || '')}</code></pre>
+        <!-- Tab 2: Architecture System Flow (SVG comparison diagram shown only in Patched mode to prevent spoilers) -->
+        <div style="${activeSubView === 'flow' ? '' : 'display:none'}">
+          ${defended ? `
+            <figure class="lesson-figure" style="margin-top:0">
+              <img src="${url(diagramPath)}" alt="Sơ đồ kiến trúc phòng thủ ${escapeHtml(sc.type)}">
+              <figcaption>Sơ đồ kiến trúc tổng quan minh họa luồng dữ liệu và điểm kiểm soát bảo mật cho nhóm lỗi ${escapeHtml(sc.type)}</figcaption>
+            </figure>
+          ` : `
+            <div class="alert alert-info mb-2 text-sm">
+              🧭 Đang ở chế độ <strong>Mã nguồn Mẫu</strong>: sơ đồ đối chiếu đáp án được ẩn để bạn tự phân tích luồng xử lý. Chuyển sang <strong>🟢 Bản vá An toàn</strong> sau khi hoàn thành để xem sơ đồ đối chiếu chi tiết.
             </div>
-            <div class="alert alert-safe" style="margin:0">
-              <strong>✅ Mã nguồn Đã vá An toàn (Secure Code):</strong>
-              <pre class="code-block"><code>${escapeHtml(sc.secureCode || '')}</code></pre>
-            </div>
-          </div>
-        </div>
+          `}
 
-        <!-- View 3: Step-by-step Network Flow -->
-        <div style="${activeSubView === 'steps' ? '' : 'display:none'}">
-          <div class="sim-stage">
+          <div class="sim-stage mt-2">
             <div class="flex justify-between items-center flex-wrap gap-1">
-              <strong style="color:#93c5fd">BƯỚC ${stepIdx + 1}/${steps.length} · ${escapeHtml(step.phase)}: ${escapeHtml(step.title)}</strong>
-              <span class="badge ${defended ? 'badge-safe' : 'badge-danger'}">${defended ? '🛡️ PROTECTED MODE' : '⚠️ VULNERABLE MODE'}</span>
+              <strong style="color:#c4b5fd">BƯỚC ${stepIdx + 1}/${steps.length} · ${escapeHtml(step.phase)}: ${escapeHtml(step.title)}</strong>
+              <span class="badge ${defended ? 'badge-safe' : 'badge-danger'}">${defended ? '🛡️ PROTECTED FLOW' : '⚠️ UNPROTECTED FLOW'}</span>
             </div>
             <div class="sim-nodes">
               ${NODES.map((n) => {
@@ -183,7 +163,7 @@ async function initAttackSim(user) {
                 return `<div class="sim-node ${cls}"><span class="sim-node-ico" aria-hidden="true">${n.icon}</span><span class="sim-node-name">${n.label}</span></div>`;
               }).join('')}
             </div>
-            <div class="sim-packet ${defended ? 'is-safe' : ''}"><strong>SYSTEM LOG:</strong> ${escapeHtml(step.httpOrSqlLog || '')}</div>
+            <div class="sim-packet ${defended ? 'is-safe' : ''}"><strong>SYSTEM TRACE:</strong> ${escapeHtml(step.httpOrSqlLog || '')}</div>
             <div class="sim-stepper">
               ${steps.map((st, idx) => `<button type="button" class="sim-step-pill ${idx === stepIdx ? 'is-active' : idx < stepIdx ? 'is-done' : ''}" data-step="${idx}">${idx + 1}. ${escapeHtml(st.phase)}</button>`).join('')}
             </div>
@@ -195,55 +175,54 @@ async function initAttackSim(user) {
             </div>
           </div>
           <div class="grid-2 mt-2">
-            <div class="alert alert-danger"><strong>⚔️ Tấn công:</strong> ${escapeHtml(step.attackDetail)}<div class="text-sm mt-1"><strong>Hậu quả:</strong> ${escapeHtml(step.vulnerableOutcome)}</div></div>
-            <div class="alert alert-safe"><strong>🛡️ Phòng thủ:</strong> ${escapeHtml(step.defenseControl)}<div class="text-sm mt-1"><strong>Kết quả bảo vệ:</strong> ${escapeHtml(step.defendedOutcome)}</div></div>
+            <div class="alert alert-danger"><strong>⚠️ Hành vi khi chưa kiểm soát:</strong> ${escapeHtml(step.attackDetail)}<div class="text-sm mt-1"><strong>Tác động:</strong> ${escapeHtml(step.vulnerableOutcome)}</div></div>
+            <div class="alert alert-safe"><strong>🛡️ Kiểm soát an toàn:</strong> ${escapeHtml(step.defenseControl)}<div class="text-sm mt-1"><strong>Kết quả bảo vệ:</strong> ${escapeHtml(step.defendedOutcome)}</div></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Root-Cause Report Submission & Defense-in-Depth Recommender -->
+        <div style="${activeSubView === 'report' ? '' : 'display:none'}">
+          <div class="grid-2">
+            <section class="card" style="margin:0;box-shadow:none;background:var(--surface-2)">
+              <h3 class="card-title mb-1">📨 Nộp Báo cáo Phân tích Mã nguồn cho Giảng viên</h3>
+              <p class="text-sm text-muted mb-2">Trình bày dòng code bị lỗi bạn phát hiện được, nguyên nhân gốc rễ và hướng sửa đổi an toàn cho bài lab <strong>${escapeHtml(sc.type)}</strong>.</p>
+              <form id="sim-submit-form" class="form-grid" novalidate>
+                <div class="field">
+                  <label for="sim-note">Phân tích nguyên nhân gốc rễ &amp; giải pháp sửa lỗi <span class="req">*</span></label>
+                  <textarea id="sim-note" name="studentNote" class="textarea" style="min-height:130px" placeholder="Mô tả dòng code lỗi, cách kiểm thử đã thực hiện và biện pháp khắc phục ở tầng mã nguồn...">${escapeHtml(aiState.note || lastExploitLog)}</textarea>
+                  <span class="field-error" data-error-for="studentNote"></span>
+                </div>
+                <button type="submit" class="btn btn-safe" style="width:fit-content">📤 Nộp báo cáo phân tích</button>
+              </form>
+            </section>
+
+            <section class="ai-box" aria-labelledby="ai3-heading">
+              <div class="flex justify-between items-center flex-wrap gap-1">
+                <div>
+                  <h3 id="ai3-heading" class="card-title">✨ AI-3: AI Defense Recommender</h3>
+                  <p class="text-sm text-muted" style="margin:.2rem 0 0">Tham khảo các lớp phòng thủ kiến trúc cho nhóm lỗi <strong>${escapeHtml(sc.type)}</strong>.</p>
+                </div>
+                <div class="flex flex-wrap gap-1">
+                  <button type="button" class="btn btn-sm btn-ai" id="ai3-run">✨ Gợi ý kiến trúc phòng thủ</button>
+                  <button type="button" class="btn btn-sm" id="ai3-fail-test">Test AI lỗi</button>
+                </div>
+              </div>
+              <div id="ai3-output"></div>
+            </section>
           </div>
         </div>
       </section>
-
-      <!-- Bottom Split: AI-3 Defense Recommender + Submit Lab Report -->
-      <div class="grid-2 mt-2">
-        <section class="ai-box" aria-labelledby="ai3-heading">
-          <div class="flex justify-between items-center flex-wrap gap-1">
-            <div>
-              <h3 id="ai3-heading" class="card-title">✨ AI-3: AI Defense Recommender</h3>
-              <p class="text-sm text-muted" style="margin:.15rem 0 0">Đề xuất phòng thủ nhiều lớp cho kịch bản <strong>${escapeHtml(sc.type)}</strong>.</p>
-            </div>
-            <div class="flex flex-wrap gap-1">
-              <button type="button" class="btn btn-sm btn-ai" id="ai3-run">✨ Gợi ý phòng thủ</button>
-              <button type="button" class="btn btn-sm" id="ai3-fail-test">Test AI lỗi</button>
-            </div>
-          </div>
-          <div id="ai3-output"></div>
-        </section>
-
-        <section class="card" style="margin:0">
-          <h3 class="card-title mb-1">📨 Nộp Báo cáo Thực hành Khai thác cho Giảng viên</h3>
-          <p class="text-sm text-muted mb-1">Ghi lại kết quả khai thác &amp; giải pháp vá lỗi bạn vừa kiểm chứng để Giảng viên chấm điểm.</p>
-          <form id="sim-submit-form" class="form-grid" novalidate>
-            <div class="field">
-              <label for="sim-note">Phân tích lỗ hổng &amp; biện pháp vá đề xuất <span class="req">*</span></label>
-              <textarea id="sim-note" name="studentNote" class="textarea" placeholder="VD: Em đã khai thác thành công SQLi vượt đăng nhập và kiểm chứng Prepared Statement chặn đứng payload...">${escapeHtml(aiState.note || lastExploitLog)}</textarea>
-              <span class="field-error" data-error-for="studentNote"></span>
-            </div>
-            <button type="submit" class="btn btn-safe" style="width:fit-content">📤 Nộp báo cáo thực hành</button>
-          </form>
-        </section>
-      </div>
     `;
 
-    // Mount Live Interactive Exploit Target
+    // Mount 2-Column Interactive Code Review Lab
     const liveMount = root.querySelector('#live-exploit-mount');
     mountLiveExploitLab(liveMount, sc, {
       defended,
+      subMode: currentSubMode,
       onFlagCaptured: (updatedFlags) => {
-        const badgeList = root.querySelector('#flag-badges-list');
-        if (badgeList) {
-          badgeList.innerHTML = updatedFlags.map((f) => `<span class="flag-code" style="font-size:.72rem;padding:.18rem .5rem">${escapeHtml(f)}</span>`).join('');
-        }
         const countBadge = root.querySelector('#flag-count-badge');
         if (countBadge) {
-          countBadge.textContent = `${updatedFlags.length} / 6 Cờ đã chinh phục`;
+          countBadge.textContent = `✓ Đã kiểm chứng: ${updatedFlags.length} / 6 chủ đề`;
         }
       },
       onActivityLog: (msg) => {
@@ -383,9 +362,24 @@ async function initAttackSim(user) {
     });
   }
 
-  searchEl.addEventListener('input', render);
-  typeEl.addEventListener('change', render);
-  diffEl.addEventListener('change', render);
+  searchEl?.addEventListener('input', render);
+  typeEl?.addEventListener('change', render);
+  diffEl?.addEventListener('change', render);
+
+  window.addEventListener('sl:select-exercise', (e) => {
+    const detail = e.detail || {};
+    const matched = allScenarios.find((s) => s.type.toLowerCase() === String(detail.type || '').toLowerCase());
+    if (!matched) return;
+    stopAuto();
+    selectedId = matched.id;
+    targetType = matched.type;
+    currentSubMode = detail.sub || 'login';
+    stepIdx = 0;
+    activeSubView = 'live';
+    aiState = { status: 'idle', result: null, note: '' };
+    render();
+  });
+
   await loadScenarios();
 }
 
