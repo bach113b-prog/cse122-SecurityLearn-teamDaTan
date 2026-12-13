@@ -8,44 +8,37 @@
   .sl-hero-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-width: 992px) {
-  .sl-shell {
-    display: block;
-  }
-  .sl-menu-toggle {
-    display: inline-flex;
-  }
+@media (max-width: 1120px) {
   .sl-nav-links {
     display: none;
   }
+}
+
+/* Sidebar chuyển sang Drawer trượt trên màn hình ≤ 1080px */
+@media (max-width: 1080px) {
+  .sl-shell { display: block; }
   .sl-sidebar {
     position: fixed;
-    top: var(--header-h);
+    top: 0;
     left: 0;
     bottom: 0;
-    width: 270px;
-    max-width: 82vw;
-    z-index: 60;
+    height: auto;
+    width: 304px;
+    max-width: 86vw;
+    z-index: 100;
+    background: rgba(16, 16, 24, 0.94);
     transform: translateX(-105%);
     visibility: hidden;
-    transition: transform 0.22s ease, visibility 0.22s ease;
+    transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.24s ease;
     box-shadow: var(--shadow-lg);
   }
-  .sl-sidebar.is-open {
-    transform: translateX(0);
-    visibility: visible;
-  }
-  .sl-sidebar-overlay {
-    position: fixed;
-    inset: var(--header-h) 0 0 0;
-    background: rgba(15, 23, 42, 0.5);
-    z-index: 55;
-    display: none;
-  }
-  .sl-sidebar-overlay.is-open {
-    display: block;
-  }
+  .sl-sidebar.is-open { transform: translateX(0); visibility: visible; }
+  .sl-sidebar #sl-sidebar-close { display: inline-flex; }
+  body.is-sidebar-collapsed .sl-sidebar { display: flex; }
+  .sl-main { padding: 1.75rem 1.5rem 4rem; }
+}
 
+@media (max-width: 992px) {
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-side, .grid-side-left { grid-template-columns: minmax(0, 1fr); }
   .sim-nodes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -63,6 +56,8 @@
 }
 
 @media (max-width: 640px) {
+  .sl-main { padding: 1.25rem 1rem 3.5rem; }
+  .card { padding: 1.2rem 1.15rem; }
   .sl-header-actions .badge { display: none; }
   .sl-header-actions { gap: 0.3rem; }
   .sl-icon-btn { width: 34px; height: 34px; font-size: 0.92rem; }
@@ -90,10 +85,12 @@
   .card { box-shadow: none !important; break-inside: avoid; }
 }
 
-/* SecureLearn v2.0 Responsive Rules for Live Exploit & Wide Lesson Reader */
+/* SecureLearn v4 Responsive Rules for 2-Column Code Review Lab & Wide Lesson Reader */
 @media (max-width: 1100px) {
-  .exploit-grid { grid-template-columns: minmax(0, 1fr); }
   .lesson-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 920px) {
+  .exploit-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 768px) {

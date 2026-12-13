@@ -7,7 +7,45 @@
 import { api, escapeHtml, getUiStateOverride, setUiStateOverride, url } from './api.js';
 import { getCurrentUser, getRoleHome, getRoleLabel, logout, quickDemoLogin, ROLE_META } from './auth.js';
 
-const THEME_KEY = 'securelearn_theme';
+const THEME_KEY = 'securelearn_theme_v3';
+
+export const CODE_REVIEW_TOPICS = [
+  {
+    id: 'topic-sql',
+    icon: '🗄️',
+    title: 'Truy vấn & Xử lý Dữ liệu',
+    exercises: [
+      { id: 'sql-login', label: 'Bài 1.1 · Xác thực Đăng nhập', file: 'authController.js', type: 'SQL Injection', sub: 'login' },
+      { id: 'sql-search', label: 'Bài 1.2 · Tra cứu Giao dịch', file: 'txSearchController.js', type: 'SQL Injection', sub: 'search' }
+    ]
+  },
+  {
+    id: 'topic-dom',
+    icon: '🖥️',
+    title: 'Hiển thị DOM & Cookie Phiên',
+    exercises: [
+      { id: 'xss-forum', label: 'Bài 2.1 · Render Bình luận & Cookie', file: 'forumRender.js', type: 'XSS', sub: 'default' }
+    ]
+  },
+  {
+    id: 'topic-auth',
+    icon: '🔐',
+    title: 'Logic Bộ đếm & Nguồn SSO',
+    exercises: [
+      { id: 'bf-guard', label: 'Bài 3.1 · Phạm vi Biến đếm Rate-Limit', file: 'adminAuthGuard.js', type: 'Brute-Force', sub: 'default', visitorPreview: true },
+      { id: 'sso-origin', label: 'Bài 3.2 · So khớp Chuỗi con Origin', file: 'ssoAuthVerify.js', type: 'Phishing', sub: 'default', visitorPreview: true }
+    ]
+  },
+  {
+    id: 'topic-net',
+    icon: '🌐',
+    title: 'Trạng thái Phiên & Kênh truyền',
+    exercises: [
+      { id: 'csrf-wallet', label: 'Bài 4.1 · Yêu cầu Xuyên trang (CSRF)', file: 'walletTransfer.js', type: 'CSRF', sub: 'default' },
+      { id: 'mitm-transport', label: 'Bài 4.2 · Giao thức & Cờ Secure', file: 'sessionTransport.js', type: 'MitM', sub: 'default' }
+    ]
+  }
+];
 
 export const STATUS_META = {
   active: { label: 'Hoạt động', cls: 'badge-safe' },
@@ -37,7 +75,7 @@ export function renderStatusBadge(status) {
 }
 
 export function initTheme() {
-  const saved = localStorage.getItem(THEME_KEY) || 'light';
+  const saved = localStorage.getItem(THEME_KEY) || 'dark';
   document.documentElement.setAttribute('data-theme', saved);
   return saved;
 }
@@ -215,7 +253,7 @@ function getNavItemsForRole(role) {
   const studentItems = [
     { label: 'Bảng điều khiển', icon: '📊', href: 'pages/student/student-dashboard.html' },
     { label: 'Bài giảng bảo mật', icon: '📘', href: 'pages/student/student-lessons.html' },
-    { label: 'Attack Simulation', icon: '⚔️', href: 'pages/student/student-attack-sim.html' },
+    { label: 'Interactive Code Lab', icon: '🧩', href: 'pages/student/student-attack-sim.html' },
     { label: 'Security Awareness', icon: '🛡️', href: 'pages/student/student-security-awareness.html' },
     { label: 'Crypto & Auth Lab', icon: '🔐', href: 'pages/student/student-crypto-auth.html' },
     { label: 'Phòng thủ & Flashcard', icon: '🃏', href: 'pages/student/student-defense-guide.html' }
@@ -264,7 +302,7 @@ export async function initAppShell({ sidebar = true } = {}) {
     }
   }
 
-  // 1. Header
+  // 1. Header (gọn gàng, nút ☰ Menu mở thanh bên trái dạng Drawer + Dropdown tài khoản)
   const headerEl = document.getElementById('sl-header');
   if (headerEl) {
     const roleMeta = ROLE_META[role] || ROLE_META.visitor;
@@ -272,15 +310,15 @@ export async function initAppShell({ sidebar = true } = {}) {
     headerEl.innerHTML = `
       <div class="sl-header-inner">
         <div class="flex items-center gap-1">
-          ${sidebar ? `<button type="button" class="sl-icon-btn sl-menu-toggle" id="sl-menu-toggle" aria-label="Mở menu điều hướng">☰</button>` : ''}
+          <button type="button" class="sl-icon-btn sl-menu-toggle" id="sl-menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false">☰ <span>Menu</span></button>
           <a class="sl-brand" href="${url('index.html')}">
             <img src="${url('assets/icons/logo.svg')}" alt="SecureLearn">
             <span>SecureLearn<small>BTL-24 · An toàn thông tin</small></span>
           </a>
         </div>
 
-        <nav class="sl-nav-links" aria-label="Điều hướng chính">
-          ${navItems.slice(0, 5).map((item) => `
+        <nav class="sl-nav-links" aria-label="Điều hướng nhanh">
+          ${navItems.slice(0, 4).map((item) => `
             <a class="sl-nav-link ${isCurrentHref(item.href) ? 'is-active' : ''}" href="${url(item.href)}">
               <span aria-hidden="true">${item.icon}</span>${escapeHtml(item.label)}
             </a>
@@ -288,17 +326,29 @@ export async function initAppShell({ sidebar = true } = {}) {
         </nav>
 
         <div class="sl-header-actions">
-          <span class="badge ${roleMeta.badgeClass}">${escapeHtml(roleMeta.label)}</span>
           <button type="button" class="sl-icon-btn" id="sl-theme-toggle" title="Chuyển chế độ Sáng / Tối" aria-label="Đổi giao diện Sáng hoặc Tối">🌓</button>
           ${user ? `
             <a class="sl-icon-btn" href="${url('pages/shared/notifications.html')}" title="Thông báo" aria-label="Thông báo">
               🔔${unreadCount > 0 ? `<span class="sl-notif-dot">${unreadCount}</span>` : ''}
             </a>
-            <a class="btn btn-sm" href="${url('pages/shared/profile.html')}">
-              <span aria-hidden="true">👤</span>
-              <span class="sl-user-name-text">${escapeHtml(user.name)}</span>
-            </a>
-            <button type="button" class="btn btn-sm btn-ghost" id="sl-logout-btn" title="Đăng xuất">Thoát</button>
+            <div class="sl-user-menu">
+              <button type="button" class="btn btn-sm" id="sl-user-menu-btn" aria-haspopup="true" aria-expanded="false">
+                <span aria-hidden="true">👤</span>
+                <span class="sl-user-name-text">${escapeHtml(user.name)}</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div class="sl-user-dropdown" id="sl-user-dropdown" role="menu">
+                <div class="sl-user-dropdown-head">
+                  <div style="font-weight:700;font-size:.88rem">${escapeHtml(user.name)}</div>
+                  <div class="text-sm text-muted" style="font-size:.75rem">${escapeHtml(user.email)}</div>
+                  <span class="badge ${roleMeta.badgeClass} mt-1">${escapeHtml(roleMeta.label)}</span>
+                </div>
+                <a href="${url('pages/shared/profile.html')}">👤 Hồ sơ cá nhân</a>
+                <a href="${url('pages/shared/settings.html')}">⚙️ Cài đặt &amp; 2FA</a>
+                <a href="${url('design/mockups/design-showcase.html')}">📐 Mockup &amp; Sitemap</a>
+                <button type="button" id="sl-logout-btn" style="color:var(--danger)">🚪 Đăng xuất</button>
+              </div>
+            </div>
           ` : `
             <a class="btn btn-sm" href="${url('pages/shared/login.html')}">Đăng nhập</a>
             <a class="btn btn-sm btn-primary" href="${url('pages/shared/register.html')}">Đăng ký</a>
@@ -308,58 +358,246 @@ export async function initAppShell({ sidebar = true } = {}) {
     `;
   }
 
-  // 2. Sidebar (nếu trang có #sl-sidebar)
-  const sidebarEl = document.getElementById('sl-sidebar');
-  if (sidebarEl && sidebar) {
-    const sharedLinks = user
-      ? [
-          { label: 'Hồ sơ cá nhân', icon: '👤', href: 'pages/shared/profile.html' },
-          { label: 'Thông báo', icon: '🔔', href: 'pages/shared/notifications.html' },
-          { label: 'Cài đặt hệ thống', icon: '⚙️', href: 'pages/shared/settings.html' }
-        ]
-      : [
-          { label: 'Đăng nhập', icon: '🔑', href: 'pages/shared/login.html' },
-          { label: 'Đăng ký Sinh viên', icon: '✍️', href: 'pages/shared/register.html' }
-        ];
+  // 2. Left Accordion Sidebar (Docked trên desktop, Slide-over Drawer trên mobile hoặc .no-sidebar)
+  const isNoSidebarShell = Boolean(document.querySelector('.sl-shell.no-sidebar')) || !sidebar;
+  let sidebarEl = document.getElementById('sl-sidebar');
+  if (!sidebarEl) {
+    sidebarEl = document.createElement('aside');
+    sidebarEl.id = 'sl-sidebar';
+    sidebarEl.setAttribute('aria-label', 'Menu điều hướng');
+    document.body.appendChild(sidebarEl);
+  }
+  const sharedLinks = user
+    ? [
+        { label: 'Hồ sơ cá nhân', icon: '👤', href: 'pages/shared/profile.html' },
+        { label: 'Thông báo', icon: '🔔', href: 'pages/shared/notifications.html' },
+        { label: 'Cài đặt hệ thống', icon: '⚙️', href: 'pages/shared/settings.html' }
+      ]
+    : [
+        { label: 'Đăng nhập', icon: '🔑', href: 'pages/shared/login.html' },
+        { label: 'Đăng ký Sinh viên', icon: '✍️', href: 'pages/shared/register.html' }
+      ];
 
-    sidebarEl.className = 'sl-sidebar';
-    sidebarEl.innerHTML = `
-      <div class="sl-side-group">Không gian ${escapeHtml(getRoleLabel(role))}</div>
-      ${navItems.map((item) => `
-        <a class="sl-side-link ${isCurrentHref(item.href) ? 'is-active' : ''}" href="${url(item.href)}">
-          <span aria-hidden="true">${item.icon}</span><span>${escapeHtml(item.label)}</span>
-        </a>
-      `).join('')}
+  const isLabPage = isCurrentHref('student-attack-sim.html');
+  const isPreviewPage = isCurrentHref('visitor-attack-preview.html');
+  const searchParams = new URLSearchParams(window.location.search);
+  const curType = searchParams.get('type') || (isLabPage ? 'SQL Injection' : isPreviewPage ? 'Phishing' : '');
+  const curSub = searchParams.get('sub') || 'login';
 
-      <div class="sl-side-group">Khám phá chung</div>
-      <a class="sl-side-link ${isCurrentHref('index.html') ? 'is-active' : ''}" href="${url('index.html')}">🏠 Trang chủ</a>
-      <a class="sl-side-link ${isCurrentHref('visitor-attack-preview.html') ? 'is-active' : ''}" href="${url('pages/visitor/visitor-attack-preview.html')}">🎯 Mô phỏng mẫu</a>
-      <a class="sl-side-link ${isCurrentHref('visitor-topic-feedback.html') ? 'is-active' : ''}" href="${url('pages/visitor/visitor-topic-feedback.html')}">💡 Góp ý chủ đề</a>
+  const topicGroups = CODE_REVIEW_TOPICS.map((topic, idx) => ({
+    id: topic.id,
+    sectionLabel: idx === 0 ? 'Chủ đề Code Review' : '',
+    icon: topic.icon,
+    title: topic.title,
+    items: topic.exercises.map((ex) => {
+      const targetBase = role === 'visitor' && ex.visitorPreview
+        ? 'pages/visitor/visitor-attack-preview.html'
+        : 'pages/student/student-attack-sim.html';
+      const href = `${targetBase}?type=${encodeURIComponent(ex.type)}&sub=${encodeURIComponent(ex.sub)}`;
+      const onMatchingPage = isLabPage || (isPreviewPage && ex.visitorPreview);
+      const isExActive = onMatchingPage
+        && curType.toLowerCase() === ex.type.toLowerCase()
+        && (ex.type !== 'SQL Injection' || ex.sub === curSub);
+      return {
+        label: ex.label,
+        icon: '▸',
+        href,
+        file: ex.file,
+        exType: ex.type,
+        exSub: ex.sub,
+        visitorPreview: Boolean(ex.visitorPreview),
+        isActive: isExActive
+      };
+    })
+  }));
 
-      <div class="sl-side-group">Tài khoản &amp; Hệ thống</div>
-      ${sharedLinks.map((item) => `
-        <a class="sl-side-link ${isCurrentHref(item.href) ? 'is-active' : ''}" href="${url(item.href)}">
-          <span aria-hidden="true">${item.icon}</span><span>${escapeHtml(item.label)}</span>
-        </a>
-      `).join('')}
-      <a class="sl-side-link" href="${url('design/mockups/design-showcase.html')}">📐 Mockup &amp; Sitemap</a>
-    `;
+  const accountGroup = {
+    id: 'account',
+    icon: '⚙️',
+    title: 'Tài khoản & Hệ thống',
+    items: [
+      ...sharedLinks,
+      { label: 'Mockup & Sitemap', icon: '📐', href: 'design/mockups/design-showcase.html' }
+    ]
+  };
 
-    let overlay = document.getElementById('sl-sidebar-overlay');
-    if (!overlay) {
-      overlay = document.createElement('div');
-      overlay.id = 'sl-sidebar-overlay';
-      overlay.className = 'sl-sidebar-overlay';
-      document.body.appendChild(overlay);
-    }
-    const toggleSidebar = (force) => {
+  const sidebarGroups = [];
+  if (role === 'student') {
+    sidebarGroups.push(
+      ...topicGroups,
+      {
+        id: 'modules',
+        sectionLabel: 'Học tập & Hệ thống',
+        icon: '📘',
+        title: 'Học liệu & Mô-đun Khác',
+        items: navItems.filter((i) => !i.href.includes('student-attack-sim.html'))
+      },
+      accountGroup
+    );
+  } else if (role === 'visitor') {
+    sidebarGroups.push(
+      ...topicGroups,
+      {
+        id: 'explore',
+        sectionLabel: 'Điều hướng',
+        icon: '🌐',
+        title: 'Khám phá Nền tảng',
+        items: navItems
+      },
+      accountGroup
+    );
+  } else {
+    sidebarGroups.push(
+      {
+        id: 'workspace',
+        sectionLabel: 'Quản lý',
+        icon: '🧭',
+        title: `Không gian ${getRoleLabel(role)}`,
+        items: navItems
+      },
+      ...topicGroups,
+      accountGroup
+    );
+  }
+
+  const activeGroupIdx = sidebarGroups.findIndex((g) =>
+    g.items.some((item) => item.isActive || (!item.exType && isCurrentHref(item.href)))
+  );
+  const defaultOpenIdx = activeGroupIdx >= 0 ? activeGroupIdx : 0;
+
+  sidebarEl.className = isNoSidebarShell ? 'sl-sidebar is-drawer' : 'sl-sidebar';
+  sidebarEl.innerHTML = `
+    <div class="sl-sidebar-head">
+      <strong style="font-size:.94rem">🧩 Danh mục Thực hành</strong>
+      <button type="button" class="sl-icon-btn" id="sl-sidebar-close" aria-label="Đóng menu">✕</button>
+    </div>
+    <nav class="sl-side-accordions" aria-label="Danh mục chủ đề và bài tập">
+      ${sidebarGroups.map((group, idx) => {
+        const isOpen = idx === defaultOpenIdx;
+        const bodyId = `sl-side-acc-body-${group.id}`;
+        return `
+          ${group.sectionLabel ? `<div class="sl-side-section-label">${escapeHtml(group.sectionLabel)}</div>` : ''}
+          <div class="sl-side-acc ${isOpen ? 'is-open' : ''}">
+            <button type="button" class="sl-side-acc-btn" data-side-acc="${group.id}" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="${bodyId}">
+              <span class="sl-side-acc-label"><span aria-hidden="true">${group.icon}</span><span>${escapeHtml(group.title)}</span></span>
+              <span class="sl-side-acc-meta">
+                <span class="sl-side-acc-count">${group.items.length}</span>
+                <span class="sl-acc-chev" aria-hidden="true">▾</span>
+              </span>
+            </button>
+            <div class="sl-side-acc-body" id="${bodyId}">
+              ${group.items.map((item) => {
+                const active = item.isActive || (!item.exType && isCurrentHref(item.href));
+                const exAttrs = item.exType
+                  ? ` data-ex-type="${escapeHtml(item.exType)}" data-ex-sub="${escapeHtml(item.exSub || 'default')}" data-visitor-preview="${item.visitorPreview ? 'true' : 'false'}"`
+                  : '';
+                return `
+                  <a class="sl-side-link ${active ? 'is-active' : ''}" href="${url(item.href)}"${exAttrs}>
+                    <span aria-hidden="true">${item.icon}</span>
+                    <span class="sl-side-link-text">
+                      <span>${escapeHtml(item.label)}</span>
+                      ${item.file ? `<small class="sl-ex-sub">${escapeHtml(item.file)}</small>` : ''}
+                    </span>
+                  </a>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </nav>
+  `;
+
+  // Exclusive Accordion: mở 1 chủ đề sẽ tự đóng các chủ đề khác để giữ sidebar luôn gọn
+  sidebarEl.querySelectorAll('[data-side-acc]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const acc = btn.closest('.sl-side-acc');
+      if (!acc) return;
+      const willOpen = !acc.classList.contains('is-open');
+      if (willOpen) {
+        sidebarEl.querySelectorAll('.sl-side-acc.is-open').forEach((other) => {
+          if (other !== acc) {
+            other.classList.remove('is-open');
+            other.querySelector('[data-side-acc]')?.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      acc.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  let overlay = document.getElementById('sl-sidebar-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'sl-sidebar-overlay';
+    overlay.className = 'sl-sidebar-overlay';
+    document.body.appendChild(overlay);
+  }
+  const menuBtn = document.getElementById('sl-menu-toggle');
+  const isDrawerMode = () => isNoSidebarShell || window.innerWidth <= 1080;
+
+  const toggleSidebar = (force) => {
+    if (isDrawerMode()) {
       const open = force !== undefined ? force : !sidebarEl.classList.contains('is-open');
       sidebarEl.classList.toggle('is-open', open);
       overlay.classList.toggle('is-open', open);
-    };
-    document.getElementById('sl-menu-toggle')?.addEventListener('click', () => toggleSidebar());
-    overlay.addEventListener('click', () => toggleSidebar(false));
+      menuBtn?.setAttribute('aria-expanded', String(open));
+    } else {
+      const willCollapse = force !== undefined ? !force : !document.body.classList.contains('is-sidebar-collapsed');
+      document.body.classList.toggle('is-sidebar-collapsed', willCollapse);
+      menuBtn?.setAttribute('aria-expanded', String(!willCollapse));
+    }
+  };
+  if (menuBtn && !isDrawerMode()) {
+    menuBtn.setAttribute('aria-expanded', 'true');
   }
+  menuBtn?.addEventListener('click', () => toggleSidebar());
+  document.getElementById('sl-sidebar-close')?.addEventListener('click', () => toggleSidebar(false));
+  overlay.addEventListener('click', () => toggleSidebar(false));
+
+  // Chuyển bài tập tức thì không cần tải lại trang khi đang ở trang Lab / Preview
+  sidebarEl.querySelectorAll('[data-ex-type]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const exType = link.dataset.exType;
+      const exSub = link.dataset.exSub || 'default';
+      const canInlineSwitch = isLabPage || (isPreviewPage && link.dataset.visitorPreview === 'true');
+      if (!canInlineSwitch) return;
+      e.preventDefault();
+      try {
+        window.history.replaceState(null, '', link.href);
+      } catch (_) {}
+      sidebarEl.querySelectorAll('.sl-side-link.is-active').forEach((el) => el.classList.remove('is-active'));
+      link.classList.add('is-active');
+      if (isDrawerMode()) toggleSidebar(false);
+      window.dispatchEvent(new CustomEvent('sl:select-exercise', { detail: { type: exType, sub: exSub } }));
+    });
+  });
+
+  // User dropdown toggle
+  const userMenuBtn = document.getElementById('sl-user-menu-btn');
+  const userDropdown = document.getElementById('sl-user-dropdown');
+  if (userMenuBtn && userDropdown) {
+    userMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !userDropdown.classList.contains('is-open');
+      userDropdown.classList.toggle('is-open', open);
+      userMenuBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (!userDropdown.contains(e.target) && e.target !== userMenuBtn) {
+        userDropdown.classList.remove('is-open');
+        userMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      toggleSidebar(false);
+      userDropdown?.classList.remove('is-open');
+    }
+  });
 
   // 3. Footer
   const footerEl = document.getElementById('sl-footer');

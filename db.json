@@ -158,6 +158,16 @@
       "instructorId": 2,
       "status": "active",
       "createdAt": "2026-09-03T08:00:00Z"
+    },
+    {
+      "id": 4,
+      "code": "CSE340",
+      "title": "Bảo mật API, Hạ tầng Mạng & DevSecOps Hiện đại",
+      "instructor": "TS. Nguyễn Quang Minh",
+      "semester": "HK1 2026-2027",
+      "level": "Nâng cao",
+      "status": "active",
+      "description": "Chuyên sâu về bảo mật REST API, OAuth 2.0/JWT, giao thức TLS 1.3, kiến trúc Zero Trust, tường lửa WAF/IDS và an toàn chuỗi cung ứng phần mềm (DevSecOps)."
     }
   ],
   "chapters": [
@@ -214,6 +224,30 @@
       "topic": "Phòng thủ",
       "summary": "Nguyên tắc Đặc quyền tối thiểu, Zero Trust, sao lưu 3-2-1 và 6 bước ứng phó sự cố PICERL.",
       "status": "active"
+    },
+    {
+      "id": 7,
+      "courseId": 4,
+      "order": 7,
+      "title": "Chương 7: Bảo mật API, OAuth 2.0, JWT & Giao thức TLS 1.3",
+      "topic": "API & Transport Security",
+      "summary": "Giải phẫu bắt tay TLS 1.3 (RFC 8446), HSTS, chuẩn bảo mật OWASP API Top 10, lỗ hổng JWT phổ biến và cơ chế ủy quyền OAuth 2.0 + PKCE."
+    },
+    {
+      "id": 8,
+      "courseId": 4,
+      "order": 8,
+      "title": "Chương 8: An toàn Mạng, Kiến trúc Zero Trust & Hạ tầng DNS/WAF",
+      "topic": "Network & Zero Trust",
+      "summary": "Thiết kế hệ thống phòng thủ tầng mạng với NGFW, WAF, IDS/IPS, bảo vệ phân giải tên miền DNSSEC/DoH và nguyên tắc Zero Trust (NIST SP 800-207)."
+    },
+    {
+      "id": 9,
+      "courseId": 4,
+      "order": 9,
+      "title": "Chương 9: DevSecOps, Bảo mật Chuỗi cung ứng Phần mềm & Cloud Security",
+      "topic": "DevSecOps & Supply Chain",
+      "summary": "Tích hợp kiểm thử bảo mật tự động (SAST, DAST, SCA) vào CI/CD, quản lý SBOM, quét lộ bí mật (Secrets Scanning) và bảo mật container/IAM trên đám mây."
     }
   ],
   "lessons": [
@@ -303,7 +337,147 @@
         "explanation": "Dữ liệu bị thay đổi trái phép là hành vi phá vỡ Tính Toàn vẹn (Integrity). Sử dụng HTTPS/TLS và chữ ký số sẽ phát hiện và chặn ngay hành vi này."
       },
       "practiceLink": "pages/student/student-attack-sim.html?type=MitM",
-      "practiceLabel": "🧪 Thực hành Khai thác Nghe lén MitM (Vi phạm Bí mật)"
+      "practiceLabel": "🧪 Thực hành Khai thác Nghe lén MitM (Vi phạm Bí mật)",
+      "references": [
+        {
+          "title": "NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+          "source": "NIST",
+          "url": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
+          "note": "Bộ khung kiểm soát bảo mật chuẩn quốc tế cho hệ thống thông tin và tổ chức."
+        },
+        {
+          "title": "NIST Cybersecurity Framework (CSF) 2.0",
+          "source": "NIST",
+          "url": "https://www.nist.gov/cyberframework",
+          "note": "6 chức năng cốt lõi: Govern, Identify, Protect, Detect, Respond, Recover."
+        },
+        {
+          "title": "OWASP Top 10:2021 — Web Application Security Risks",
+          "source": "OWASP",
+          "url": "https://owasp.org/Top10/",
+          "note": "Danh sách 10 nhóm rủi ro bảo mật ứng dụng web phổ biến nhất toàn cầu."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "chapterId": 1,
+      "title": "Bài 1.2: Mô hình Đe dọa STRIDE, MITRE ATT&CK & Chấm điểm CVSS",
+      "duration": "30 phút",
+      "level": "Trung bình",
+      "status": "published",
+      "summary": "Phương pháp nhận diện rủi ro ngay từ giai đoạn thiết kế bằng mô hình STRIDE, phân tích chiến thuật tấn công theo MITRE ATT&CK và đánh giá mức độ nghiêm trọng lỗ hổng bằng chuẩn CVSS.",
+      "diagram": "assets/images/cia-triad-diagram.svg",
+      "diagramCaption": "Hình 1.2: Ánh xạ mô hình đe dọa STRIDE với các thuộc tính an toàn thông tin cốt lõi.",
+      "objectives": [
+        "Áp dụng được 6 nhóm đe dọa của STRIDE để rà soát kiến trúc hệ thống trước khi viết code.",
+        "Đọc hiểu cấu trúc Chiến thuật (Tactics) và Kỹ thuật (Techniques) trong ma trận MITRE ATT&CK.",
+        "Giải thích được các chỉ số cốt lõi trong thang điểm CVSS (Base Score 0.0 – 10.0) để ưu tiên vá lỗi."
+      ],
+      "sections": [
+        {
+          "heading": "1. Mô hình Đe dọa STRIDE (Microsoft Threat Modeling)",
+          "content": "Thay vì đợi bị tấn công mới vá lỗi, kỹ sư phần mềm sử dụng STRIDE để đặt câu hỏi 'Điều gì có thể sai?' trên từng thành phần của sơ đồ luồng dữ liệu (DFD):",
+          "comparisonTable": {
+            "headers": [
+              "Chữ cái",
+              "Mối đe dọa (Threat)",
+              "Thuộc tính bị vi phạm",
+              "Biện pháp kiểm soát điển hình"
+            ],
+            "rows": [
+              [
+                "S",
+                "Spoofing (Giả mạo danh tính)",
+                "Authentication",
+                "MFA / FIDO2, TLS Mutual Auth, Chữ ký JWT"
+              ],
+              [
+                "T",
+                "Tampering (Sửa đổi dữ liệu)",
+                "Integrity",
+                "HMAC, Chữ ký số, Prepared Statement, Audit Log"
+              ],
+              [
+                "R",
+                "Repudiation (Chối bỏ hành vi)",
+                "Non-Repudiation",
+                "Log bất biến (WORM), Timestamp, Chữ ký giao dịch"
+              ],
+              [
+                "I",
+                "Information Disclosure (Lộ lọt)",
+                "Confidentiality",
+                "AES-256-GCM, TLS 1.3, Phân quyền tối thiểu"
+              ],
+              [
+                "D",
+                "Denial of Service (Từ chối dịch vụ)",
+                "Availability",
+                "Rate-Limiting, CDN/Anti-DDoS, Auto-scaling"
+              ],
+              [
+                "E",
+                "Elevation of Privilege (Leo thang quyền)",
+                "Authorization",
+                "RBAC/ABAC server-side, Principle of Least Privilege"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "2. Khung MITRE ATT&CK & Chuẩn chấm điểm lỗ hổng CVSS",
+          "content": "Trong vận hành SOC và quản trị lỗ hổng (Vulnerability Management), đội ngũ bảo mật cần ngôn ngữ chung để phân loại hành vi kẻ tấn công và mức độ khẩn cấp của bản vá:",
+          "bullets": [
+            "MITRE ATT&CK: Cơ sở tri thức mô tả 14 Chiến thuật (Reconnaissance → Initial Access → Execution → Persistence → Privilege Escalation → Exfiltration...) kèm hàng trăm mã kỹ thuật cụ thể (VD: T1190 Exploit Public-Facing Application, T1566 Phishing).",
+            "CVSS (Common Vulnerability Scoring System): Chấm điểm lỗ hổng CVE từ 0.0 đến 10.0 dựa trên Vector tấn công (Network/Local), Độ phức tạp, Quyền yêu cầu, Tương tác người dùng và Tác động lên CIA.",
+            "Phân ngưỡng ưu tiên vá: Critical (9.0–10.0: vá khẩn trong 24–72h), High (7.0–8.9), Medium (4.0–6.9), Low (0.1–3.9)."
+          ]
+        }
+      ],
+      "keyPoints": [
+        "STRIDE giúp tìm lỗ hổng kiến trúc từ giai đoạn thiết kế với chi phí sửa thấp hơn hàng chục lần so với khi đã lên production.",
+        "MITRE ATT&CK giúp đội Blue Team ánh xạ dấu vết log vào chuỗi hành vi thực tế của kẻ tấn công.",
+        "CVSS kết hợp ngữ cảnh tài sản nội bộ (EPSS / KEV) giúp ưu tiên vá đúng lỗ hổng nguy hiểm nhất trước."
+      ],
+      "caseStudy": {
+        "title": "Lỗ hổng Log4Shell (CVE-2021-44228) — CVSS 10.0/10.0",
+        "story": "Tháng 12/2021, lỗ hổng RCE trong thư viện ghi log Apache Log4j2 đạt điểm tuyệt đối CVSS 10.0 vì có thể khai thác từ xa qua mạng (AV:N), không cần xác thực (PR:N), không cần người dùng bấm gì (UI:N) và chiếm toàn quyền máy chủ.",
+        "lessonLearned": "Áp dụng Threat Modeling (không tin tưởng chuỗi log từ người dùng) và duy trì danh mục thành phần phần mềm (SBOM) giúp phản ứng kịp thời khi có CVE Critical."
+      },
+      "miniQuiz": {
+        "question": "Trong mô hình STRIDE, việc kẻ tấn công thay đổi tham số số tiền trên đường truyền thuộc nhóm mối đe dọa nào?",
+        "options": [
+          "Spoofing (Giả mạo danh tính)",
+          "Tampering (Sửa đổi trái phép dữ liệu — vi phạm Integrity)",
+          "Repudiation (Chối bỏ trách nhiệm)",
+          "Denial of Service (Từ chối dịch vụ)"
+        ],
+        "answerIndex": 1,
+        "explanation": "Tampering là hành vi sửa đổi trái phép dữ liệu đang lưu trữ hoặc đang truyền tải, trực tiếp vi phạm tính Toàn vẹn (Integrity)."
+      },
+      "references": [
+        {
+          "title": "OWASP Threat Modeling Process",
+          "source": "OWASP",
+          "url": "https://owasp.org/www-community/Threat_Modeling_Process",
+          "note": "Quy trình 4 bước xây dựng mô hình đe dọa thực tiễn cho dự án phần mềm."
+        },
+        {
+          "title": "MITRE ATT&CK Enterprise Matrix",
+          "source": "MITRE",
+          "url": "https://attack.mitre.org/",
+          "note": "Ma trận chiến thuật và kỹ thuật tấn công mạng chuẩn ngành SOC."
+        },
+        {
+          "title": "FIRST — CVSS v4.0 Specification Document",
+          "source": "FIRST",
+          "url": "https://www.first.org/cvss/v4.0/specification-document",
+          "note": "Đặc tả chính thức hệ thống chấm điểm mức độ nghiêm trọng lỗ hổng CVSS."
+        }
+      ],
+      "practiceLink": "pages/student/student-attack-sim.html",
+      "practiceLabel": "🧩 Mở Interactive Code Review Lab →"
     },
     {
       "id": 2,
@@ -390,7 +564,27 @@
         "explanation": "Mã hóa lai tận dụng ưu điểm trao đổi khóa an toàn của mật mã bất đối xứng và tốc độ siêu nhanh của mật mã đối xứng AES-GCM."
       },
       "practiceLink": "pages/student/student-crypto-auth.html",
-      "practiceLabel": "🔐 Mở Crypto Lab thực hành AES-256-GCM & Caesar"
+      "practiceLabel": "🔐 Mở Crypto Lab thực hành AES-256-GCM & Caesar",
+      "references": [
+        {
+          "title": "NIST FIPS 197 — Advanced Encryption Standard (AES)",
+          "source": "NIST",
+          "url": "https://csrc.nist.gov/publications/detail/fips/197/final",
+          "note": "Đặc tả chính thức thuật toán mã hóa khối đối xứng AES-128/192/256."
+        },
+        {
+          "title": "OWASP Cryptographic Storage Cheat Sheet",
+          "source": "OWASP",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+          "note": "Hướng dẫn thực hành chọn thuật toán mã hóa, quản lý khóa và chế độ AEAD (AES-GCM)."
+        },
+        {
+          "title": "MDN Web Docs — SubtleCrypto (Web Crypto API)",
+          "source": "MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto",
+          "note": "Tài liệu chuẩn API mật mã học tích hợp sẵn trên trình duyệt hiện đại."
+        }
+      ]
     },
     {
       "id": 3,
@@ -445,7 +639,21 @@
         "explanation": "Chữ ký số gắn chặt với giá trị băm SHA-256 của toàn bộ thông điệp gốc; mọi sửa đổi nhỏ nhất đều khiến xác minh thất bại."
       },
       "practiceLink": "pages/student/student-crypto-auth.html",
-      "practiceLabel": "✍️ Thực hành Ký số & Giả lập sửa lén thông điệp"
+      "practiceLabel": "✍️ Thực hành Ký số & Giả lập sửa lén thông điệp",
+      "references": [
+        {
+          "title": "RFC 5280 — Internet X.509 Public Key Infrastructure Certificate",
+          "source": "IETF RFC",
+          "url": "https://datatracker.ietf.org/doc/html/rfc5280",
+          "note": "Chuẩn định dạng chứng chỉ số X.509, chuỗi tin cậy CA và danh sách thu hồi CRL."
+        },
+        {
+          "title": "Let's Encrypt — How It Works (ACME Protocol)",
+          "source": "ISRG",
+          "url": "https://letsencrypt.org/how-it-works/",
+          "note": "Cơ chế tự động xác thực quyền sở hữu tên miền và cấp phát chứng chỉ TLS miễn phí."
+        }
+      ]
     },
     {
       "id": 4,
@@ -507,7 +715,21 @@
         "explanation": "Salt duy nhất cho mỗi người dùng buộc kẻ tấn công phải bẻ khóa từng tài khoản riêng lẻ thay vì tra cứu 1 lần bằng Rainbow Table."
       },
       "practiceLink": "pages/student/student-crypto-auth.html",
-      "practiceLabel": "⚡ Đo Hiệu ứng Tuyết lở SHA-256 & Thử ghép Salt"
+      "practiceLabel": "⚡ Đo Hiệu ứng Tuyết lở SHA-256 & Thử ghép Salt",
+      "references": [
+        {
+          "title": "RFC 9106 — Argon2 Memory-Hard Function for Password Hashing",
+          "source": "IETF RFC",
+          "url": "https://datatracker.ietf.org/doc/html/rfc9106",
+          "note": "Chuẩn hàm băm mật khẩu hiện đại kháng GPU/ASIC (Argon2id)."
+        },
+        {
+          "title": "OWASP Password Storage Cheat Sheet",
+          "source": "OWASP",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+          "note": "Khuyến nghị tham số Argon2id, scrypt, bcrypt và quản lý Salt/Pepper."
+        }
+      ]
     },
     {
       "id": 5,
@@ -585,7 +807,21 @@
         "explanation": "Khóa FIDO2/WebAuthn chỉ ký xác thực cho đúng tên miền đã đăng ký (VD: github.com) và từ chối ký trên tên miền giả (g1thub.tk)."
       },
       "practiceLink": "pages/student/student-crypto-auth.html",
-      "practiceLabel": "🌳 Mở Cây Mật khẩu AI-1 & Ma trận MFA"
+      "practiceLabel": "🌳 Mở Cây Mật khẩu AI-1 & Ma trận MFA",
+      "references": [
+        {
+          "title": "NIST SP 800-63B — Digital Identity Guidelines (Authentication)",
+          "source": "NIST",
+          "url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+          "note": "Chuẩn hiện đại về độ dài mật khẩu, kiểm tra danh sách mật khẩu bị lộ và phân cấp AAL1/AAL2/AAL3."
+        },
+        {
+          "title": "W3C WebAuthn / FIDO2 Specification",
+          "source": "W3C / FIDO",
+          "url": "https://www.w3.org/TR/webauthn-2/",
+          "note": "Cơ chế xác thực không mật khẩu (Passkey) chống Phishing bằng mật mã khóa công khai gắn tên miền."
+        }
+      ]
     },
     {
       "id": 6,
@@ -649,7 +885,27 @@
         "explanation": "Trong SQL chuẩn, '--' bắt đầu một dòng chú thích, khiến điều kiện kiểm tra mật khẩu phía sau không bao giờ được thực thi."
       },
       "practiceLink": "pages/student/student-attack-sim.html?type=SQL%20Injection",
-      "practiceLabel": "⚔️ Thực hành Khai thác SQL Injection Trực tiếp Ngay!"
+      "practiceLabel": "⚔️ Thực hành Khai thác SQL Injection Trực tiếp Ngay!",
+      "references": [
+        {
+          "title": "OWASP SQL Injection Prevention Cheat Sheet",
+          "source": "OWASP",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+          "note": "Hướng dẫn chi tiết về Prepared Statements, Stored Procedures và Allow-list validation."
+        },
+        {
+          "title": "PortSwigger Web Security Academy — SQL Injection",
+          "source": "PortSwigger",
+          "url": "https://portswigger.net/web-security/sql-injection",
+          "note": "Tài liệu học thuật & phân tích chuyên sâu các biến thể SQLi (In-band, Blind, Out-of-band)."
+        },
+        {
+          "title": "CWE-89: Improper Neutralization of Special Elements in SQL Command",
+          "source": "MITRE CWE",
+          "url": "https://cwe.mitre.org/data/definitions/89.html",
+          "note": "Phân loại lỗ hổng CWE-89 trong danh sách CWE Top 25."
+        }
+      ]
     },
     {
       "id": 7,
@@ -709,7 +965,107 @@
         "explanation": "Phòng thủ nhiều lớp kết hợp Output Encoding/CSP/HttpOnly (chống XSS) và Anti-CSRF Token/SameSite (chống CSRF) là chuẩn vàng OWASP."
       },
       "practiceLink": "pages/student/student-attack-sim.html?type=XSS",
-      "practiceLabel": "⚔️ Thực hành Khai thác Stored XSS & CSRF Trực tiếp!"
+      "practiceLabel": "⚔️ Thực hành Khai thác Stored XSS & CSRF Trực tiếp!",
+      "references": [
+        {
+          "title": "OWASP Cross Site Scripting (XSS) Prevention Cheat Sheet",
+          "source": "OWASP",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+          "note": "Nguyên tắc Context-Aware Output Encoding, DOMPurify và Content Security Policy (CSP)."
+        },
+        {
+          "title": "OWASP Cross-Site Request Forgery (CSRF) Prevention Cheat Sheet",
+          "source": "OWASP",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+          "note": "Phòng thủ Synchronizer Token Pattern, Double Submit Cookie và SameSite Cookie."
+        },
+        {
+          "title": "MDN Web Docs — Content Security Policy (CSP)",
+          "source": "MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+          "note": "Cấu hình HTTP Header CSP chặn script nội tuyến và nguồn tải không tin cậy."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "chapterId": 4,
+      "title": "Bài 4.3: Broken Access Control (IDOR/BOLA), Path Traversal & SSRF",
+      "duration": "35 phút",
+      "level": "Nâng cao",
+      "status": "published",
+      "summary": "Phân tích 3 lỗ hổng ứng dụng Web có mức độ nghiêm trọng hàng đầu trong OWASP Top 10:2021: Kiểm soát truy cập hỏng (A01), Đọc tệp ngoài thư mục gốc (Path Traversal) và Giả mạo yêu cầu phía máy chủ (SSRF - A10).",
+      "diagram": "assets/images/xss-csrf-diagram.svg",
+      "diagramCaption": "Hình 4.3: Kiểm soát quyền truy cập ở tầng máy chủ và cô lập yêu cầu outbound chống SSRF.",
+      "objectives": [
+        "Nhận diện được lỗi IDOR/BOLA trong các API truy xuất tài nguyên theo ID tuần tự.",
+        "Hiểu nguyên nhân lỗi Path Traversal (../) khi nối tên tệp người dùng trực tiếp vào đường dẫn hệ thống.",
+        "Giải thích cơ chế SSRF truy cập dịch vụ nội bộ (127.0.0.1, Cloud Metadata 169.254.169.254) và cách phòng chống."
+      ],
+      "sections": [
+        {
+          "heading": "1. Broken Access Control & IDOR (OWASP A01:2021 — Hạng #1)",
+          "content": "Broken Access Control đứng số 1 trong OWASP Top 10. Dạng phổ biến nhất là IDOR (Insecure Direct Object Reference): máy chủ kiểm tra người dùng ĐÃ ĐĂNG NHẬP (Authentication) nhưng quên kiểm tra người đó CÓ QUYỀN SỞ HỮU bản ghi đang truy vấn (Authorization) hay không.",
+          "codeComparison": {
+            "badLabel": "❌ Lỗi IDOR — Chỉ kiểm tra đăng nhập, không kiểm tra quyền sở hữu",
+            "badCode": "app.get('/api/invoices/:id', requireLogin, async (req, res) => {\n  // Bất kỳ user nào đổi :id đều xem được hóa đơn người khác!\n  const invoice = await db.findInvoiceById(req.params.id);\n  res.json(invoice);\n});",
+            "goodLabel": "✅ An toàn — Ràng buộc chủ sở hữu (Ownership Check) ở Server",
+            "goodCode": "app.get('/api/invoices/:id', requireLogin, async (req, res) => {\n  const invoice = await db.findInvoiceById(req.params.id);\n  if (!invoice || invoice.ownerId !== req.user.id) {\n    return res.status(403).json({ error: 'Forbidden' });\n  }\n  res.json(invoice);\n});"
+          }
+        },
+        {
+          "heading": "2. Path Traversal (CWE-22) & Server-Side Request Forgery — SSRF (OWASP A10)",
+          "content": "Hai lỗi xử lý đầu vào phía máy chủ thường dẫn tới lộ tệp cấu hình bí mật hoặc chiếm quyền hạ tầng đám mây:",
+          "bullets": [
+            "Path Traversal: Khi ứng dụng ghép đường dẫn kiểu `/uploads/` + `req.query.file`, đầu vào `../../etc/passwd` hoặc `..\\.env` cho phép đọc tệp nhạy cảm ngoài thư mục cho phép. Cách vá: dùng `path.basename()` hoặc `path.resolve()` rồi kiểm tra bắt buộc `resolvedPath.startsWith(SAFE_DIR)`.",
+            "SSRF (Server-Side Request Forgery): Khi máy chủ tự gọi `fetch(userUrl)` (VD tính năng tải ảnh đại diện từ URL hoặc preview link) mà không chặn dải IP nội bộ (`127.0.0.1`, `10.0.0.0/8`, `169.254.169.254` AWS/GCP Metadata).",
+            "Phòng thủ SSRF: Áp dụng Allow-list tên miền/giao thức (chỉ `https`), phân giải DNS rồi chặn toàn bộ dải Private/Loopback/Link-Local IP, và bật IMDSv2 trên Cloud."
+          ]
+        }
+      ],
+      "keyPoints": [
+        "Xác thực (Authentication) ≠ Phân quyền (Authorization): mọi endpoint đọc/sửa/xóa phải kiểm tra quyền sở hữu phía server.",
+        "Chuẩn hóa đường dẫn (Canonicalization) và kiểm tra tiền tố thư mục gốc để chặn hoàn toàn Path Traversal.",
+        "Không bao giờ để máy chủ gửi HTTP request tùy ý tới IP nội bộ hoặc Cloud Metadata endpoint (SSRF)."
+      ],
+      "caseStudy": {
+        "title": "Sự cố Capital One (2019) — Lỗ hổng SSRF lộ 100 triệu hồ sơ",
+        "story": "Một tường lửa WAF cấu hình sai bị khai thác SSRF để truy vấn dịch vụ AWS EC2 Metadata (`http://169.254.169.254/latest/meta-data/iam/...`), đánh cắp khóa tạm IAM và tải xuống dữ liệu từ các bucket S3.",
+        "lessonLearned": "Áp dụng nguyên tắc Quyền tối thiểu (Least Privilege) cho vai trò IAM, bật IMDSv2 yêu cầu header xác thực phiên và lọc chặt outbound traffic."
+      },
+      "miniQuiz": {
+        "question": "Biện pháp nào khắc phục triệt để nhất lỗi IDOR tại endpoint GET /api/orders/:orderId?",
+        "options": [
+          "Ẩn nút xem hóa đơn trên giao diện Frontend",
+          "Đổi HTTP GET thành HTTP POST",
+          "Kiểm tra phía máy chủ rằng order.userId === req.user.id (hoặc vai trò hợp lệ) trước khi trả dữ liệu",
+          "Mã hóa Base64 cho tham số orderId"
+        ],
+        "answerIndex": 2,
+        "explanation": "Base64 hay ẩn nút giao diện chỉ là làm mờ (obfuscation). Chỉ kiểm tra quyền sở hữu ở tầng máy chủ mới chặn được IDOR."
+      },
+      "references": [
+        {
+          "title": "OWASP Top 10 A01:2021 — Broken Access Control",
+          "source": "OWASP",
+          "url": "https://owasp.org/Top10/A01_2021-Broken_Access_Control/",
+          "note": "Phân tích chi tiết nhóm lỗ hổng phân quyền số 1 toàn cầu."
+        },
+        {
+          "title": "OWASP Server-Side Request Forgery Prevention Cheat Sheet",
+          "source": "OWASP",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+          "note": "Kỹ thuật phòng thủ SSRF tầng ứng dụng và tầng mạng."
+        },
+        {
+          "title": "PortSwigger Academy — Access Control & Path Traversal",
+          "source": "PortSwigger",
+          "url": "https://portswigger.net/web-security/access-control",
+          "note": "Tổng hợp các dạng leo thang quyền dọc/ngang và IDOR thực tế."
+        }
+      ],
+      "practiceLink": "pages/student/student-attack-sim.html",
+      "practiceLabel": "🧩 Thực hành tìm lỗi phân quyền & xử lý dữ liệu →"
     },
     {
       "id": 8,
@@ -764,7 +1120,21 @@
         "explanation": "Typosquatting lợi dụng mắt người đọc lướt nhanh để đánh lừa tên miền chính thống microsoft.com."
       },
       "practiceLink": "pages/student/student-security-awareness.html",
-      "practiceLabel": "🛡️ Thực hành Soi Email & Liên kết trên Security Awareness"
+      "practiceLabel": "🛡️ Thực hành Soi Email & Liên kết trên Security Awareness",
+      "references": [
+        {
+          "title": "CISA — Phishing Guidance & Stopping Malicious Campaigns",
+          "source": "CISA",
+          "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+          "note": "Hướng dẫn nhận diện, báo cáo và triển khai phòng chống Phishing chống AiTM."
+        },
+        {
+          "title": "RFC 7489 — DMARC (Domain-based Message Authentication)",
+          "source": "IETF RFC",
+          "url": "https://datatracker.ietf.org/doc/html/rfc7489",
+          "note": "Cách phối hợp SPF, DKIM và chính sách DMARC p=reject bảo vệ tên miền email."
+        }
+      ]
     },
     {
       "id": 9,
@@ -820,7 +1190,21 @@
         "explanation": "HTTP 429 Too Many Requests kèm Header Retry-After báo rõ hệ thống đã kích hoạt giới hạn tốc độ chống Brute-Force."
       },
       "practiceLink": "pages/student/student-attack-sim.html?type=Brute-Force",
-      "practiceLabel": "🚀 Chạy Hydra-Sim Dò mật khẩu & Kiểm chứng HTTP 429"
+      "practiceLabel": "🚀 Chạy Hydra-Sim Dò mật khẩu & Kiểm chứng HTTP 429",
+      "references": [
+        {
+          "title": "OWASP Blocking Brute Force Attacks & Credential Stuffing",
+          "source": "OWASP",
+          "url": "https://owasp.org/www-community/controls/Blocking_Brute_Force_Attacks",
+          "note": "Kỹ thuật Rate-Limiting theo IP/Account, Exponential Backoff và phát hiện Credential Stuffing."
+        },
+        {
+          "title": "MITRE ATT&CK T1110 — Brute Force Techniques",
+          "source": "MITRE",
+          "url": "https://attack.mitre.org/techniques/T1110/",
+          "note": "Phân loại Password Guessing, Password Spraying và Credential Stuffing trong thực chiến."
+        }
+      ]
     },
     {
       "id": 10,
@@ -909,7 +1293,428 @@
         "explanation": "Bước Cô lập (Containment) khoanh vùng thiệt hại ngay lập tức trước khi tiến hành Diệt trừ (Eradication) và Khôi phục (Recovery)."
       },
       "practiceLink": "pages/student/student-defense-guide.html",
-      "practiceLabel": "🃏 Mở Cẩm nang PICERL, Checklist & Flashcard 3D"
+      "practiceLabel": "🃏 Mở Cẩm nang PICERL, Checklist & Flashcard 3D",
+      "references": [
+        {
+          "title": "NIST SP 800-61 Rev. 2 — Computer Security Incident Handling Guide",
+          "source": "NIST",
+          "url": "https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final",
+          "note": "Cẩm nang chuẩn quốc tế về quy trình ứng phó sự cố và điều tra sau sự cố."
+        },
+        {
+          "title": "SANS Incident Handler's Handbook (PICERL Model)",
+          "source": "SANS",
+          "url": "https://www.sans.org/white-papers/33901/",
+          "note": "6 giai đoạn PICERL: Preparation, Identification, Containment, Eradication, Recovery, Lessons Learned."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "chapterId": 7,
+      "title": "Bài 7.1: Giải phẫu Giao thức HTTPS / TLS 1.3 (RFC 8446) & HSTS",
+      "duration": "30 phút",
+      "level": "Trung bình",
+      "status": "published",
+      "summary": "Hiểu cơ chế bắt tay 1-RTT của TLS 1.3, tính Bí mật Chuyển tiếp (Perfect Forward Secrecy - ECDHE), mã hóa xác thực AEAD và cách HSTS ngăn chặn tấn công hạ cấp SSL Stripping.",
+      "diagram": "assets/images/crypto-sym-asym.svg",
+      "diagramCaption": "Hình 7.1: Phối hợp mật mã bất đối xứng (ECDHE/Chữ ký) để thiết lập khóa phiên đối xứng AEAD trong TLS 1.3.",
+      "objectives": [
+        "Trình bày được các cải tiến lớn của TLS 1.3 (RFC 8446) so với TLS 1.2 về tốc độ và bảo mật.",
+        "Giải thích được tại sao Perfect Forward Secrecy (ECDHE) bảo vệ lưu lượng cũ ngay cả khi khóa bí mật máy chủ bị lộ sau này.",
+        "Cấu hình đúng HTTP Strict-Transport-Security (HSTS) và cờ Cookie Secure để chống MitM trên Wi-Fi công cộng."
+      ],
+      "sections": [
+        {
+          "heading": "1. TLS 1.3 (RFC 8446) khác gì TLS 1.2?",
+          "content": "TLS 1.3 loại bỏ toàn bộ các thuật toán cũ đã suy yếu (MD5, SHA-1, RC4, 3DES, chế độ CBC, trao đổi khóa RSA tĩnh) và rút gọn quá trình bắt tay xuống chỉ còn 1 vòng khứ hồi (1-RTT):",
+          "comparisonTable": {
+            "headers": [
+              "Tiêu chí",
+              "TLS 1.2 (Cũ)",
+              "TLS 1.3 (RFC 8446 — Chuẩn hiện đại)"
+            ],
+            "rows": [
+              [
+                "Thời gian bắt tay",
+                "2-RTT (~200ms)",
+                "1-RTT (nhanh hơn ~50%, hỗ trợ 0-RTT tùy chọn)"
+              ],
+              [
+                "Trao đổi khóa",
+                "Cho phép RSA tĩnh (không có PFS)",
+                "Bắt buộc ECDHE / DHE (100% Perfect Forward Secrecy)"
+              ],
+              [
+                "Bộ mã hóa (Cipher Suite)",
+                "Hơn 30 bộ (nhiều bộ yếu như CBC/RC4)",
+                "Chỉ 5 bộ AEAD an toàn (AES-256-GCM, ChaCha20-Poly1305...)"
+              ],
+              [
+                "Bảo mật chứng chỉ",
+                "Gửi chứng chỉ ở dạng bản rõ",
+                "Mã hóa toàn bộ thông điệp sau ServerHello"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "2. Phòng chống SSL Stripping bằng HSTS & Cookie Secure",
+          "content": "Ngay cả khi máy chủ có HTTPS, nếu người dùng gõ tên miền trần (`tlu.edu.vn`), trình duyệt mặc định có thể gửi yêu cầu `http://` đầu tiên — tạo khe hở cho kẻ tấn công MitM chặn và giữ kết nối ở HTTP:",
+          "codeComparison": {
+            "badLabel": "❌ Nguy hiểm — Chấp nhận HTTP & thiếu cờ Secure trên Cookie",
+            "badCode": "res.cookie('auth_token', token, { httpOnly: true, secure: false });\n// Không gửi HSTS → kẻ tấn công Wi-Fi có thể hạ cấp về HTTP",
+            "goodLabel": "✅ An toàn — HSTS Preload + Bắt buộc HTTPS + Cookie Secure",
+            "goodCode": "res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');\nres.cookie('auth_token', token, {\n  httpOnly: true, secure: true, sameSite: 'strict'\n});"
+          }
+        }
+      ],
+      "keyPoints": [
+        "TLS 1.3 bắt buộc Perfect Forward Secrecy (ECDHE) và chỉ dùng thuật toán mã hóa xác thực AEAD.",
+        "HSTS ra lệnh cho trình duyệt luôn tự động chuyển sang HTTPS trước khi gửi bất kỳ gói tin nào ra mạng.",
+        "Mọi Cookie phiên phải gắn đủ 3 cờ vàng: HttpOnly, Secure và SameSite=Strict/Lax."
+      ],
+      "caseStudy": {
+        "title": "Tấn công Hạ cấp Giao thức (SSL Stripping) trên Wi-Fi Công cộng",
+        "story": "Công cụ sslstrip (Moxie Marlinspike) chứng minh kẻ đứng giữa (MitM) có thể chặn request HTTP ban đầu trước khi chuyển hướng 301 sang HTTPS, giữ nạn nhân giao tiếp qua HTTP bản rõ trong khi kẻ tấn công duy trì HTTPS với ngân hàng.",
+        "lessonLearned": "Đăng ký tên miền vào danh sách HSTS Preload của trình duyệt và luôn bật cờ Secure cho cookie để loại bỏ hoàn toàn cửa sổ HTTP đầu tiên."
+      },
+      "miniQuiz": {
+        "question": "Thuộc tính nào của TLS 1.3 đảm bảo dữ liệu đã bị nghe lén trong quá khứ KHÔNG thể bị giải mã ngay cả khi khóa bí mật chứng chỉ máy chủ bị lộ sau này?",
+        "options": [
+          "Nén dữ liệu TLS Compression",
+          "Perfect Forward Secrecy (PFS) thông qua trao đổi khóa tạm thời ECDHE",
+          "Sử dụng chứng chỉ tự ký (Self-signed)",
+          "Cờ HttpOnly trong Cookie"
+        ],
+        "answerIndex": 1,
+        "explanation": "ECDHE sinh cặp khóa tạm thời mới cho từng phiên và hủy ngay sau khi kết thúc, nên lộ khóa dài hạn của máy chủ không làm lộ khóa phiên cũ."
+      },
+      "references": [
+        {
+          "title": "RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3",
+          "source": "IETF RFC",
+          "url": "https://datatracker.ietf.org/doc/html/rfc8446",
+          "note": "Tài liệu đặc tả gốc của chuẩn giao thức TLS 1.3."
+        },
+        {
+          "title": "OWASP Transport Layer Security Cheat Sheet",
+          "source": "OWASP",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+          "note": "Khuyến nghị cấu hình TLS, cipher suite và HSTS cho máy chủ production."
+        },
+        {
+          "title": "MDN — Strict-Transport-Security (HSTS)",
+          "source": "MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security",
+          "note": "Cách cấu hình max-age, includeSubDomains và preload."
+        }
+      ],
+      "practiceLink": "pages/student/student-attack-sim.html?type=MitM",
+      "practiceLabel": "🧩 Thực hành bài lab Giao thức & Cờ Secure →"
+    },
+    {
+      "id": 14,
+      "chapterId": 7,
+      "title": "Bài 7.2: Bảo mật REST API, JSON Web Token (JWT) & OAuth 2.0 / PKCE",
+      "duration": "35 phút",
+      "level": "Nâng cao",
+      "status": "published",
+      "summary": "Nắm vững kiến trúc xác thực/ủy quyền cho SPA & Mobile hiện đại: cấu trúc JWT, các lỗ hổng JWT kinh điển (alg: none, thuật toán nhầm lẫn, lưu trữ sai), luồng OAuth 2.0 + PKCE và OWASP API Top 10.",
+      "diagram": "assets/images/hash-avalanche-mfa.svg",
+      "diagramCaption": "Hình 7.2: Cấu trúc chữ ký xác thực mã thông báo và chuỗi kiểm soát API an toàn.",
+      "objectives": [
+        "Giải thích đúng 3 phần của JWT (Header.Payload.Signature) và hiểu rằng Payload chỉ được mã hóa Base64Url chứ KHÔNG bảo mật nội dung.",
+        "Nhận diện và vá được các lỗi xác minh JWT nguy hiểm (chấp nhận alg: none, dùng jwt.decode thay vì jwt.verify, khóa HMAC yếu).",
+        "Phân biệt được OAuth 2.0 (Ủy quyền) và OpenID Connect (Xác thực), cùng vai trò của PKCE trên SPA/Mobile."
+      ],
+      "sections": [
+        {
+          "heading": "1. Hiểu đúng về JWT và 4 lỗi lập trình phổ biến nhất",
+          "content": "JWT (RFC 7519) rất phổ biến trong kiến trúc Microservices & SPA, nhưng chỉ một sai sót nhỏ khi kiểm chứng chữ ký sẽ cho phép kẻ tấn công tự đúc token quyền Admin:",
+          "bullets": [
+            "Payload không được mã hóa: Bất kỳ ai cũng giải mã Base64Url được phần Payload — tuyệt đối không nhét mật khẩu, số CCCD hay bí mật vào trong JWT.",
+            "Lỗi gọi decode() thay vì verify(): jwt.decode() chỉ tách chuỗi JSON mà KHÔNG kiểm tra chữ ký!",
+            "Lỗi Algorithm Confusion / alg: none: Không ghim cố định thuật toán (algorithms: ['RS256']) khiến máy chủ có thể chấp nhận token không chữ ký hoặc dùng Public Key làm khóa bí mật HS256.",
+            "Rủi ro lưu JWT trong localStorage: Nếu trang có lỗ hổng XSS, mã độc dễ dàng đọc localStorage. Nên dùng HttpOnly + Secure + SameSite Cookie kết hợp Access Token ngắn hạn (5–15 phút) và Refresh Token Rotation."
+          ],
+          "codeComparison": {
+            "badLabel": "❌ Nguy hiểm — Không xác minh chữ ký & không cố định thuật toán",
+            "badCode": "const payload = jwt.decode(token); // KHÔNG kiểm tra chữ ký!\nreq.user = payload; // Kẻ tấn công tự sửa role: 'admin'",
+            "goodLabel": "✅ An toàn — Xác minh chữ ký, ghim thuật toán, issuer & audience",
+            "goodCode": "const payload = jwt.verify(token, PUBLIC_KEY, {\n  algorithms: ['RS256'],\n  issuer: 'https://auth.tlu.edu.vn',\n  audience: 'securelearn-api'\n});"
+          }
+        },
+        {
+          "heading": "2. OAuth 2.0 + PKCE (RFC 7636) & OWASP API Security Top 10",
+          "content": "Trong ứng dụng hiện đại, luồng Implicit Flow cũ đã bị loại bỏ (OAuth 2.1). Chuẩn an toàn bắt buộc là Authorization Code Flow kết hợp PKCE (Proof Key for Code Exchange):",
+          "bullets": [
+            "PKCE: Client tạo chuỗi ngẫu nhiên `code_verifier`, gửi bản băm SHA-256 (`code_challenge`) khi xin Authorization Code; lúc đổi token phải nộp lại `code_verifier` gốc → chặn đứng việc đánh cắp mã code giữa đường.",
+            "OWASP API1:2023 (BOLA — Broken Object Level Authorization): Tương tự IDOR trên REST/GraphQL API.",
+            "OWASP API3:2023 (BOPLA / Mass Assignment): Chặn người dùng tự chèn thêm trường như `\"role\": \"admin\"` hoặc `\"balance\": 999999` vào JSON request bằng cách chỉ lọc (allow-list) các trường hợp lệ qua DTO/Schema."
+          ]
+        }
+      ],
+      "keyPoints": [
+        "JWT bảo vệ Tính Toàn vẹn (chữ ký), KHÔNG bảo vệ Tính Bí mật (Base64Url ai cũng đọc được).",
+        "Luôn gọi jwt.verify() kèm danh sách thuật toán cố định (algorithms allow-list) và kiểm tra exp, iss, aud.",
+        "Dùng OAuth 2.0 Authorization Code + PKCE thay cho Implicit Flow; lọc chặt trường đầu vào DTO để chống Mass Assignment."
+      ],
+      "caseStudy": {
+        "title": "Lỗ hổng nhầm lẫn thuật toán JWT (RS256 → HS256 Confusion)",
+        "story": "Nhiều thư viện JWT đời cũ tin tưởng trường `alg` nằm trong header do người dùng gửi lên. Kẻ tấn công đổi `alg` từ `RS256` sang `HS256` rồi ký token giả bằng chính Public Key công khai của máy chủ, khiến hàm xác minh chấp nhận token Admin giả mạo.",
+        "lessonLearned": "Không bao giờ để dữ liệu chưa tin cậy (JWT header) quyết định thuật toán mật mã; luôn chỉ định tường minh `algorithms` ở phía máy chủ."
+      },
+      "miniQuiz": {
+        "question": "Phát biểu nào sau đây ĐÚNG về JSON Web Token (JWT) tiêu chuẩn (JWS)?",
+        "options": [
+          "Phần Payload của JWT được mã hóa AES-256 nên người dùng không đọc được",
+          "JWT chỉ cần gọi jwt.decode() ở backend là đủ an toàn",
+          "Payload của JWT chỉ mã hóa Base64Url nên ai cũng đọc được; chữ ký dùng để chống giả mạo và bắt buộc xác minh bằng jwt.verify() với thuật toán cố định",
+          "Nên đặt thời hạn Access Token là 1 năm để người dùng đỡ phải đăng nhập lại"
+        ],
+        "answerIndex": 2,
+        "explanation": "JWT (JWS) dùng Base64Url cho Payload (công khai) và chữ ký mật mã để đảm bảo toàn vẹn; backend phải gọi verify() kèm cố định thuật toán."
+      },
+      "references": [
+        {
+          "title": "OWASP API Security Top 10 (2023)",
+          "source": "OWASP",
+          "url": "https://owasp.org/API-Security/",
+          "note": "10 nhóm rủi ro bảo mật phổ biến nhất trên REST/GraphQL API."
+        },
+        {
+          "title": "RFC 8725 — JSON Web Token Best Current Practices",
+          "source": "IETF RFC",
+          "url": "https://datatracker.ietf.org/doc/html/rfc8725",
+          "note": "Khuyến nghị chính thức của IETF tránh các lỗi triển khai JWT."
+        },
+        {
+          "title": "OAuth 2.0 Security Best Current Practice (RFC 9700)",
+          "source": "IETF RFC",
+          "url": "https://datatracker.ietf.org/doc/html/rfc9700",
+          "note": "Chuẩn bảo mật mới nhất cho OAuth 2.0, PKCE và chống rò rỉ token qua Redirect."
+        }
+      ],
+      "practiceLink": "pages/student/student-attack-sim.html?type=Phishing",
+      "practiceLabel": "🧩 Thực hành bài lab Xác thực Nguồn SSO & Token →"
+    },
+    {
+      "id": 15,
+      "chapterId": 8,
+      "title": "Bài 8.1: Tường lửa NGFW, WAF, IDS/IPS, DNSSEC & Kiến trúc Zero Trust",
+      "duration": "30 phút",
+      "level": "Trung bình",
+      "status": "published",
+      "summary": "Mở rộng góc nhìn từ mã nguồn ra toàn bộ hạ tầng mạng: phân biệt chức năng của NGFW, WAF, IDS/IPS, cơ chế bảo vệ DNS (DNSSEC/DoH) và mô hình kiến trúc Zero Trust theo NIST SP 800-207.",
+      "diagram": "assets/images/defense-picerl-diagram.svg",
+      "diagramCaption": "Hình 8.1: Kiến trúc phòng thủ nhiều lớp từ vành đai mạng, WAF cho tới phân đoạn Zero Trust nội bộ.",
+      "objectives": [
+        "Phân biệt chính xác vai trò và tầng hoạt động (OSI L3/L4 vs L7) của NGFW, WAF, IDS và IPS.",
+        "Hiểu cơ chế tấn công giả mạo DNS (DNS Cache Poisoning) và cách DNSSEC / DoH bảo vệ quá trình phân giải tên miền.",
+        "Trình bày được 3 trụ cột cốt lõi của Kiến trúc Zero Trust (NIST SP 800-207)."
+      ],
+      "sections": [
+        {
+          "heading": "1. So sánh các lớp Phòng thủ Tầng Mạng & Ứng dụng",
+          "content": "Một hệ thống doanh nghiệp không bao giờ chỉ dựa vào một thiết bị tường lửa duy nhất mà kết hợp nhiều lớp kiểm soát chuyên biệt:",
+          "comparisonTable": {
+            "headers": [
+              "Thành phần",
+              "Tầng OSI chính",
+              "Chức năng cốt lõi",
+              "Hạn chế cần lưu ý"
+            ],
+            "rows": [
+              [
+                "NGFW (Next-Gen Firewall)",
+                "L3 – L7",
+                "Lọc gói tin theo IP/Port, nhận diện ứng dụng, VPN, lọc kết nối ra ngoài",
+                "Không hiểu sâu logic nghiệp vụ ứng dụng web"
+              ],
+              [
+                "WAF (Web App Firewall)",
+                "L7 (HTTP/HTTPS)",
+                "Chặn mẫu tấn công SQLi, XSS, Bot, Rate-Limit trước khi tới Web Server",
+                "Không thay thế được việc vá lỗi trong mã nguồn (có thể bị bypass)"
+              ],
+              [
+                "IDS (Intrusion Detection)",
+                "L3 – L7 (Thụ động)",
+                "Giám sát bản sao lưu lượng mạng, phát hiện dấu hiệu xâm nhập & gửi cảnh báo SIEM",
+                "Chỉ cảnh báo, không tự động chặn gói tin độc hại"
+              ],
+              [
+                "IPS (Intrusion Prevention)",
+                "L3 – L7 (Chủ động)",
+                "Đặt nối tiếp (inline) trên đường truyền để chủ động drop gói tin tấn công",
+                "Cần tinh chỉnh kỹ để tránh chặn nhầm (False Positive)"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "2. Bảo mật DNS (DNSSEC / DoH) & Kiến trúc Zero Trust (NIST SP 800-207)",
+          "content": "Mô hình 'Lâu đài & Hào nước' (tin cậy mọi thiết bị đã vào mạng LAN nội bộ) đã lỗi thời trong kỷ nguyên Cloud và làm việc từ xa:",
+          "bullets": [
+            "DNSSEC (DNS Security Extensions): Dùng chữ ký số xác thực bản ghi DNS để ngăn DNS Spoofing/Cache Poisoning; kết hợp DoH/DoT (DNS over HTTPS/TLS) mã hóa truy vấn tên miền chống nghe lén.",
+            "Zero Trust — 'Never Trust, Always Verify': Không tin cậy mặc định bất kỳ thiết bị hay người dùng nào dù ở trong hay ngoài mạng nội bộ.",
+            "Micro-segmentation & Least Privilege: Chia nhỏ mạng nội bộ thành các vùng cô lập; nếu một máy chủ Web bị xâm nhập, kẻ tấn công không thể di chuyển ngang (Lateral Movement) sang máy chủ CSDL hay máy chủ Sao lưu.",
+            "Xác thực liên tục (Continuous Verification): Mỗi yêu cầu đều được đánh giá theo danh tính, trạng thái thiết bị (Device Posture), vị trí và ngữ cảnh rủi ro."
+          ]
+        }
+      ],
+      "keyPoints": [
+        "WAF là lớp chắn quan trọng nhưng KHÔNG thay thế được lập trình an toàn (Secure Coding).",
+        "IDS giám sát và cảnh báo thụ động; IPS đặt inline để chủ động ngăn chặn lưu lượng độc hại.",
+        "Zero Trust loại bỏ vùng tin cậy ngầm trong mạng nội bộ nhằm chặn đứng di chuyển ngang (Lateral Movement)."
+      ],
+      "caseStudy": {
+        "title": "Bài học Di chuyển Ngang (Lateral Movement) trong các vụ Ransomware doanh nghiệp",
+        "story": "Trong nhiều sự cố Ransomware lớn, kẻ tấn công chỉ xâm nhập ban đầu vào một máy tính nhân viên qua email Phishing, nhưng do mạng nội bộ phẳng (không phân đoạn Zero Trust), mã độc đã quét SMB/RDP và mã hóa toàn bộ máy chủ lõi chỉ trong vài giờ.",
+        "lessonLearned": "Áp dụng phân đoạn mạng vi mô (Micro-segmentation), tắt các cổng quản trị thừa giữa các subnet và yêu cầu MFA cho mọi phiên quản trị nội bộ."
+      },
+      "miniQuiz": {
+        "question": "Triết lý cốt lõi nhất của kiến trúc Zero Trust (NIST SP 800-207) là gì?",
+        "options": [
+          "Tin cậy hoàn toàn mọi thiết bị đang kết nối qua mạng LAN nội bộ hoặc VPN",
+          "Không tin cậy mặc định bất kỳ yêu cầu nào dù ở trong hay ngoài mạng; luôn xác thực, phân quyền tối thiểu và phân đoạn cô lập",
+          "Chỉ cần cài đặt WAF ở ngoài cùng là đủ bảo vệ toàn bộ mạng nội bộ",
+          "Ngắt kết nối Internet hoàn toàn của tổ chức"
+        ],
+        "answerIndex": 1,
+        "explanation": "Zero Trust đặt giả định mạng đã có thể bị xâm nhập (Assume Breach), vì vậy mọi truy cập đều phải xác thực tường minh và giới hạn phạm vi tối thiểu."
+      },
+      "references": [
+        {
+          "title": "NIST SP 800-207 — Zero Trust Architecture",
+          "source": "NIST",
+          "url": "https://csrc.nist.gov/publications/detail/sp/800-207/final",
+          "note": "Tài liệu chuẩn hóa kiến trúc Zero Trust và các mô hình triển khai."
+        },
+        {
+          "title": "Cloudflare Learning — What is DNSSEC & How WAF Works",
+          "source": "Cloudflare",
+          "url": "https://www.cloudflare.com/learning/dns/dns-security/",
+          "note": "Giải thích trực quan cơ chế ký bản ghi DNSSEC và phòng thủ tầng mạng."
+        },
+        {
+          "title": "CISA Zero Trust Maturity Model v2.0",
+          "source": "CISA",
+          "url": "https://www.cisa.gov/zero-trust-maturity-model",
+          "note": "5 trụ cột Zero Trust: Identity, Devices, Networks, Applications, Data."
+        }
+      ],
+      "practiceLink": "pages/student/student-defense-guide.html",
+      "practiceLabel": "🛡️ Mở Cẩm nang Phòng thủ & Checklist IR →"
+    },
+    {
+      "id": 16,
+      "chapterId": 9,
+      "title": "Bài 9.1: Quy trình DevSecOps (SAST/DAST/SCA), SBOM & An toàn Chuỗi cung ứng",
+      "duration": "35 phút",
+      "level": "Nâng cao",
+      "status": "published",
+      "summary": "Đưa bảo mật tích hợp tự động vào từng bước phát triển phần mềm (Shift-Left Security): phân biệt SAST, DAST, SCA, quản lý danh mục thành phần SBOM, phòng tránh rò rỉ khóa bí mật (Secrets) và bảo mật chuỗi cung ứng.",
+      "diagram": "assets/images/cia-triad-diagram.svg",
+      "diagramCaption": "Hình 9.1: Tích hợp kiểm tra bảo mật tự động xuyên suốt vòng đời phát triển phần mềm (SDLC / DevSecOps).",
+      "objectives": [
+        "Phân biệt được 3 phương pháp kiểm thử bảo mật tự động phổ biến: SAST, DAST và SCA.",
+        "Hiểu rủi ro lộ Secrets (API Key, DB Password) trong Git history và cách dùng Secret Manager + Pre-commit Scanner.",
+        "Giải thích được vai trò của SBOM (CycloneDX/SPDX) và chữ ký gói cài đặt trong phòng chống tấn công chuỗi cung ứng."
+      ],
+      "sections": [
+        {
+          "heading": "1. Shift-Left Security & Bộ ba công cụ SAST – DAST – SCA",
+          "content": "Trong DevSecOps, kiểm tra bảo mật không để tới sát ngày phát hành mới chạy mà được tự động hóa trên từng Pull Request trong CI/CD:",
+          "comparisonTable": {
+            "headers": [
+              "Công cụ",
+              "Phân tích gì?",
+              "Ưu điểm",
+              "Ví dụ tiêu biểu"
+            ],
+            "rows": [
+              [
+                "SAST (Static)",
+                "Mã nguồn tĩnh (White-box) chưa cần chạy app",
+                "Chỉ chính xác tệp & dòng code lỗi ngay khi lập trình",
+                "Semgrep, CodeQL, SonarQube"
+              ],
+              [
+                "DAST (Dynamic)",
+                "Ứng dụng đang chạy (Black-box) qua HTTP",
+                "Phát hiện lỗi cấu hình runtime, header, luồng xác thực",
+                "OWASP ZAP, Nuclei"
+              ],
+              [
+                "SCA (Composition)",
+                "Thư viện mã nguồn mở bên thứ 3 (npm, pip, Maven)",
+                "Cảnh báo CVE đã biết trong dependencies & sinh SBOM",
+                "Dependabot, Snyk, Trivy, OWASP Dependency-Check"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "2. Quản lý Secrets, SBOM & Nguyên tắc Bảo mật Container/Cloud",
+          "content": "Phần lớn mã nguồn ứng dụng hiện đại có tới 70–80% đến từ thư viện bên thứ 3. Bảo vệ chuỗi cung ứng phần mềm đòi hỏi kỷ luật kỹ thuật chặt chẽ:",
+          "codeComparison": {
+            "badLabel": "❌ Lỗi nghiêm trọng — Hardcode API Key trong mã nguồn & chạy container bằng root",
+            "badCode": "// config.js (đẩy thẳng lên Git!)\nexport const STRIPE_KEY = 'sk_live_51N9x...';\n# Dockerfile\nFROM node:20\nUSER root",
+            "goodLabel": "✅ Chuẩn DevSecOps — Biến môi trường/Vault, Lockfile & Non-root Container",
+            "goodCode": "// config.js (nạp từ Secret Manager / Env)\nexport const STRIPE_KEY = process.env.STRIPE_KEY;\n# Dockerfile (Image tối giản + Non-root)\nFROM node:20-alpine\nUSER node"
+          },
+          "bullets": [
+            "Secrets Scanning (Gitleaks / GitHub Secret Scanning): Tự động chặn commit nếu phát hiện chuỗi giống API Key, Private Key hoặc chuỗi kết nối CSDL.",
+            "SBOM (Software Bill of Materials — chuẩn CycloneDX / SPDX): Bảng kê chi tiết toàn bộ thư viện và phiên bản trong sản phẩm, giúp rà soát tức thì trong vài phút khi xuất hiện CVE mới như Log4Shell.",
+            "Khóa phiên bản (Lockfile + Hash Verification) & Quét Container Image (Trivy) trước khi đẩy lên môi trường Production."
+          ]
+        }
+      ],
+      "keyPoints": [
+        "SAST soi mã nguồn tĩnh, DAST kiểm thử ứng dụng đang chạy, SCA rà soát lỗ hổng trong thư viện bên thứ ba.",
+        "Tuyệt đối không hardcode mật khẩu/API key vào mã nguồn Git; nếu đã lỡ lộ phải thu hồi & xoay vòng khóa (Rotate) ngay lập tức.",
+        "SBOM, lockfile và chạy container bằng user non-root là nền tảng bảo vệ chuỗi cung ứng phần mềm hiện đại."
+      ],
+      "caseStudy": {
+        "title": "Tấn công Chuỗi cung ứng XZ Utils (CVE-2024-3094) & SolarWinds",
+        "story": "Năm 2024, một kẻ tấn công ẩn danh đã mất hơn 2 năm xây dựng lòng tin trong dự án mã nguồn mở XZ Utils để cài cửa hậu vào gói phát hành tar.gz nhằm can thiệp tiến trình SSH trên Linux — rất may đã bị kỹ sư Andres Freund phát hiện sớm nhờ độ trễ 500ms bất thường.",
+        "lessonLearned": "Bảo mật không chỉ nằm ở code bạn tự viết mà còn ở mọi thư viện phụ thuộc; cần kiểm soát quyền maintainer, xác minh chữ ký build (SLSA) và giám sát hành vi bất thường."
+      },
+      "miniQuiz": {
+        "question": "Nếu một lập trình viên lỡ commit khóa bí mật (API Key) lên kho lưu trữ Git công khai rồi xóa ở commit sau, hành động BẮT BUỘC phải làm ngay là gì?",
+        "options": [
+          "Không cần làm gì thêm vì commit mới nhất đã xóa dòng đó",
+          "Đổi tên biến chứa khóa bí mật",
+          "Thu hồi (Revoke) ngay khóa cũ và cấp khóa mới (Rotate), đồng thời kiểm tra nhật ký sử dụng xem khóa đã bị lạm dụng chưa",
+          "Đổi kho lưu trữ sang chế độ Private là đủ an toàn"
+        ],
+        "answerIndex": 2,
+        "explanation": "Lịch sử Git và các bot tự động quét kho công khai có thể thu thập khóa chỉ trong vài giây; xóa ở commit sau không xóa khỏi lịch sử và không vô hiệu hóa khóa đã lộ."
+      },
+      "references": [
+        {
+          "title": "NIST SP 800-218 — Secure Software Development Framework (SSDF)",
+          "source": "NIST",
+          "url": "https://csrc.nist.gov/publications/detail/sp/800-218/final",
+          "note": "Khung tiêu chuẩn phát triển phần mềm an toàn xuyên suốt SDLC."
+        },
+        {
+          "title": "OWASP DevSecOps Guideline",
+          "source": "OWASP",
+          "url": "https://owasp.org/www-project-devsecops-guideline/",
+          "note": "Hướng dẫn tích hợp SAST, DAST, SCA và bảo mật CI/CD thực chiến."
+        },
+        {
+          "title": "SLSA — Supply-chain Levels for Software Artifacts",
+          "source": "OpenSSF",
+          "url": "https://slsa.dev/",
+          "note": "Khung bảo vệ tính toàn vẹn quy trình build và phân phối phần mềm."
+        }
+      ],
+      "practiceLink": "pages/student/student-attack-sim.html",
+      "practiceLabel": "🧩 Thực hành Review Mã nguồn tìm lỗi logic →"
     }
   ],
   "attackScenarios": [
