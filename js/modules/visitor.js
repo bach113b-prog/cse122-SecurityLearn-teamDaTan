@@ -147,9 +147,12 @@ async function initPreviewPage() {
         return;
       }
 
-      let selected = previews[0];
+      const urlParams = new URLSearchParams(window.location.search);
+      const initType = (urlParams.get('type') || '').toLowerCase();
+      let selected = previews.find((s) => s.type.toLowerCase() === initType) || previews[0];
       let stepIdx = 0;
       let defended = false;
+      let activeTab = 'lab'; // 'lab' | 'flow'
       let timer = null;
 
       const stopTimer = () => {
@@ -174,73 +177,89 @@ async function initPreviewPage() {
             <div class="card-head">
               <div class="flex flex-wrap gap-1 items-center">
                 ${previews.map((sc) => `
-                  <button type="button" class="btn btn-sm ${sc.id === selected.id ? 'btn-primary' : ''}" data-pick-sc="${sc.id}">
+                  <button type="button" class="pentest-pill ${sc.id === selected.id ? 'is-active' : ''}" data-pick-sc="${sc.id}">
                     ${escapeHtml(sc.type)}: ${escapeHtml(sc.title)}
                   </button>
                 `).join('')}
               </div>
-              <div class="mode-switch" role="group" aria-label="Chuyển chế độ Lỗ hổng hoặc Phòng thủ">
-                <button type="button" class="${!defended ? 'is-vuln' : ''}" data-mode="vuln">🔴 Hệ thống có lỗ hổng</button>
-                <button type="button" class="${defended ? 'is-safe' : ''}" data-mode="safe">🟢 Hệ thống đã phòng thủ</button>
+              <div class="mode-switch" role="group" aria-label="Chuyển chế độ Mã nguồn Mẫu hoặc Bản vá An toàn">
+                <button type="button" class="${!defended ? 'is-vuln' : ''}" data-mode="vuln">🔍 Mã nguồn Mẫu (Tìm lỗi)</button>
+                <button type="button" class="${defended ? 'is-safe' : ''}" data-mode="safe">🟢 Bản vá An toàn (Đối chiếu)</button>
               </div>
             </div>
 
             <p class="text-sm text-muted mb-2">${escapeHtml(selected.summary)}</p>
 
-            <!-- Live Hands-on Preview Sandbox for Visitors -->
-            <div class="mb-2" id="pv-live-sandbox"></div>
-
-            <div class="sim-stage">
-              <div class="flex justify-between items-center flex-wrap gap-1">
-                <strong style="color:#93c5fd">BƯỚC ${stepIdx + 1}/${selected.steps.length}: ${escapeHtml(step.title)}</strong>
-                <span class="badge ${defended ? 'badge-safe' : 'badge-danger'}">${defended ? 'Đang bật Phòng thủ' : 'Chưa có Phòng thủ'}</span>
-              </div>
-
-              <div class="sim-nodes">
-                ${nodes.map((n) => {
-                  const isSrc = step.fromNode === n.id;
-                  const isDst = step.toNode === n.id;
-                  const cls = defended && (isDst || n.id === 'waf') ? 'is-defended' : isSrc ? 'is-source' : isDst ? 'is-target' : '';
-                  return `<div class="sim-node ${cls}"><span class="sim-node-ico">${n.icon}</span><span class="sim-node-name">${n.label}</span></div>`;
-                }).join('')}
-              </div>
-
-              <div class="sim-packet ${defended ? 'is-safe' : ''}">
-                <strong>LOG:</strong> ${escapeHtml(step.httpOrSqlLog || '')}
-              </div>
-
-              <div class="sim-stepper">
-                ${selected.steps.map((st, idx) => `
-                  <button type="button" class="sim-step-pill ${idx === stepIdx ? 'is-active' : idx < stepIdx ? 'is-done' : ''}" data-jump="${idx}">
-                    Bước ${idx + 1}: ${escapeHtml(st.phase)}
-                  </button>
-                `).join('')}
-              </div>
-
-              <div class="flex flex-wrap gap-1 mt-1">
-                <button type="button" class="btn btn-sm" id="pv-prev" ${stepIdx === 0 ? 'disabled' : ''}>◀ Bước trước</button>
-                <button type="button" class="btn btn-sm btn-primary" id="pv-play">${timer ? '⏸ Tạm dừng' : '▶ Tự động chạy'}</button>
-                <button type="button" class="btn btn-sm" id="pv-next" ${stepIdx >= selected.steps.length - 1 ? 'disabled' : ''}>Bước tiếp ▶</button>
-                <button type="button" class="btn btn-sm" id="pv-reset">↺ Đặt lại</button>
-              </div>
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab-btn ${activeTab === 'lab' ? 'is-active' : ''}" data-pv-tab="lab">🧪 1. Thực hành Kiểm thử &amp; Đọc Code</button>
+              <button type="button" class="tab-btn ${activeTab === 'flow' ? 'is-active' : ''}" data-pv-tab="flow">🧭 2. Mô phỏng Luồng Hệ thống</button>
             </div>
 
-            <div class="grid-2 mt-2">
-              <div class="alert alert-danger">
-                <strong>⚔️ Diễn biến Tấn công:</strong>
-                <p class="text-sm mt-1 mb-1">${escapeHtml(step.attackDetail)}</p>
-                <div class="text-sm"><strong>Hậu quả khi có lỗ hổng:</strong> ${escapeHtml(step.vulnerableOutcome)}</div>
+            <!-- Tab 1: 2-Column Interactive Code Review Preview -->
+            <div id="pv-live-sandbox" style="${activeTab === 'lab' ? '' : 'display:none'}"></div>
+
+            <!-- Tab 2: Step-by-step Flow Visualizer -->
+            <div style="${activeTab === 'flow' ? '' : 'display:none'}">
+              <div class="sim-stage">
+                <div class="flex justify-between items-center flex-wrap gap-1">
+                  <strong style="color:#93c5fd">BƯỚC ${stepIdx + 1}/${selected.steps.length}: ${escapeHtml(step.title)}</strong>
+                  <span class="badge ${defended ? 'badge-safe' : 'badge-danger'}">${defended ? 'Đang bật Phòng thủ' : 'Chưa có Phòng thủ'}</span>
+                </div>
+
+                <div class="sim-nodes">
+                  ${nodes.map((n) => {
+                    const isSrc = step.fromNode === n.id;
+                    const isDst = step.toNode === n.id;
+                    const cls = defended && (isDst || n.id === 'waf') ? 'is-defended' : isSrc ? 'is-source' : isDst ? 'is-target' : '';
+                    return `<div class="sim-node ${cls}"><span class="sim-node-ico">${n.icon}</span><span class="sim-node-name">${n.label}</span></div>`;
+                  }).join('')}
+                </div>
+
+                <div class="sim-packet ${defended ? 'is-safe' : ''}">
+                  <strong>LOG:</strong> ${escapeHtml(step.httpOrSqlLog || '')}
+                </div>
+
+                <div class="sim-stepper">
+                  ${selected.steps.map((st, idx) => `
+                    <button type="button" class="sim-step-pill ${idx === stepIdx ? 'is-active' : idx < stepIdx ? 'is-done' : ''}" data-jump="${idx}">
+                      Bước ${idx + 1}: ${escapeHtml(st.phase)}
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="flex flex-wrap gap-1 mt-1">
+                  <button type="button" class="btn btn-sm" id="pv-prev" ${stepIdx === 0 ? 'disabled' : ''}>◀ Bước trước</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="pv-play">${timer ? '⏸ Tạm dừng' : '▶ Tự động chạy'}</button>
+                  <button type="button" class="btn btn-sm" id="pv-next" ${stepIdx >= selected.steps.length - 1 ? 'disabled' : ''}>Bước tiếp ▶</button>
+                  <button type="button" class="btn btn-sm" id="pv-reset">↺ Đặt lại</button>
+                </div>
               </div>
-              <div class="alert alert-safe">
-                <strong>🛡️ Cơ chế Phòng thủ tương ứng:</strong>
-                <p class="text-sm mt-1 mb-1">${escapeHtml(step.defenseControl)}</p>
-                <div class="text-sm"><strong>Kết quả khi đã phòng thủ:</strong> ${escapeHtml(step.defendedOutcome)}</div>
+
+              <div class="grid-2 mt-2">
+                <div class="alert alert-danger">
+                  <strong>⚠️ Hành vi khi chưa kiểm soát:</strong>
+                  <p class="text-sm mt-1 mb-1">${escapeHtml(step.attackDetail)}</p>
+                  <div class="text-sm"><strong>Tác động:</strong> ${escapeHtml(step.vulnerableOutcome)}</div>
+                </div>
+                <div class="alert alert-safe">
+                  <strong>🛡️ Cơ chế Phòng thủ tương ứng:</strong>
+                  <p class="text-sm mt-1 mb-1">${escapeHtml(step.defenseControl)}</p>
+                  <div class="text-sm"><strong>Kết quả bảo vệ:</strong> ${escapeHtml(step.defendedOutcome)}</div>
+                </div>
               </div>
             </div>
           </div>
         `;
 
         mountLiveExploitLab(root.querySelector('#pv-live-sandbox'), selected, { defended });
+
+        root.querySelectorAll('[data-pv-tab]').forEach((b) => {
+          b.addEventListener('click', () => {
+            stopTimer();
+            activeTab = b.getAttribute('data-pv-tab');
+            render();
+          });
+        });
 
         root.querySelectorAll('[data-pick-sc]').forEach((b) => {
           b.addEventListener('click', () => {
@@ -284,6 +303,17 @@ async function initPreviewPage() {
           render();
         });
       };
+
+      window.addEventListener('sl:select-exercise', (e) => {
+        const t = String(e.detail?.type || '').toLowerCase();
+        const found = previews.find((s) => s.type.toLowerCase() === t);
+        if (!found) return;
+        stopTimer();
+        selected = found;
+        stepIdx = 0;
+        activeTab = 'lab';
+        render();
+      });
 
       render();
     } catch (err) {
@@ -400,8 +430,8 @@ async function initFeedbackPage() {
 }
 
 async function bootstrap() {
-  await initAppShell({ sidebar: false });
   const page = document.body.getAttribute('data-page');
+  await initAppShell({ sidebar: page === 'visitor-preview' });
   if (page === 'visitor-home') await initHomePage();
   if (page === 'visitor-preview') await initPreviewPage();
   if (page === 'visitor-feedback') await initFeedbackPage();

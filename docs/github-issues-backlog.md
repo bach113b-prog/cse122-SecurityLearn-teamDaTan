@@ -1,11 +1,11 @@
 # Danh mục 18 GitHub Issues & Phân công Nhóm 3 Sinh viên — SecureLearn (BTL-24)
 
 - **Kho mã nguồn GitHub:** https://github.com/bach113b-prog/cse122-SecurityLearn-teamDaTan
-- **Tổng số Issues:** **18 Issues** chia theo **6 giai đoạn logic tuần tự** (từ Phân tích/Mockup → Dữ liệu/Design System → Xác thực/Bài giảng → 6 Lab Khai thác Trực tiếp → Giảng viên/Admin → AI/QA/OBS).
+- **Tổng số Issues:** **18 Issues** chia theo **6 giai đoạn logic tuần tự** (từ Phân tích/Mockup → Dữ liệu/Design System Dark & Light Glassmorphism → Xác thực/16 Bài giảng → Interactive Code Review Lab 2 cột → Giảng viên/Admin → AI/QA/OBS).
 - **Phân bổ cân bằng tuyệt đối 6–6–6:**
-  - **SV1 (6 Issues):** `#1`, `#6`, `#8`, `#10`, `#11`, `#18` — Khách, Sinh viên, 6 Live Exploit Labs, Security Awareness, Flashcard 3D & Tổng hợp phát hành.
-  - **SV2 (6 Issues):** `#2`, `#4`, `#9`, `#12`, `#13`, `#14` — Kiểm kê màn hình, `db.json`/`server.py`/`api.js`, 10 Bài giảng chuyên sâu, Crypto Lab (AES-256-GCM/SHA-256/RSA/MFA), Giảng viên & Chấm bài.
-  - **SV3 (6 Issues):** `#3`, `#5`, `#7`, `#15`, `#16`, `#17` — Sitemap & 8 ảnh SVG, CSS v2.0/Dark Mode/App Shell, Auth RBAC & 8 màn hình Dùng chung, Phân tích lớp & 3 màn hình Admin, 3 Trợ lý AI & Kiểm thử QA.
+  - **SV1 (6 Issues):** `#1`, `#6`, `#8`, `#10`, `#11`, `#18` — Khách, Sinh viên, Interactive Code Review Lab 2 cột, Security Awareness, Flashcard 3D & Tổng hợp phát hành.
+  - **SV2 (6 Issues):** `#2`, `#4`, `#9`, `#12`, `#13`, `#14` — Kiểm kê màn hình, `db.json`/`server.py`/`api.js`, 16 Bài giảng chuyên sâu (9 chương) + Nguồn tham khảo quốc tế, Crypto Lab (AES-256-GCM/SHA-256/RSA/MFA), Giảng viên & Chấm bài.
+  - **SV3 (6 Issues):** `#3`, `#5`, `#7`, `#15`, `#16`, `#17` — Sitemap & 8 ảnh SVG, Design System Dark & Light Glassmorphism / Sidebar Accordion, Auth RBAC & 8 màn hình Dùng chung, Phân tích lớp & 3 màn hình Admin, 3 Trợ lý AI & Kiểm thử QA.
 
 ---
 
@@ -17,12 +17,12 @@
 | #2 | Bước 1: Phân tích, Kiểm kê & Thiết kế Mockup | `TASK-02` | **SV2** | [Bước 1 - TASK-02][SV2] Lập Bảng kiểm kê 25 màn hình nghiệp vụ, Ma trận CRUD & Thiết kế Schema dữ liệu ATTT | `feature/docs-and-design` |
 | #3 | Bước 1: Phân tích, Kiểm kê & Thiết kế Mockup | `TASK-03` | **SV3** | [Bước 1 - TASK-03][SV3] Thiết kế Sitemap 4 vai trò, Design Tokens, Trang Design Showcase & Bộ 8 hình minh họa SVG | `feature/docs-and-design` |
 | #4 | Bước 2: Hạ tầng Dữ liệu Mock API, CSS v2.0 & Màn hình Khách | `TASK-04` | **SV2** | [Bước 2 - TASK-04][SV2] Xây dựng db.json (14 collections), Máy chủ REST server.py & Lớp js/api.js chế độ kép | `feature/mock-api-and-data` |
-| #5 | Bước 2: Hạ tầng Dữ liệu Mock API, CSS v2.0 & Màn hình Khách | `TASK-05` | **SV3** | [Bước 2 - TASK-05][SV3] Xây dựng Design System CSS v2.0 rộng thoáng (1580px), Dark Mode, Responsive & App Shell js/main.js | `feature/design-system-and-ai` |
+| #5 | Bước 2: Hạ tầng Dữ liệu Mock API, CSS v2.0 & Màn hình Khách | `TASK-05` | **SV3** | [Bước 2 - TASK-05][SV3] Xây dựng Design System Dark & Light Glassmorphism, Responsive & App Shell Sidebar Accordion (js/main.js) | `feature/design-system-and-ai` |
 | #6 | Bước 2: Hạ tầng Dữ liệu Mock API, CSS v2.0 & Màn hình Khách | `TASK-06` | **SV1** | [Bước 2 - TASK-06][SV1] Hiện thực Cụm 3 màn hình Khách: Trang chủ, Xem mô phỏng mẫu & Góp ý chủ đề (+1 Upvote) | `feature/visitor-and-shared-screens` |
 | #7 | Bước 3: Xác thực RBAC, Màn hình Dùng chung & Bài giảng Chuyên sâu | `TASK-07` | **SV3** | [Bước 3 - TASK-07][SV3] Hiện thực Lớp Xác thực RBAC (Chống Brute-Force) & Cụm 8 màn hình Dùng chung | `feature/visitor-and-shared-screens` |
-| #8 | Bước 3: Xác thực RBAC, Màn hình Dùng chung & Bài giảng Chuyên sâu | `TASK-08` | **SV1** | [Bước 3 - TASK-08][SV1] Hiện thực Dashboard Sinh viên (Biểu đồ vòng SVG, Cờ CTF) & Trình đọc Bài giảng Chế độ Rộng | `feature/student-learning-modules` |
-| #9 | Bước 3: Xác thực RBAC, Màn hình Dùng chung & Bài giảng Chuyên sâu | `TASK-09` | **SV2** | [Bước 3 - TASK-09][SV2] Biên soạn Nội dung Chuyên sâu 10 Bài giảng Đại học ATTT (Sơ đồ, Bảng so sánh, Code Diff & Mini-Quiz) | `feature/interactive-labs-and-ui-v2` |
-| #10 | Bước 4: Điểm nhấn Sáng tạo — Phòng Thực hành Khai thác Trực tiếp | `TASK-10` | **SV1** | [Bước 4 - TASK-10][SV1] Xây dựng Phòng Thực hành Khai thác Lỗ hổng Trực tiếp (6 Live Sandbox Targets + Cờ CTF FLAG) | `feature/interactive-labs-and-ui-v2` |
+| #8 | Bước 3: Xác thực RBAC, Màn hình Dùng chung & Bài giảng Chuyên sâu | `TASK-08` | **SV1** | [Bước 3 - TASK-08][SV1] Hiện thực Dashboard Sinh viên (Biểu đồ vòng SVG) & Trình đọc Bài giảng Mục lục Accordion + Nguồn Tham khảo | `feature/student-learning-modules` |
+| #9 | Bước 3: Xác thực RBAC, Màn hình Dùng chung & Bài giảng Chuyên sâu | `TASK-09` | **SV2** | [Bước 3 - TASK-09][SV2] Biên soạn & Mở rộng 16 Bài giảng Đại học ATTT (9 Chương, 4 Khóa học & Nguồn Tham khảo Quốc tế) | `feature/interactive-labs-and-ui-v2` |
+| #10 | Bước 4: Điểm nhấn Sáng tạo — Phòng Thực hành Khai thác Trực tiếp | `TASK-10` | **SV1** | [Bước 4 - TASK-10][SV1] Xây dựng Interactive Code Review Lab 2 Cột Không Gợi Ý (6 Chủ đề Đọc hiểu & Tìm lỗi Logic Mã nguồn) | `feature/interactive-labs-and-ui-v2` |
 | #11 | Bước 4: Điểm nhấn Sáng tạo — Phòng Thực hành Khai thác Trực tiếp | `TASK-11` | **SV1** | [Bước 4 - TASK-11][SV1] Xây dựng Bài tập Nhận thức Bảo mật (Link Inspector) & Cẩm nang Phòng thủ / Flashcard 3D / Minigame 60s | `feature/student-learning-modules` |
 | #12 | Bước 4: Điểm nhấn Sáng tạo — Phòng Thực hành Khai thác Trực tiếp | `TASK-12` | **SV2** | [Bước 4 - TASK-12][SV2] Xây dựng Crypto & Auth Lab (AES-256-GCM thật, Caesar, Chữ ký số, SHA-256 Avalanche & Ma trận MFA) | `feature/student-learning-modules` |
 | #13 | Bước 5: Phân hệ Giảng viên, Chấm bài & Quản trị viên | `TASK-13` | **SV2** | [Bước 5 - TASK-13][SV2] Hiện thực Phân hệ Giảng viên: Dashboard Lớp, Xây tình huống mô phỏng & Xây bài tập nhận thức / bài giảng | `feature/teacher-management-modules` |
@@ -161,33 +161,35 @@ Hoàn thiện tầng dữ liệu giả lập chuẩn JSON Server kết hợp má
 
 ---
 
-### Issue #5: [Bước 2 - TASK-05][SV3] Xây dựng Design System CSS v2.0 rộng thoáng (1580px), Dark Mode, Responsive & App Shell js/main.js
+### Issue #5: [Bước 2 - TASK-05][SV3] Xây dựng Design System Dark & Light Glassmorphism, Responsive & App Shell Sidebar Accordion (js/main.js)
 > **Labels:** `SV3`, `Step-2-Core`, `enhancement`
 
 ## 📋 Thông tin Nhiệm vụ
-- **Giai đoạn:** Bước 2: Hạ tầng Dữ liệu Mock API, CSS v2.0 & Màn hình Khách
+- **Giai đoạn:** Bước 2: Hạ tầng Dữ liệu Mock API, CSS Glassmorphism & Màn hình Khách
 - **Mã công việc:** `TASK-05`
 - **Người phụ trách chính:** **SV3**
-- **Nhánh Git đề xuất:** `feature/design-system-and-ai` → PR vào `dev` → `main`
+- **Nhánh Git đề xuất:** `feature/clean-drawer-ui-and-whitebox-pentest` → PR vào `dev` → `main`
 - **Mức ưu tiên:** Cao
 
 ## 🎯 Mục tiêu & Ngữ cảnh (BTL-24 SecureLearn – CSE122)
-Xây dựng bộ giao diện hiện đại, rộng rãi, hỗ trợ Sáng/Tối, Responsive 4 mốc (`1200/992/768/480px`), khung điều hướng đồng nhất theo vai trò và Thanh QA Demo Bar cho mọi trang.
+Xây dựng hệ thống giao diện **Dark Glassmorphism** mặc định (`#0e0e0e`, hiệu ứng kính mờ `backdrop-filter`, quầng sáng Crimson/Lavender/Indigo, phông chữ `Plus Jakarta Sans` + `IBM Plex Mono`) đồng thời tương thích sắc nét ở **Chế độ Sáng (Light Mode)**, cùng thanh điều hướng bên trái dạng **Accordion Chủ đề → Bài tập** gọn gàng và Thanh QA Demo Bar.
 
 ## 📂 Tệp & Màn hình Liên quan
 - `css/style.css`
 - `css/responsive.css`
 - `js/main.js`
+- `assets/icons/logo.svg`
 
 ## ✅ Checklist Công việc & Tiêu chí Hoàn thành (DoD)
-- [ ] Thiết kế `css/style.css` với Design Tokens (`--bg`, `--surface`, `--primary`, `--safe`, `--warn`, `--danger`, `--ai`), Header kính mờ, nền cyber-grid, mở rộng `--shell-max: 1580px` & `.sl-container: 1460px`.
-- [ ] Xây dựng component chuyên dụng: `.browser-window`, `.terminal-window`, `.flag-banner`, `.payload-chip`, `.lesson-layout` (hỗ trợ `.is-expanded`), `.code-diff-grid`, `.flashcard-scene` 3D.
-- [ ] Viết `css/responsive.css` dùng `minmax(0, 1fr)` trên mọi lưới mobile đảm bảo **0 tràn ngang ở `375x812`** và hỗ trợ `@media print`.
-- [ ] Xây dựng `js/main.js`: tự dựng Header/Sidebar/Footer theo vai trò, đổi Dark/Light Mode, `showToast`, `openModal`, `validateForm`, `renderLoadingState`/`renderEmptyState`/`renderErrorState`, và Thanh **🛠️ Demo QA**.
+- [x] Thiết kế hệ thống biến màu Dark Glassmorphism mặc định (`#0e0e0e`, kính mờ, nút phát sáng) và lớp tương thích hoàn chỉnh `[data-theme="light"]` đảm bảo độ tương phản nút bấm & bề mặt.
+- [x] Cấu hình phông chữ `Plus Jakarta Sans` (UI/tiêu đề) kết hợp `IBM Plex Mono` (mã nguồn, số dòng, Runtime Execution Trace).
+- [x] Xây dựng Sidebar bên trái dạng **Exclusive Accordion Chủ đề → Bài tập** (`CODE_REVIEW_TOPICS`): mặc định thu gọn, chỉ mở 1 chủ đề khi người dùng bấm, hỗ trợ thu gọn trên desktop (`☰ Menu`) và Drawer trượt trên màn hình `≤ 1080px`.
+- [x] Hỗ trợ chuyển bài tập tức thì không tải lại trang (`sl:select-exercise`) và giữ nguyên Toast, Modal, Validation, Loading/Empty/Error, QA Demo Bar.
+- [x] Tối ưu khoảng trắng (Whitespace), thẻ Card, Tab phân đoạn và Responsive Mobile `375px`.
 
 ## 🎥 Minh chứng Video OBS & Chuẩn bị Bảo vệ
-- **Quy ước Video OBS:** `SV3-00-design-system-and-shell.mp4`
-- **Gợi ý câu hỏi / chỉnh sửa nhanh khi bảo vệ:** Thử đổi trực tiếp biến màu `--primary` trong `:root` hoặc chuyển bố cục Table sang Card Grid trong 2 phút khi bảo vệ.
+- **Quy ước Video OBS:** `SV3-00-design-system.mp4`
+- **Gợi ý câu hỏi / chỉnh sửa nhanh khi bảo vệ:** Giải thích cách tổ chức CSS Tokens giữa Dark/Light Mode tránh xung đột độ ưu tiên nút bấm và cơ chế đóng/mở Accordion Sidebar trong `js/main.js`.
 
 ---
 
@@ -260,18 +262,18 @@ Xây dựng đầy đủ hệ thống đăng nhập, đăng ký kiểm tra chín
 
 ---
 
-### Issue #8: [Bước 3 - TASK-08][SV1] Hiện thực Dashboard Sinh viên (Biểu đồ vòng SVG, Cờ CTF) & Trình đọc Bài giảng Chế độ Rộng
+### Issue #8: [Bước 3 - TASK-08][SV1] Hiện thực Dashboard Sinh viên (Biểu đồ vòng SVG) & Trình đọc Bài giảng Mục lục Accordion + Nguồn Tham khảo
 > **Labels:** `SV1`, `Step-3-Auth-Lessons`, `enhancement`
 
 ## 📋 Thông tin Nhiệm vụ
 - **Giai đoạn:** Bước 3: Xác thực RBAC, Màn hình Dùng chung & Bài giảng Chuyên sâu
 - **Mã công việc:** `TASK-08`
 - **Người phụ trách chính:** **SV1**
-- **Nhánh Git đề xuất:** `feature/student-learning-modules` → PR vào `dev` → `main`
+- **Nhánh Git đề xuất:** `feature/clean-drawer-ui-and-whitebox-pentest` → PR vào `dev` → `main`
 - **Mức ưu tiên:** Cao
 
 ## 🎯 Mục tiêu & Ngữ cảnh (BTL-24 SecureLearn – CSE122)
-Xây dựng trung tâm học tập cá nhân trực quan cho Sinh viên và trình đọc giáo trình rộng rãi có nút ẩn/hiện mục lục, hiển thị hình ảnh SVG, bảng so sánh, code diff, Mini-Quiz và ghi chú cá nhân.
+Xây dựng trung tâm học tập cá nhân trực quan cho Sinh viên và trình đọc giáo trình rộng rãi có **Mục lục Chương dạng Accordion đóng/mở**, nút chế độ Đọc Rộng, hiển thị sơ đồ SVG, bảng so sánh, code diff, Mini-Quiz, ghi chú cá nhân và thẻ **Nguồn Tài liệu Tham khảo & Tiêu chuẩn Quốc tế**.
 
 ## 📂 Tệp & Màn hình Liên quan
 - `pages/student/student-dashboard.html`
@@ -279,76 +281,75 @@ Xây dựng trung tâm học tập cá nhân trực quan cho Sinh viên và trì
 - `js/modules/student-dashboard.js`
 
 ## ✅ Checklist Công việc & Tiêu chí Hoàn thành (DoD)
-- [ ] `student-dashboard.html`: 4 KPI (Tiến độ %, Điểm TB, Cờ CTF `X/6`, Lượt hỏi AI), Biểu đồ vòng tròn tiến độ SVG, 6 thẻ lối tắt vào 6 Live Exploit Labs và bảng lịch sử bài nộp + nhận xét Giảng viên.
-- [ ] `student-lessons.html`: Nút **↔️ Chế độ Đọc Rộng** ẩn/hiện mục lục trái, lọc bài giảng theo chương & từ khóa, thanh tiến độ hoàn thành.
-- [ ] Hiển thị đầy đủ Mục tiêu, Hình sơ đồ SVG lớn, các mục lý thuyết, Bảng đối chiếu, Khung Code Lỗi vs Code An toàn, Case Study thực tế, Mini-Quiz tự chấm ngay tại chỗ.
-- [ ] Lưu ghi chú cá nhân từng bài (`localStorage`), nút Đánh dấu hoàn thành bài giảng (`PATCH users/:id`), nút nhảy thẳng sang Phòng Thực hành tương ứng và điều hướng Bài trước/Bài tiếp.
+- [x] Xây dựng Dashboard Sinh viên với 4 KPI Card, biểu đồ vòng tiến độ SVG, thanh kỹ năng và bảng lịch sử bài nộp.
+- [x] Nâng cấp mục lục bên trái `student-lessons.html` thành **Chapter Accordion** (`.sl-toc-acc`) gọn gàng theo 9 chương, kết hợp nút `↔️ Chế độ Đọc Rộng`.
+- [x] Render đầy đủ bài giảng chuyên sâu: Mục tiêu, Sơ đồ SVG, Bảng so sánh, Code Diff, Case Study, Mini-Quiz chấm tức thì và Ghi chú cá nhân (`LocalStorage`).
+- [x] Bổ sung thẻ **📚 Nguồn Tài liệu Tham khảo & Tiêu chuẩn Quốc tế** (`.lesson-refs-card`) mở liên kết ngoài an toàn (`rel="noopener noreferrer"`).
 
 ## 🎥 Minh chứng Video OBS & Chuẩn bị Bảo vệ
-- **Quy ước Video OBS:** `SV1-04-student-dashboard-and-lessons.mp4`
-- **Gợi ý câu hỏi / chỉnh sửa nhanh khi bảo vệ:** Demo bật Chế độ Đọc Rộng, trả lời Mini-Quiz cuối bài và bấm chuyển thẳng từ Bài 4.1 sang Phòng Thực hành SQL Injection.
+- **Quy ước Video OBS:** `SV1-04-student-dashboard.mp4`
+- **Gợi ý câu hỏi / chỉnh sửa nhanh khi bảo vệ:** Trình diễn đóng/mở Accordion theo chương, chuyển bài học và lưu trạng thái hoàn thành vào API.
 
 ---
 
-### Issue #9: [Bước 3 - TASK-09][SV2] Biên soạn Nội dung Chuyên sâu 10 Bài giảng Đại học ATTT (Sơ đồ, Bảng so sánh, Code Diff & Mini-Quiz)
+### Issue #9: [Bước 3 - TASK-09][SV2] Biên soạn & Mở rộng 16 Bài giảng Đại học ATTT (9 Chương, 4 Khóa học & Nguồn Tham khảo Quốc tế)
 > **Labels:** `SV2`, `Step-3-Auth-Lessons`, `documentation`
 
 ## 📋 Thông tin Nhiệm vụ
 - **Giai đoạn:** Bước 3: Xác thực RBAC, Màn hình Dùng chung & Bài giảng Chuyên sâu
 - **Mã công việc:** `TASK-09`
 - **Người phụ trách chính:** **SV2**
-- **Nhánh Git đề xuất:** `feature/interactive-labs-and-ui-v2` → PR vào `dev` → `main`
+- **Nhánh Git đề xuất:** `feature/clean-drawer-ui-and-whitebox-pentest` → PR vào `dev` → `main`
 - **Mức ưu tiên:** Trung bình
 
 ## 🎯 Mục tiêu & Ngữ cảnh (BTL-24 SecureLearn – CSE122)
-Xây dựng kho nội dung học thuật chi tiết cho 3 khóa học, 6 chương và trọn bộ 10 bài giảng sát giáo trình An toàn thông tin đại học để sinh viên tự học sâu trước khi vào Lab.
+Xây dựng và mở rộng kho nội dung học thuật chuyên sâu cho **4 khóa học, 9 chương và 16 bài giảng** bao quát từ nền tảng ATTT đến bảo mật ứng dụng Web hiện đại, API/OAuth/JWT, TLS 1.3, Zero Trust và DevSecOps, kèm nguồn tham khảo chuẩn quốc tế.
 
 ## 📂 Tệp & Màn hình Liên quan
-- `db.json (courses, chapters, 10 lessons chuyên sâu)`
+- `db.json` (`courses`, `chapters`, `lessons`)
+- `.runtime_db.json`
 
 ## ✅ Checklist Công việc & Tiêu chí Hoàn thành (DoD)
-- [ ] Chương 1–2 (Bài 1.1, 2.1, 2.2): Tam giác CIA & Rủi ro, Mã hóa Đối xứng AES vs Bất đối xứng RSA & Mã hóa lai TLS, Chữ ký số & PKI.
-- [ ] Chương 3 (Bài 3.1, 3.2): Hàm băm SHA-256, Hiệu ứng Tuyết lở, Salting Argon2id/bcrypt, Entropy NIST SP 800-63B & so sánh SMS/TOTP/FIDO2.
-- [ ] Chương 4 (Bài 4.1, 4.2): Giải phẫu SQL Injection (Auth Bypass + UNION SELECT) vs Prepared Statement; Stored/Reflected XSS & CSRF vs Output Encoding/CSP/HttpOnly/Token.
-- [ ] Chương 5–6 (Bài 5.1, 5.2, 6.1): Nhận diện Phishing/Typosquatting/SPF-DKIM-DMARC, Brute-Force/Credential Stuffing vs Rate-Limit 429, Phòng thủ chiều sâu & 6 bước PICERL.
-- [ ] Mỗi bài giảng gắn đúng `diagram` SVG, `objectives`, `sections`, `caseStudy`, `miniQuiz` và `practiceLink`.
+- [x] Hoàn thiện 10 bài giảng nền tảng (Chương 1–6: Tam giác CIA, AES/RSA, PKI, SHA-256/Salt, MFA, SQLi, XSS/CSRF, Phishing, Brute-Force, PICERL).
+- [x] Mở rộng thêm Khóa học 4 (`CSE340`), Chương 7–9 và **6 bài giảng mới chuyên sâu**: STRIDE/MITRE ATT&CK/CVSS (Bài 1.2), IDOR/Path Traversal/SSRF (Bài 4.3), HTTPS/TLS 1.3 & HSTS (Bài 7.1), REST API/JWT & OAuth 2.0 PKCE (Bài 7.2), NGFW/WAF/IDS/DNSSEC/Zero Trust (Bài 8.1), DevSecOps SAST/DAST/SCA & SBOM (Bài 9.1).
+- [x] Bổ sung mảng `references[]` cho toàn bộ 16 bài giảng dẫn chiếu trực tiếp tới OWASP, NIST, IETF RFC, MITRE ATT&CK/CWE, MDN, PortSwigger và CISA.
+- [x] Đồng bộ toàn vẹn `db.json` sang `.runtime_db.json`.
 
 ## 🎥 Minh chứng Video OBS & Chuẩn bị Bảo vệ
-- **Quy ước Video OBS:** `SV2-01-curriculum-content.mp4`
-- **Gợi ý câu hỏi / chỉnh sửa nhanh khi bảo vệ:** Kiểm chứng tính chính xác học thuật: phân biệt rạch ròi Mã hóa vs Hàm băm, Ký số bằng Private Key vs Mã hóa bằng Public Key.
+- **Quy ước Video OBS:** `SV2-00-mock-api.mp4`
+- **Gợi ý câu hỏi / chỉnh sửa nhanh khi bảo vệ:** Giải thích cấu trúc JSON của một bài giảng chuẩn và cách đối chiếu mã nguồn Lỗi vs An toàn trong các bài OWASP Top 10 / API Security.
 
 ---
 
-### Issue #10: [Bước 4 - TASK-10][SV1] Xây dựng Phòng Thực hành Khai thác Lỗ hổng Trực tiếp (6 Live Sandbox Targets + Cờ CTF FLAG)
+### Issue #10: [Bước 4 - TASK-10][SV1] Xây dựng Interactive Code Review Lab 2 Cột Không Gợi Ý (6 Chủ đề Đọc hiểu & Tìm lỗi Logic Mã nguồn)
 > **Labels:** `SV1`, `Step-4-Live-Labs`, `enhancement`
 
 ## 📋 Thông tin Nhiệm vụ
-- **Giai đoạn:** Bước 4: Điểm nhấn Sáng tạo — Phòng Thực hành Khai thác Trực tiếp
+- **Giai đoạn:** Bước 4: Điểm nhấn Sáng tạo — Interactive Code Review & Logic Audit Lab
 - **Mã công việc:** `TASK-10`
 - **Người phụ trách chính:** **SV1**
-- **Nhánh Git đề xuất:** `feature/interactive-labs-and-ui-v2` → PR vào `dev` → `main`
+- **Nhánh Git đề xuất:** `feature/clean-drawer-ui-and-whitebox-pentest` → PR vào `dev` → `main`
 - **Mức ưu tiên:** Rất cao
 
 ## 🎯 Mục tiêu & Ngữ cảnh (BTL-24 SecureLearn – CSE122)
-Điểm nhấn sáng tạo số 1 của môn ATTT: Cho phép sinh viên trực tiếp gõ/chọn payload tấn công vào 6 ứng dụng mục tiêu giả lập (Mini-Browser + Live Backend Console), thấy kết quả khai thác ngay lập tức và kiểm chứng chặn đứng khi bật bản vá phòng thủ.
+Điểm nhấn sáng tạo số 1: Thiết kế khu vực thực hành đọc hiểu và tìm lỗi logic trong mã nguồn dạng **2 cột song song** (Trái: `TEST INPUT` giả lập tự nhập liệu; Phải: `CODE VIEWER` hiển thị mã nguồn mẫu đánh số dòng), **loại bỏ hoàn toàn ô gợi ý đáp án / payload sẵn** để người học tự đọc code, tự kiểm thử, tự khoanh vùng dòng lỗi và hiểu nguyên nhân gốc rễ.
 
 ## 📂 Tệp & Màn hình Liên quan
 - `pages/student/student-attack-sim.html`
-- `js/modules/live-exploit-engine.js`
 - `js/modules/attack-sim.js`
+- `js/modules/code-audit-viewer.js`
+- `js/modules/labs-web-audit.js`
+- `js/modules/live-exploit-engine.js`
 
 ## ✅ Checklist Công việc & Tiêu chí Hoàn thành (DoD)
-- [ ] **Lab 1 — SQL Injection (`TLU-Bank`):** 2 thử thách trực tiếp (Auth Bypass `' OR '1'='1' --` & `UNION SELECT` đổ bảng ẩn `admin_vault`), SQL Query Inspector tô màu phần tiêm nhiễm thời gian thực vs Prepared Statement (`?`).
-- [ ] **Lab 2 — Stored XSS (`Diễn đàn lớp học`):** Đăng payload `<script>`/`<img onerror>` → bật cảnh báo Sandbox + Attacker Webhook bắt `gv_sess` Cookie vs `escapeHtml + CSP + HttpOnly`.
-- [ ] **Lab 3 — Brute-Force (`Hydra-Sim`):** Chạy từ điển mật khẩu tự động từng dòng trên Terminal → bẻ khóa thành công vs Rate-Limit `HTTP 429` sau lần thứ 5.
-- [ ] **Lab 4 — Phishing (`Evilginx-Sim`):** Soi `SPF=FAIL` & thử nhập tài khoản/OTP vào trang giả xem C2 thu thập real-time vs `FIDO2 Origin Check`.
-- [ ] **Lab 5 — CSRF (`Ví điện tử 2 Tab`):** Kích hoạt form ẩn trừ số dư `10.000.000 đ → 5.000.000 đ` vs `403 Anti-CSRF Token + SameSite=Strict`.
-- [ ] **Lab 6 — MitM (`Wireshark-Sim`):** Bắt gói tin Wi-Fi công cộng soi bản rõ `HTTP` vs bản mã `TLSv1.3`.
-- [ ] Bảng tiến độ chinh phục cờ `🚩 FLAG{...}` (6 cờ), 3 Tab xem (Live Sandbox / Sơ đồ SVG & Code Diff / Luồng 5 nút từng bước), tích hợp AI-3 và form nộp báo cáo vào `submissions`.
+- [x] Loại bỏ 100% nút gợi ý payload (`.payload-chip`), nút gợi ý đọc code (`#ide-hint-toggle`), dữ liệu điền sẵn và thông báo lộ số dòng lỗi.
+- [x] Xây dựng `code-audit-viewer.js`: hiển thị mã nguồn đánh số dòng, nhấp chọn dòng nghi ngờ để kiểm chứng nguyên nhân gốc rễ, kèm khung **Runtime Execution Trace** cập nhật trực tiếp theo đầu vào.
+- [x] Hiện thực đủ 6 nhóm bài lab 2 cột mô phỏng an toàn trên trình duyệt (`escapeHtml()`): SQL (`authController.js`, `txSearchController.js`), DOM/XSS (`forumRender.js`), Rate-Limit Scope (`adminAuthGuard.js`), Origin/Redirect (`ssoAuthVerify.js`), CSRF (`walletTransfer.js`), Transport/Cookie (`sessionTransport.js`).
+- [x] Tổ chức trang Lab gọn gàng thành 3 Tab rõ ràng (Phòng Thực hành Code Review, Mô hình Luồng Hệ thống, Ghi chú Nguyên nhân & Báo cáo + AI-3) và kết nối chuyển bài tức thì từ Sidebar Accordion.
 
 ## 🎥 Minh chứng Video OBS & Chuẩn bị Bảo vệ
-- **Quy ước Video OBS:** `SV1-05-live-exploit-sandbox.mp4`
-- **Gợi ý câu hỏi / chỉnh sửa nhanh khi bảo vệ:** Demo trực tiếp khai thác SQLi vượt đăng nhập nhận `FLAG{SQLI_AUTH_BYPASS_2026}`, sau đó gạt sang chế độ Đã vá Phòng thủ chạy lại đúng payload đó chứng minh bị chặn!
+- **Quy ước Video OBS:** `SV1-05-attack-sim.mp4`
+- **Gợi ý câu hỏi / chỉnh sửa nhanh khi bảo vệ:** Demo đọc code cột phải (`adminAuthGuard.js` hoặc `authController.js`), tự nhập dữ liệu kiểm thử cột trái, nhấp chọn dòng lỗi và chuyển sang chế độ Bản vá An toàn để đối chiếu.
 
 ---
 

@@ -11,7 +11,8 @@
 <body data-page="visitor-preview">
   <header id="sl-header"></header>
 
-  <div class="sl-shell no-sidebar">
+  <div class="sl-shell">
+    <aside id="sl-sidebar" aria-label="Danh mục chủ đề thực hành"></aside>
     <main class="sl-main">
       <div class="sl-container">
         <nav class="sl-breadcrumb" aria-label="Breadcrumb">
@@ -20,11 +21,11 @@
 
         <div class="sl-page-head">
           <div>
-            <h1 class="sl-page-title">🎯 Xem Mô phỏng Tấn công Mẫu (Dành cho Khách)</h1>
-            <p class="sl-page-sub">Trải nghiệm trực quan diễn biến cuộc tấn công Phishing &amp; Brute-Force và biện pháp phòng thủ tương ứng trước khi đăng nhập.</p>
+            <h1 class="sl-page-title">🧩 Trải nghiệm Interactive Code Review (Dành cho Khách)</h1>
+            <p class="sl-page-sub">Tự đọc mã nguồn mẫu bên phải, nhập dữ liệu kiểm thử bên trái để tự tìm lỗi logic &amp; đối chiếu với bản vá an toàn trước khi đăng nhập.</p>
           </div>
           <div class="flex flex-wrap gap-1">
-            <a class="btn btn-primary" href="../shared/login.html">🔑 Đăng nhập mở khóa toàn bộ 6 kịch bản</a>
+            <a class="btn btn-primary" href="../shared/login.html">🔑 Đăng nhập mở khóa đủ 6 bài lab</a>
           </div>
         </div>
 
@@ -39,9 +40,9 @@
             <button type="button" class="btn btn-safe" data-quick-role="student">Vào ngay phòng Lab Sinh viên →</button>
           </div>
           <div class="grid-3">
-            <div class="alert alert-info"><strong>SQL Injection:</strong> Nhập payload <code>' OR '1'='1' --</code> so sánh ghép chuỗi SQL vs Prepared Statement.</div>
-            <div class="alert alert-info"><strong>Stored XSS:</strong> Quan sát cơ chế chèn mã đánh cắp Cookie và vai trò của <code>escapeHtml</code> + CSP.</div>
-            <div class="alert alert-info"><strong>CSRF &amp; MitM:</strong> So sánh phiên không có Anti-CSRF Token và kênh HTTP vs HTTPS/TLS 1.3.</div>
+            <div class="alert alert-info"><strong>SQL Query Audit:</strong> Đọc mã nguồn xử lý truy vấn, tự thiết kế dữ liệu kiểm thử và đối chiếu với Prepared Statement.</div>
+            <div class="alert alert-info"><strong>DOM &amp; XSS Audit:</strong> Phân tích cách đưa dữ liệu người dùng vào DOM, cờ Cookie <code>HttpOnly</code> và cơ chế mã hóa đầu ra.</div>
+            <div class="alert alert-info"><strong>CSRF &amp; Transport Audit:</strong> Đánh giá xác thực nguồn gốc yêu cầu, Anti-CSRF Token và kênh truyền HTTPS/TLS 1.3.</div>
           </div>
         </section>
       </div>
